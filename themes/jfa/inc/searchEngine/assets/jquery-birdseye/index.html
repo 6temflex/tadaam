@@ -1,0 +1,137 @@
+<!doctype html>
+<head>
+  <title>jQuery Birdseye Demo - a plugin for moving map search</title>
+  <meta name="description" content="">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/skeleton.css">
+  <link rel="stylesheet" href="css/leaflet.css">
+  <link rel="stylesheet" href="css/leaflet_numbered_markers.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="https://github.com/adamjacobbecker/jquery-birdseye">
+    <img class="ribbon" src="https://s3.amazonaws.com/github/ribbons/forkme_right_gray_6d6d6d.png" alt="Fork me on GitHub">
+  </a>
+
+  <div class="container">
+
+    <h3>jQuery Birdseye Demo
+      <small>a plugin for moving map search by <a href="http://www.twitter.com/AdamJacobBecker">@AdamJacobBecker</a></small></h3>
+    <hr />
+
+    <p style="font-size: 11px;">Psst... check out my current White House fellowship, <a href="http://twitter.com/ProjectRFPEZ">@ProjectRFPEZ</a>. We're looking for developers like you to help build the next generation of federal government websites.</p>
+
+    <div class="sixteen columns filters">
+      <form>
+        <input name="location" type="text" placeholder="Location" />
+        <select name="yrest">
+          <option value="">Reg Year</option>
+          <option value="2003">2003</option>
+          <option value="2004">2004</option>
+          <option value="2005">2005</option>
+          <option value="2006">2006</option>
+          <option value="2007">2007</option>
+          <option value="2008">2008</option>
+        </select>
+        <label>
+          Women-owned
+          <input type="checkbox" name="women" />
+        </label>
+        <label>
+          Accepts Gov Credit Cards
+          <input type="checkbox" name="gcc" />
+        </label>
+        <button>Filter Results</button>
+      </form>
+    </div>
+
+    <div class="ten columns">
+      <div class="birdseye-pagination"></div>
+      <div class="birdseye-results"></div>
+      <div class="birdseye-pagination"></div>
+    </div>
+
+    <div class="six columns map-container">
+      <div class="birdseye-map"></div>
+    </div>
+
+  </div>
+
+  <script src="js/jquery-1.7.1.min.js"></script>
+  <script src="js/leaflet.js"></script>
+  <script src="js/leaflet.numbered_markers.js"></script>
+  <script src="js/jquery.birdseye.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCTupAAyGbPG2PQK3AYmHRvaMPfqkgWwMA&callback=initMap&libraries=places&callback=initMap"></script>
+  <script>
+    $(function(){
+
+
+    var json = [{"id":1245,"idMarker":"marker_1245","title":"Potager \u00e0 cr\u00e9er","lat":"43.598954352116074","lng":"1.4511644524841358","icon":"http:\/\/pcn.6tem9-annuaire.com\/wp-content\/themes\/pcn\/img\/markerJardin.png","description":"<div class=\"infowindow-content\">\n\t\t\t\t\t\t\t\t            <div class=\"card noshadow m-0\" data-wow-delay=\"0.6s\">\n\t\t\t\t\t\t\t\t                <div class=\"view overlay hm-white-slight\"><img class=\"img-fluid img-thumbnail\" src=\"http:\/\/pcn.6tem9-annuaire.com\/wp-content\/themes\/pcn\/img\/noImage.png\" alt=\"Potager \u00e0 cr\u00e9er\"><a href=\"#\" title=\"\"><div class=\"mask\"><\/div><\/a>\n\t\t\t\t\t\t\t\t                    <div class=\"card-surface\"><p class=\"white-text m-0\">&gt; 1000 m\u00b2<\/p><\/div>\n\t\t\t\t\t\t\t\t                    <a class=\"card-heart\"><i class=\"fa fa-2x fa-heart-o\"><\/i><\/a>\n\t\t\t\t\t\t\t\t                <\/div>\n\t\t\t\t\t\t\t\t                <div class=\"card-block px-0 pt-1 pb-0\">\n\t\t\t                        \t\t\t\t<h3 class=\"card-title\"><a href=\"http:\/\/pcn.6tem9-annuaire.com\/annonce-jardin\/potager-a-creer\/\" title=\"Potager \u00e0 cr\u00e9er\">Potager \u00e0 cr\u00e9er<\/a><\/h3>\n\t\t\t\t\t\t\t\t                    <p class=\"small text-muted text-uppercase m-0\"><i class=\"fa fa-clock-o\"><\/i>&nbsp;D&Eacute;POS&Eacute;E LE 5 janvier 2017 PAR Damien Dutka | <i class=\"fa fa-map-marker\"><\/i>&nbsp;TOULOUSE (31000)<\/p>\n\t\t\t\t\t\t\t\t                <\/div>\n\t\t\t\t\t\t\t\t            <\/div>                   \n\t\t\t\t\t\t\t\t      <\/div>"},{"id":1244,"idMarker":"marker_1244","title":"Grand potager","lat":"43.64060966375876","lng":"1.4249610900878906","icon":"http:\/\/pcn.6tem9-annuaire.com\/wp-content\/themes\/pcn\/img\/markerJardin.png","description":"<div class=\"infowindow-content\">\n\t\t\t\t\t\t\t\t            <div class=\"card noshadow m-0\" data-wow-delay=\"0.6s\">\n\t\t\t\t\t\t\t\t                <div class=\"view overlay hm-white-slight\"><img class=\"img-fluid img-thumbnail\" src=\"http:\/\/pcn.6tem9-annuaire.com\/wp-content\/themes\/pcn\/img\/noImage.png\" alt=\"Grand potager\"><a href=\"#\" title=\"\"><div class=\"mask\"><\/div><\/a>\n\t\t\t\t\t\t\t\t                    <div class=\"card-surface\"><p class=\"white-text m-0\">501 - 1000 m\u00b2<\/p><\/div>\n\t\t\t\t\t\t\t\t                    <a class=\"card-heart\"><i class=\"fa fa-2x fa-heart-o\"><\/i><\/a>\n\t\t\t\t\t\t\t\t                <\/div>\n\t\t\t\t\t\t\t\t                <div class=\"card-block px-0 pt-1 pb-0\">\n\t\t\t                        \t\t\t\t<h3 class=\"card-title\"><a href=\"http:\/\/pcn.6tem9-annuaire.com\/annonce-jardin\/grand-potager\/\" title=\"Grand potager\">Grand potager<\/a><\/h3>\n\t\t\t\t\t\t\t\t                    <p class=\"small text-muted text-uppercase m-0\"><i class=\"fa fa-clock-o\"><\/i>&nbsp;D&Eacute;POS&Eacute;E LE 5 janvier 2017 PAR Damien Dutka | <i class=\"fa fa-map-marker\"><\/i>&nbsp;TOULOUSE (31000)<\/p>\n\t\t\t\t\t\t\t\t                <\/div>\n\t\t\t\t\t\t\t\t            <\/div>                   \n\t\t\t\t\t\t\t\t      <\/div>"},{"id":1243,"idMarker":"marker_1243","title":"Cherche co-jardinier pour parcelle &gt;100m\u00b2","lat":"43.638932556918824","lng":"1.4464187622070312","icon":"http:\/\/pcn.6tem9-annuaire.com\/wp-content\/themes\/pcn\/img\/markerJardin.png","description":"<div class=\"infowindow-content\">\n\t\t\t\t\t\t\t\t            <div class=\"card noshadow m-0\" data-wow-delay=\"0.6s\">\n\t\t\t\t\t\t\t\t                <div class=\"view overlay hm-white-slight\"><img width=\"555\" height=\"333\" src=\"http:\/\/pcn.6tem9-annuaire.com\/wp-content\/uploads\/2017\/01\/potager-555x333.jpg\" class=\"img-fluid img-thumbnail\" alt=\"Cherche co-jardinier pour parcelle &gt;100m\u00b2\" \/><a href=\"#\" title=\"\"><div class=\"mask\"><\/div><\/a>\n\t\t\t\t\t\t\t\t                    <div class=\"card-surface\"><p class=\"white-text m-0\">101 - 200 m\u00b2<\/p><\/div>\n\t\t\t\t\t\t\t\t                    <a class=\"card-heart\"><i class=\"fa fa-2x fa-heart-o\"><\/i><\/a>\n\t\t\t\t\t\t\t\t                <\/div>\n\t\t\t\t\t\t\t\t                <div class=\"card-block px-0 pt-1 pb-0\">\n\t\t\t                        \t\t\t\t<h3 class=\"card-title\"><a href=\"http:\/\/pcn.6tem9-annuaire.com\/annonce-jardin\/cherche-co-jardinier-pour-parcelle-100m%c2%b2\/\" title=\"Cherche co-jardinier pour parcelle &gt;100m\u00b2\">Cherche co-jardinier pour parcelle &gt;100m\u00b2<\/a><\/h3>\n\t\t\t\t\t\t\t\t                    <p class=\"small text-muted text-uppercase m-0\"><i class=\"fa fa-clock-o\"><\/i>&nbsp;D&Eacute;POS&Eacute;E LE 5 janvier 2017 PAR Damien Dutka | <i class=\"fa fa-map-marker\"><\/i>&nbsp; ()<\/p>\n\t\t\t\t\t\t\t\t                <\/div>\n\t\t\t\t\t\t\t\t            <\/div>                   \n\t\t\t\t\t\t\t\t      <\/div>"},{"id":1242,"idMarker":"marker_1242","title":"Pr\u00eate terrain pour jardin et\/ou potager","lat":"43.64196732241385","lng":"1.4439761323242237","icon":"http:\/\/pcn.6tem9-annuaire.com\/wp-content\/themes\/pcn\/img\/markerJardin.png","description":"<div class=\"infowindow-content\">\n\t\t\t\t\t\t\t\t            <div class=\"card noshadow m-0\" data-wow-delay=\"0.6s\">\n\t\t\t\t\t\t\t\t                <div class=\"view overlay hm-white-slight\"><img class=\"img-fluid img-thumbnail\" src=\"http:\/\/pcn.6tem9-annuaire.com\/wp-content\/themes\/pcn\/img\/noImage.png\" alt=\"Pr\u00eate terrain pour jardin et\/ou potager\"><a href=\"#\" title=\"\"><div class=\"mask\"><\/div><\/a>\n\t\t\t\t\t\t\t\t                    <div class=\"card-surface\"><p class=\"white-text m-0\">201 - 500 m\u00b2<\/p><\/div>\n\t\t\t\t\t\t\t\t                    <a class=\"card-heart\"><i class=\"fa fa-2x fa-heart-o\"><\/i><\/a>\n\t\t\t\t\t\t\t\t                <\/div>\n\t\t\t\t\t\t\t\t                <div class=\"card-block px-0 pt-1 pb-0\">\n\t\t\t                        \t\t\t\t<h3 class=\"card-title\"><a href=\"http:\/\/pcn.6tem9-annuaire.com\/annonce-jardin\/prete-terrain-pour-jardin-etou-potager\/\" title=\"Pr\u00eate terrain pour jardin et\/ou potager\">Pr\u00eate terrain pour jardin et\/ou potager<\/a><\/h3>\n\t\t\t\t\t\t\t\t                    <p class=\"small text-muted text-uppercase m-0\"><i class=\"fa fa-clock-o\"><\/i>&nbsp;D&Eacute;POS&Eacute;E LE 5 janvier 2017 PAR Damien Dutka | <i class=\"fa fa-map-marker\"><\/i>&nbsp;TOULOUSE (31000)<\/p>\n\t\t\t\t\t\t\t\t                <\/div>\n\t\t\t\t\t\t\t\t            <\/div>                   \n\t\t\t\t\t\t\t\t      <\/div>"},{"id":1241,"idMarker":"marker_1241","title":"Propose espace jardin pour potager ou fleurs","lat":"43.64196732241385","lng":"1.437453000000005","icon":"http:\/\/pcn.6tem9-annuaire.com\/wp-content\/themes\/pcn\/img\/markerJardin.png","description":"<div class=\"infowindow-content\">\n\t\t\t\t\t\t\t\t            <div class=\"card noshadow m-0\" data-wow-delay=\"0.6s\">\n\t\t\t\t\t\t\t\t                <div class=\"view overlay hm-white-slight\"><img class=\"img-fluid img-thumbnail\" src=\"http:\/\/pcn.6tem9-annuaire.com\/wp-content\/themes\/pcn\/img\/noImage.png\" alt=\"Propose espace jardin pour potager ou fleurs\"><a href=\"#\" title=\"\"><div class=\"mask\"><\/div><\/a>\n\t\t\t\t\t\t\t\t                    <div class=\"card-surface\"><p class=\"white-text m-0\">51 - 100 m\u00b2<\/p><\/div>\n\t\t\t\t\t\t\t\t                    <a class=\"card-heart\"><i class=\"fa fa-2x fa-heart-o\"><\/i><\/a>\n\t\t\t\t\t\t\t\t                <\/div>\n\t\t\t\t\t\t\t\t                <div class=\"card-block px-0 pt-1 pb-0\">\n\t\t\t                        \t\t\t\t<h3 class=\"card-title\"><a href=\"http:\/\/pcn.6tem9-annuaire.com\/annonce-jardin\/propose-espace-jardin-pour-potager-ou-fleurs\/\" title=\"Propose espace jardin pour potager ou fleurs\">Propose espace jardin pour potager ou fleurs<\/a><\/h3>\n\t\t\t\t\t\t\t\t                    <p class=\"small text-muted text-uppercase m-0\"><i class=\"fa fa-clock-o\"><\/i>&nbsp;D&Eacute;POS&Eacute;E LE 5 janvier 2017 PAR Damien Dutka | <i class=\"fa fa-map-marker\"><\/i>&nbsp;Toulouse (31130)<\/p>\n\t\t\t\t\t\t\t\t                <\/div>\n\t\t\t\t\t\t\t\t            <\/div>                   \n\t\t\t\t\t\t\t\t      <\/div>"},{"id":1240,"idMarker":"marker_1240","title":"Lopin de terre (+\/- 100m2)","lat":"43.593748457265974","lng":"1.45255920117188","icon":"http:\/\/pcn.6tem9-annuaire.com\/wp-content\/themes\/pcn\/img\/markerJardin.png","description":"<div class=\"infowindow-content\">\n\t\t\t\t\t\t\t\t            <div class=\"card noshadow m-0\" data-wow-delay=\"0.6s\">\n\t\t\t\t\t\t\t\t                <div class=\"view overlay hm-white-slight\"><img width=\"555\" height=\"333\" src=\"http:\/\/pcn.6tem9-annuaire.com\/wp-content\/uploads\/2017\/01\/potager-600x450-1-555x333.jpg\" class=\"img-fluid img-thumbnail\" alt=\"Lopin de terre (+\/- 100m2)\" \/><a href=\"#\" title=\"\"><div class=\"mask\"><\/div><\/a>\n\t\t\t\t\t\t\t\t                    <div class=\"card-surface\"><p class=\"white-text m-0\">51 - 100 m\u00b2<\/p><\/div>\n\t\t\t\t\t\t\t\t                    <a class=\"card-heart\"><i class=\"fa fa-2x fa-heart-o\"><\/i><\/a>\n\t\t\t\t\t\t\t\t                <\/div>\n\t\t\t\t\t\t\t\t                <div class=\"card-block px-0 pt-1 pb-0\">\n\t\t\t                        \t\t\t\t<h3 class=\"card-title\"><a href=\"http:\/\/pcn.6tem9-annuaire.com\/annonce-jardin\/lopin-de-terre-100m2\/\" title=\"Lopin de terre (+\/- 100m2)\">Lopin de terre (+\/- 100m2)<\/a><\/h3>\n\t\t\t\t\t\t\t\t                    <p class=\"small text-muted text-uppercase m-0\"><i class=\"fa fa-clock-o\"><\/i>&nbsp;D&Eacute;POS&Eacute;E LE 5 janvier 2017 PAR Damien Dutka | <i class=\"fa fa-map-marker\"><\/i>&nbsp;TOULOUSE (31000)<\/p>\n\t\t\t\t\t\t\t\t                <\/div>\n\t\t\t\t\t\t\t\t            <\/div>                   \n\t\t\t\t\t\t\t\t      <\/div>"},{"id":1238,"idMarker":"marker_1238","title":"Ch\u00e2teau Haut Brion","lat":"43.59747809932706","lng":"1.4515292329101612","icon":"http:\/\/pc…
+
+
+      $(".birdseye-map").birdseye({
+        request_uri: 'http://sbadb.herokuapp.com/v1/bizs',
+        response_params_latlng: function(result){
+          return [result.latlon[1], result.latlon[0]]
+        },
+        results_template: function(key, result) {
+          console.dir ( result )
+          // return '<div>'
+          //         + '<div class="number">#'+key+'</div>'
+          //         + '<div class="content clearfix">'
+          //           + '<h5>'+result.name+'</h5>'
+          //           + '<div class="four columns alpha">'
+          //             + result.address+'<br />'+result.city+', '+result.state+' '+result.zip
+          //             + '<br />'
+          //             + 'Reg Year: ' + result.yrest
+          //           + '</div>'
+          //           + '<div class="four columns omega">'
+          //             + 'Women Owned: '+result.women+'<br />'
+          //             + 'Accepts Gov Credit Cards: '+result.gcc
+          //           + '</div>'
+          //         + '</div>'
+          //     + '</div>';
+        }
+      });
+
+      $(".birdseye-map").birdseye.update();
+    });
+
+    $(document).on("submit", "form", function(e){
+      e.preventDefault();
+
+      var location = $("input[name=location]").val(),
+          params = {};
+
+      if ($("select[name=yrest]").val() !== "") params["yrest"] = $("select[name=yrest]").val();
+      if ($("input[name=women]").is(":checked")) params["women"] = true;
+      if ($("input[name=gcc]").is(":checked")) params["gcc"] = true;
+
+      if (location && location !== "") {
+        var geocoder = new google.maps.Geocoder();
+        geocoder.geocode( {'address': location }, function(data, status){
+          $(".birdseye-map").birdseye.set_view([data[0].geometry.location.lat(), data[0].geometry.location.lng()], 10, false);
+          $(".birdseye-map").birdseye.update(params);
+        });
+      } else {
+        $(".birdseye-map").birdseye.update(params);
+      }
+
+    });
+
+  </script>
+  <script type="text/javascript">
+
+    var _gaq = _gaq || [];
+    _gaq.push(['_setAccount', 'UA-24940707-12']);
+    _gaq.push(['_trackPageview']);
+
+    (function() {
+      var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+      ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+      var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+    })();
+
+  </script>
+</body>
+</html>

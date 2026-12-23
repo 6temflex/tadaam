@@ -1,0 +1,55 @@
+# --- Environnement macOS & éditeurs ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Icon*
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Secrets & configurations locales ---
+.env
+.env.*
+*.pem
+*.key
+wp-config.php
+wp-config-local.php
+auth.json
+
+# --- Logs, caches, dumps & archives ---
+*.log
+error_log
+debug.log
+cache/
+*.cache
+tmp/
+temp/
+*.bak
+*.tmp
+*.sql
+*.sql.gz
+*.zip
+*.tar.gz
+
+# --- Dépendances lourdes ---
+node_modules/
+vendor/
+!plugins/6tem9SMTP/inc/php-http-client/
+themes/jfa/inc/stripe-php-7.53.0/
+
+# --- PDF, médias & fichiers générés ---
+*.pdf
+uploads/
+*.min.js.map
+*.min.css.map
+
+# --- Anciennes sauvegardes & copies locales ---
+*-old
+*-save
+*-save*
+*OLD*
+* copy.php
+* copie*.php

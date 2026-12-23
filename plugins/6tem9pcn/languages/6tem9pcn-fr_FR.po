@@ -1,0 +1,2048 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: 6tem9pcn\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/6tem9pcn\n"
+"POT-Creation-Date: 2024-04-16T10:02:01+02:00\n"
+"PO-Revision-Date: 2024-04-16 10:05+0200\n"
+"Last-Translator: 6tem9 <traduction@6tem9.com>\n"
+"Language-Team: 6tem9 <contact@6tem9.com>\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Poedit 3.4.2\n"
+"X-Poedit-KeywordsList: __;_e;_n;_n:1,2;_n_noop:1,2;_nx:1,2;_nx_noop:1,2;"
+"esc_attr_e;_x:1,2c\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPath-1: admin/includes\n"
+
+#. Plugin Name of the plugin
+msgid "6tem9PCN"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+msgid "http://www.6tem9.com"
+msgstr ""
+
+#. Description of the plugin
+msgid "Plugin dédié au fonctionnement du site licence."
+msgstr ""
+
+#. Author of the plugin
+msgid "6tem9"
+msgstr ""
+
+#: admin/includes/pageOptionsAnnuaire.php:182
+msgid "Various label on site"
+msgstr "Différents libellés sur le site"
+
+#: admin/includes/pageOptionsAnnuaire.php:189
+#: admin/includes/pageOptionsAnnuaire.php:582
+#, fuzzy
+#| msgid "Settings saved."
+msgid "Settings has been updated."
+msgstr "Options enregistrées."
+
+#: admin/includes/pageOptionsAnnuaire.php:222
+msgid "Titre principal en haut"
+msgstr ""
+
+#: admin/includes/pageOptionsAnnuaire.php:226
+msgid "<strong>First line</strong> for slogan."
+msgstr "<strong>Première ligne</strong> du slogan."
+
+#: admin/includes/pageOptionsAnnuaire.php:255
+msgid "Titre zone blog"
+msgstr ""
+
+#: admin/includes/pageOptionsAnnuaire.php:259
+msgid "<strong>Zone derniers articles du blog</strong> de la page d'accueil."
+msgstr ""
+
+#: admin/includes/pageOptionsAnnuaire.php:477
+msgid "Region"
+msgstr ""
+
+#: admin/includes/pageOptionsAnnuaire.php:501
+msgid "Ajouter une région"
+msgstr ""
+
+#: admin/includes/pageOptionsAnnuaire.php:572
+msgid "Mettre une annonce générale sur le forum"
+msgstr ""
+
+#: ajax/clients/removeFromAppartement.php:89
+msgid "Le résident vient d'être retiré de l'appartement"
+msgstr ""
+
+#: ajax/prestataires/addPrestataireValidate.php:126
+#: ajax/prestataires/ajaxModify.php:160
+#: ajax/prestations/addDemandePrestationParConcierge.php:113
+#: ajax/prestations/addDemandePrestationRapideParConcierge.php:141
+#: ajax/prestations/calculateCommission.php:124
+#: ajax/prestations/formPrestationTypeModify.php:85
+#: ajax/prestations/prestationAReouvrir.php:138
+#: ajax/prestations/prestationClotureRealisee.php:124
+#: ajax/prestations/prestationClotureRefusee.php:137
+#: ajax/prestations/traitementDemandePrestation.php:244
+#: ajax/service/addServiceValidate.php:137
+#: ajax/service/modifyServiceValidate.php:127
+msgid "Votre demande vient de nous parvenir"
+msgstr ""
+
+#: ajax/prestataires/getServicesFromPrestataire-specialCI.php:43
+#: ajax/prestataires/getServicesFromPrestataire.php:44
+msgid "Choisissez un service"
+msgstr "Choisissez un service"
+
+#: ajax/prestations/addDemandePrestation.php:106
+#: ajax/prestations/addDemandeRapideClient.php:96
+msgid "Your request has just been registered"
+msgstr "Votre demande vient de nous parvenir"
+
+#: ajax/prestations/getAllChamps.php:64
+msgid "Number of persons"
+msgstr "Nombre de personnes"
+
+#: ajax/prestations/getAllChamps.php:86
+msgid "Start"
+msgstr "Départ"
+
+#: ajax/prestations/getAllChamps.php:96 ajax/prestations/getAllChamps.php:101
+#: ajax/prestations/getAllChamps.php:106
+msgid "At home"
+msgstr "A domicile"
+
+#: ajax/prestations/getAllChamps.php:96
+msgid "On site"
+msgstr "Sur place"
+
+#: ajax/prestations/getAllChamps.php:101 ajax/prestations/getAllChamps.php:106
+msgid "Au salon"
+msgstr "Au salon"
+
+#: ajax/prestations/getAllChamps.php:109
+msgid "Preferred location"
+msgstr "Lieu souhaité"
+
+#: ajax/prestations/getAllChamps.php:123
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:129
+msgid "Destination"
+msgstr "Destination"
+
+#: ajax/prestations/getAllChamps.php:130
+msgid "Desired date"
+msgstr "Date souhaitée"
+
+#: ajax/prestations/getAllChamps.php:136
+msgid "Desired time"
+msgstr "Heure souhaitée"
+
+#: ajax/prestations/getAllChamps.php:143
+msgid "Return date"
+msgstr "Date de retour"
+
+#: ajax/prestations/getAllChamps.php:151
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:157
+#: includes/class-6tem9pcn-cpt.php:672
+msgid "Options"
+msgstr "Options"
+
+#: ajax/prestations/getAllChamps.php:157
+msgid "Comments"
+msgstr "Commentaires"
+
+#: ajax/prestations/getAllChamps.php:163
+msgid "Send request"
+msgstr "Envoyer la demande"
+
+#: ajax/prestations/getAllChamps.php:175
+msgid "Amount with tax"
+msgstr "Montant TTC"
+
+#: ajax/prestations/getAllChamps.php:180
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:186
+msgid "ou Quantité (si commission calculée sur la quantité)"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:185
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:194
+msgid "Commissionable"
+msgstr "Commissionable"
+
+#: ajax/prestations/getAllChamps.php:190
+msgid "Service status"
+msgstr "Statut de la prestation"
+
+#: ajax/prestations/getAllChamps.php:216
+msgid "Chosen Provider"
+msgstr "Prestataire sélectionné"
+
+#: ajax/prestations/getAllChamps.php:254
+msgid "Choose Provider"
+msgstr "Choisir un prestataire"
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:70
+msgid "Nombre personnes"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:92
+msgid "Départ"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:115
+msgid "Lieu souhaité"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:136
+msgid "Date souhaitée"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:142
+msgid "Heure souhaitée"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:149
+msgid "Date restitution"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:163
+msgid "Commentaires"
+msgstr "Commentaires"
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:169
+msgid "Envoyer la demande"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:181
+msgid "Montant TTC"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:208
+msgid "Statut de la prestation"
+msgstr "Statut de la prestation"
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:234
+msgid "Prestataire Choisi"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:272
+msgid "Choisissez un prestataire"
+msgstr ""
+
+#: ajax/prestations/getSousType.php:28
+msgid "Subtype"
+msgstr "Sous-type de prestation"
+
+#: ajax/prestations/traitementPrestationInterventionClient.php:102
+msgid "Votre message vient de nous parvenir"
+msgstr "Votre message vient de nous parvenir"
+
+#: includes/class-6tem9pcn-cpt.php:97
+msgctxt "masculine"
+msgid "Add a"
+msgstr "Ajouter un"
+
+#: includes/class-6tem9pcn-cpt.php:99
+msgctxt "feminine"
+msgid "Add a"
+msgstr "Ajouter une"
+
+#: includes/class-6tem9pcn-cpt.php:106
+msgid "Edit"
+msgstr "Editer"
+
+#: includes/class-6tem9pcn-cpt.php:107
+msgid "New"
+msgstr "Ajouter"
+
+#: includes/class-6tem9pcn-cpt.php:108
+msgid "View"
+msgstr "Afficher"
+
+#: includes/class-6tem9pcn-cpt.php:109
+msgid "Search"
+msgstr "Recherche"
+
+#: includes/class-6tem9pcn-cpt.php:110
+msgid "No items found"
+msgstr "Aucun élement"
+
+#: includes/class-6tem9pcn-cpt.php:111
+msgid "No items found in trash"
+msgstr "Aucun élément dans la corbeille"
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:128
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:128
+msgid "Pictoramme"
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:129
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:129
+msgid "Url du pictogramme."
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:135
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:135
+msgid "Pictoramme blanc"
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:136
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:136
+msgid "Url du pictogramme blanc."
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:141
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:141
+msgid "Image illustrée avant"
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:142
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:142
+msgid "Pour la page d'accueil."
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:147
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:147
+msgid "Image illustrée arrière"
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:148
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:148
+msgid "Pour la page d'accueil, après rotation."
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-professionnel.php:182
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-vitrine.php:151
+#: includes/cpt/_olds/class-6tem9pcn-cpt-professionnel-jardin.php:98
+msgid "Price HT"
+msgstr "Prix HT"
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-professionnel.php:183
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-vitrine.php:152
+#: includes/cpt/_olds/class-6tem9pcn-cpt-professionnel-jardin.php:99
+msgid "Subscription price HT."
+msgstr "Prix HT inscription."
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-professionnel.php:189
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-vitrine.php:158
+#: includes/cpt/_olds/class-6tem9pcn-cpt-professionnel-jardin.php:105
+msgid "VAT %"
+msgstr "TVA %"
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-professionnel.php:190
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-vitrine.php:159
+#: includes/cpt/_olds/class-6tem9pcn-cpt-professionnel-jardin.php:106
+msgid "Taxe in percent."
+msgstr "Taxe en %."
+
+#~ msgid "Line 1"
+#~ msgstr "Ligne 1"
+
+#~ msgid "Line 2"
+#~ msgstr "Ligne 2"
+
+#~ msgid "<strong>Second line</strong> for slogan."
+#~ msgstr "<strong>Seconde ligne</strong> du slogan."
+
+#~ msgid "Turning sentence "
+#~ msgstr "Phrase tournante "
+
+#, fuzzy
+#~| msgid "General options"
+#~ msgid "Save all options"
+#~ msgstr "Options générales"
+
+#~ msgid "Author"
+#~ msgstr "Auteur"
+
+#~ msgid "Allow comments."
+#~ msgstr "Activer les commentaires."
+
+#~ msgid "Edit this item"
+#~ msgstr "Editer"
+
+#~ msgid "Done"
+#~ msgstr "Effectué"
+
+#~ msgid "Today"
+#~ msgstr "Aujourd’hui"
+
+#~ msgid "Show a different month"
+#~ msgstr "Afficher un autre mois"
+
+#~ msgid "Name"
+#~ msgstr "Nom"
+
+#~ msgid "Starting guide"
+#~ msgstr "Lancer le guide"
+
+#~ msgid "Add a"
+#~ msgstr "Ajouter"
+
+#~ msgid "Sorry, that email address is already used!"
+#~ msgstr "Désolé, cette adresse est déjà utilisée."
+
+#~ msgid "Connection"
+#~ msgstr "Connexion"
+
+#~ msgid "or"
+#~ msgstr "ou"
+
+#~ msgid "E-mail address"
+#~ msgstr "Adresse e-mail"
+
+#~ msgid "Password"
+#~ msgstr "Mot de passe"
+
+#~ msgid "Lost Password"
+#~ msgstr "Mot de pass oublié"
+
+#~ msgid "Remember Me"
+#~ msgstr "Se souvenir de moi"
+
+#~ msgid "Log In"
+#~ msgstr "Se connecter"
+
+#~ msgid "You do not have an account ?"
+#~ msgstr "Vous n’avez pas de compte ?"
+
+#~ msgid "Subscribe"
+#~ msgstr "S’inscrire"
+
+#~ msgid "Logout"
+#~ msgstr "Déconnexion"
+
+#~ msgid "Login"
+#~ msgstr "Connexion"
+
+#~ msgid "Your cart is currently empty."
+#~ msgstr "Votre panier est vides."
+
+#~ msgid "Return To Shop"
+#~ msgstr "Retour à la boutique"
+
+#~ msgid ""
+#~ "Shipping costs will be calculated once you have provided your address."
+#~ msgstr ""
+#~ "Les frais de transport seront calculés une fois que vous aurez fourni "
+#~ "votre adresse."
+
+#~ msgid ""
+#~ "There are no shipping methods available. Please double check your "
+#~ "address, or contact us if you need any help."
+#~ msgstr ""
+#~ "Il n'y a pas de méthode d'expédition disponible pour votre adresse. "
+#~ "Veuillez vérifier votre adresse ou nous contacter si vous avez besoin "
+#~ "d'aide. "
+
+#~ msgid "Cart Totals"
+#~ msgstr "Total panier"
+
+#~ msgid "Subtotal"
+#~ msgstr "Sous total"
+
+#~ msgid "Product"
+#~ msgstr "Produit"
+
+#~ msgid "Price"
+#~ msgstr "Prix"
+
+#~ msgid "Quantity"
+#~ msgstr "Quantité"
+
+#~ msgid "City"
+#~ msgstr "Ville"
+
+#~ msgid "Your order"
+#~ msgstr "Votre commande"
+
+#~ msgid "My Account"
+#~ msgstr "Mon compte"
+
+#~ msgid "Order Number:"
+#~ msgstr "Commande:"
+
+#~ msgid "Payment Method:"
+#~ msgstr "Méthode de paiement:"
+
+#~ msgid ""
+#~ "An order has been created for you on %s. To pay for this order please use "
+#~ "the following link: %s"
+#~ msgstr ""
+#~ "Une commande a été créée pour vous sur %s. Pour régler cette commande, "
+#~ "veuillez utiliser le lien suivant: %s"
+
+#~ msgid "Remember me"
+#~ msgstr "Se souvenir de moi"
+
+#~ msgid "Sale!"
+#~ msgstr "Promo !"
+
+#~ msgid "First name"
+#~ msgstr "Prénom"
+
+#~ msgid "Last name"
+#~ msgstr "Nom"
+
+#~ msgid "Billing Address"
+#~ msgstr "Adresse de facturation"
+
+#~ msgid "Shipping Address"
+#~ msgstr "Adresse de livraison"
+
+#~ msgid "Save Address"
+#~ msgstr "Mettre à jour l’adresse"
+
+#~ msgid "Reset Password"
+#~ msgstr "Réinitialiser votre mot de passe"
+
+#~ msgid "New password"
+#~ msgstr "Nouveau mot de passe"
+
+#~ msgid "Save"
+#~ msgstr "Enregistrer"
+
+#~ msgid "Email"
+#~ msgstr "E-mail"
+
+#~ msgid "Submit"
+#~ msgstr "Envoyer"
+
+#~ msgid "Page not found"
+#~ msgstr "Page non trouv&eacute;e"
+
+#~ msgid "The page you tried was not found or has been deleted."
+#~ msgstr ""
+#~ "La page que vous recherchez n'existe pas ou a &eacute;t&eacute; "
+#~ "supprim&eacute;e."
+
+#~ msgid ""
+#~ "You can continue your visit with the main navigation menu in top of your "
+#~ "page or with the site map below."
+#~ msgstr ""
+#~ "Vous pouvez poursuivre votre visite gr&acirc;ce au menu de navigation "
+#~ "situ&eacute; en haut de la page ou au plan du site ci-dessous."
+
+#~ msgid "Activate Your Account"
+#~ msgstr "Activer votre compte"
+
+#~ msgid ""
+#~ "You already have a user account on the following website : %s<br />This "
+#~ "website being made on the same platform as our website, you can use and "
+#~ "attach your user account by logging in with your existing logins."
+#~ msgstr ""
+#~ "Vous avez déjà un compte utilisateur sur le site suivant : %s<br />Ce "
+#~ "site étant construit sur la même plateforme technique que notre propre "
+#~ "site, vous avez la possibilité d'utiliser et rattacher votre compte "
+#~ "utilisateur en vous connectant avec vos identifiants existants."
+
+#~ msgid "You already have a user account on the following websites :"
+#~ msgstr "Vous avez déjà un compte utilisateur sur les sites suivants :"
+
+#~ msgid ""
+#~ "This websites being made on the same platform as our website, you can use "
+#~ "and attach your user account by logging in with your existing logins."
+#~ msgstr ""
+#~ "Ces sites étant construits sur la même plateforme technique que notre "
+#~ "propre site, vous avez la possibilité d'utiliser et rattacher votre "
+#~ "compte utilisateur en vous connectant avec vos identifiants existants."
+
+#~ msgid "View all"
+#~ msgstr "Tout afficher"
+
+#~ msgid "Website"
+#~ msgstr "Site web"
+
+#~ msgid "Free"
+#~ msgstr "Gratuit"
+
+#~ msgid "Read more"
+#~ msgstr "Lire la suite"
+
+#~ msgid "Details"
+#~ msgstr "D&eacute;tails"
+
+#~ msgid ""
+#~ "There is no items to show. Do not hesitate to use the main navigation "
+#~ "menu or the links below to continue your visit."
+#~ msgstr ""
+#~ "Il n'y a pas d'élément dans cette rubrique. N'h&eacute;sitez pas &agrave; "
+#~ "utiliser le menu de navigation ou les liens ci-dessous pour poursuivre "
+#~ "votre visite."
+
+#~ msgid "No content defined in the sidebar."
+#~ msgstr ""
+#~ "Aucun contenu n'a &eacute;t&eacute; d&eacute;fini dans la colonne "
+#~ "lat&eacute;rale."
+
+#~ msgid "Events"
+#~ msgstr "Événements"
+
+#~ msgid "Ongoing"
+#~ msgstr "En cours"
+
+#~ msgid "To come"
+#~ msgstr "A venir"
+
+#~ msgid "Passed"
+#~ msgstr "Passés"
+
+#~ msgid "Calendar"
+#~ msgstr "Calendrier"
+
+#~ msgid "Export"
+#~ msgstr "Exporter"
+
+#~ msgid "Map"
+#~ msgstr "Carte"
+
+#~ msgid "List"
+#~ msgstr "Liste"
+
+#~ msgid "SUBMIT"
+#~ msgstr "ENVOYER"
+
+#~ msgid "My name"
+#~ msgstr "Mon nom"
+
+#~ msgid "My e-mail"
+#~ msgstr "Mon e-mail"
+
+#~ msgid "Message"
+#~ msgstr "Message"
+
+#~ msgid "No message"
+#~ msgstr "Aucun message"
+
+#~ msgid "message"
+#~ msgstr "message"
+
+#~ msgid "messages"
+#~ msgstr "messages"
+
+#~ msgid "I leave a message"
+#~ msgstr "Je laisse un message"
+
+#~ msgid "I answer to"
+#~ msgstr "Je r&eacute;ponds &agrave;"
+
+#~ msgid "No comment"
+#~ msgstr "Aucun commentaire"
+
+#~ msgid "comment"
+#~ msgstr "commentaire"
+
+#~ msgid "I leave a comment"
+#~ msgstr "Je laisse un commentaire"
+
+#~ msgid ""
+#~ "I don't have an account to access this service, <a href=%s>subscribe</a>."
+#~ msgstr ""
+#~ "Je n’ai pas de compte pour accéder à ce service, <a href=%s>je m’inscris</"
+#~ "a>."
+
+#~ msgid "Send us a message"
+#~ msgstr "Envoyez-nous un message"
+
+#~ msgid "My account"
+#~ msgstr "Mon compte"
+
+#~ msgid "Address"
+#~ msgstr "Adresse"
+
+#~ msgid "Your first name"
+#~ msgstr "Votre prénom"
+
+#~ msgid "Your last name"
+#~ msgstr "Votre nom"
+
+#~ msgid "Enterprise"
+#~ msgstr "Entreprise"
+
+#~ msgid "Name of your entreprise"
+#~ msgstr "Nom de l'entreprise"
+
+#~ msgid "Additional address"
+#~ msgstr "Adresses supplémentaires"
+
+#~ msgid "Zip code"
+#~ msgstr "Code postal"
+
+#~ msgid "Your zip code"
+#~ msgstr "Votre code postal"
+
+#~ msgid "Your city"
+#~ msgstr "Votre ville"
+
+#~ msgid "My information"
+#~ msgstr "Mes informations"
+
+#~ msgid "E-mail"
+#~ msgstr "E-mail"
+
+#~ msgid "adress@email.com"
+#~ msgstr "adresse@email.com"
+
+#~ msgid "Phone"
+#~ msgstr "Téléphone"
+
+#~ msgid "EU VAT number"
+#~ msgstr "N° TVA intracommunautaire"
+
+#~ msgid "yy/mm/dd"
+#~ msgstr "dd/mm/yy"
+
+#~ msgid "yyyy/mm/dd"
+#~ msgstr "dd/mm/yyyy"
+
+#~ msgid "Confirm new password"
+#~ msgstr "Confirmer le nouveau mot de passe"
+
+#~ msgid "I want to become a member"
+#~ msgstr "Je veux devenir membre"
+
+#~ msgid "A member can access a private area on the site."
+#~ msgstr "Un membre peut accéder à l'espace privé du site."
+
+#~ msgid "It require the administrator validation."
+#~ msgstr "La validation de l’administrateur est requise."
+
+#~ msgid "RSS Feed"
+#~ msgstr "Flux RSS"
+
+#~ msgid "Site map"
+#~ msgstr "Plan du site"
+
+#~ msgid "Terms of sales"
+#~ msgstr "Conditions générales de vente"
+
+#~ msgid "All rights reserved"
+#~ msgstr "Tous droits r&eacute;serv&eacute;s"
+
+#~ msgid "A %s website"
+#~ msgstr "Un site %s"
+
+#~ msgid "Made by"
+#~ msgstr "Réalisé par"
+
+#~ msgid "Menu"
+#~ msgstr "Menu"
+
+#~ msgid "Home - Featured"
+#~ msgstr "Accueil - A la Une"
+
+#~ msgid "Featured items on home page"
+#~ msgstr "Eléments à la une sur la page d'accueil"
+
+#~ msgid "Home - Content"
+#~ msgstr "Accueil - Contenu"
+
+#~ msgid "Items of home page"
+#~ msgstr "Eléments de la page d'accueil"
+
+#~ msgid "Home - Sidebar"
+#~ msgstr "Accueil - Colonne latérale"
+
+#~ msgid "Sidebar items (shown on home page)"
+#~ msgstr "Eléments de la colonne latérale (affichés sur la page d'accueil)"
+
+#~ msgid "Sidebar"
+#~ msgstr "Colonne latérale"
+
+#~ msgid "Sidebar items (shown on all pages)"
+#~ msgstr "Eléments de la colonne latérale (affichés sur toutes les pages)"
+
+#~ msgid "Footer"
+#~ msgstr "Bas de page"
+
+#~ msgid "Footer items (shown on all pages)"
+#~ msgstr "Eléments du bas de page (présent sur toutes les pages)"
+
+#~ msgid "%1$s at %2$s"
+#~ msgstr "%1$s à %2$s"
+
+#~ msgid "Your comment is awaiting moderation."
+#~ msgstr "Votre commentaire est en attente de modération."
+
+#~ msgid "An error has occured"
+#~ msgstr "Une erreur s'est produite"
+
+#~ msgid "Enter your name"
+#~ msgstr "Entrez votre nom"
+
+#~ msgid "Enter your e-mail"
+#~ msgstr "Entrez votre e-mail"
+
+#~ msgid "Enter a valid e-mail address"
+#~ msgstr "Entrez une adresse e-mail valide"
+
+#~ msgid "Enter your message"
+#~ msgstr "Entrez votre message"
+
+#~ msgid "Account activation"
+#~ msgstr "Activation du compte"
+
+#~ msgid "Your logins"
+#~ msgstr "Vos identifiants"
+
+#~ msgid "Keyword page result"
+#~ msgstr "Page de résultats d’un mot-clé"
+
+#~ msgid "Results search page"
+#~ msgstr "Page des résultats de recherche"
+
+#~ msgid "Sitemap page"
+#~ msgstr "Page plan du site"
+
+#~ msgid "Legal notices page"
+#~ msgstr "Page mentions légales"
+
+#~ msgid ""
+#~ "Warning, do not delete the title of your site. If you don't want it in "
+#~ "the header, just hide it with the checkbox option above."
+#~ msgstr ""
+#~ "Attention, ne supprimez pas le titre de votre site. Si vous ne souhaitez "
+#~ "pas l'afficher dans l'entête, cachez-le simplement en décochant la case à "
+#~ "cocher ci-dessus."
+
+#~ msgid "Site subtitle"
+#~ msgstr "Sous-titre du site"
+
+#~ msgid ""
+#~ "Warning, do not delete the description of your site. If you don't want it "
+#~ "in the header, just hide it with the checkbox option above."
+#~ msgstr ""
+#~ "Attention, ne supprimez pas la description de votre site. Si vous ne "
+#~ "souhaitez pas l'afficher dans l'entête, cachez-la simplement en décochant "
+#~ "la case à cocher ci-dessus."
+
+#~ msgid ""
+#~ "Widgets are sections of independent contents which can be moved to the "
+#~ "widgets areas below. Widgets areas appears depending on which page you "
+#~ "are. For example, some widgets areas are only visible on the home page. "
+#~ "Navigate on your website to the right to add widgets in the areas you "
+#~ "want."
+#~ msgstr ""
+#~ "Les widgets sont des sections de contenu indépendants qui peuvent être "
+#~ "placés dans les zones à widgets ci-dessous. Les zones à widget "
+#~ "apparaissent en fonction de la page où vous vous trouvez. Par exemple, "
+#~ "certaines zones à widgets ne sont visibles que sur la page d'accueil, "
+#~ "naviguez donc sur votre site à droite pour ajouter vos widgets dans les "
+#~ "zones que vous souhaitez !"
+
+#~ msgid "Show title"
+#~ msgstr "Afficher le titre"
+
+#~ msgid "Show subtitle"
+#~ msgstr "Afficher le sous-titre"
+
+#~ msgid "Logo"
+#~ msgstr "Logo"
+
+#~ msgid "Show logo"
+#~ msgstr "Afficher le logo"
+
+#~ msgid "100&#37; site width"
+#~ msgstr "Largeur du site 100&#37;"
+
+#~ msgid "Centered website"
+#~ msgstr "Site centré"
+
+#~ msgid "Centered header"
+#~ msgstr "Entête centrée"
+
+#~ msgid "Centered carrousel"
+#~ msgstr "Carousel centré"
+
+#~ msgid "Centered footer"
+#~ msgstr "Pied de page centré"
+
+#~ msgid "Home page display"
+#~ msgstr "Pr&eacute;sentation de la page d'accueil"
+
+#~ msgid "Page"
+#~ msgstr "Page"
+
+#~ msgid "Block"
+#~ msgstr "Bloc"
+
+#~ msgid "Disable shadow for the blocs"
+#~ msgstr "Désactiver l’ombre pour les blocs"
+
+#~ msgid "Colors"
+#~ msgstr "Couleurs"
+
+#~ msgid ""
+#~ "Customize the colors of your website with our color schemes or choose "
+#~ "each color yourself."
+#~ msgstr ""
+#~ "Personnalisez les couleurs de votre site en un clic avec les jeux de "
+#~ "couleurs ou bien choisissez vous-même chaque couleur."
+
+#~ msgid "HEADER"
+#~ msgstr "ENTÊTE"
+
+#~ msgid "Background"
+#~ msgstr "Arrière plan"
+
+#~ msgid "Background color opacity"
+#~ msgstr "Opacité de la couleur d’arrière-plan"
+
+#~ msgid "Title color"
+#~ msgstr "Couleur du titre"
+
+#~ msgid "Subtitle color"
+#~ msgstr "Couleur du sous-titre"
+
+#~ msgid "MENU"
+#~ msgstr "MENU"
+
+#~ msgid "Menu item hover"
+#~ msgstr "Survol d’un élément"
+
+#~ msgid "Menu item active"
+#~ msgstr "Elément actif"
+
+#~ msgid "Breadcrumb background"
+#~ msgstr "Arrière-plan du fil d’Ariane"
+
+#~ msgid "Menu item title"
+#~ msgstr "Titre des éléments du menu"
+
+#~ msgid "Menu item title hover"
+#~ msgstr "Titre des éléments du menu au survol"
+
+#~ msgid "Breadcrumb text"
+#~ msgstr "Texte du fil d’Ariane"
+
+#~ msgid "Breadcrumb link"
+#~ msgstr "Liens du fil d’Ariane"
+
+#~ msgid "\"Menu\" in mobile resolution"
+#~ msgstr "« Menu » en résolution mobile"
+
+#~ msgid "MAIN CONTENT"
+#~ msgstr "CONTENU PRINCIPAL"
+
+#~ msgid "Site background"
+#~ msgstr "Fond du site"
+
+#~ msgid "Page / block background"
+#~ msgstr "Arrière-plan page / bloc"
+
+#~ msgid "Page / block opacity"
+#~ msgstr "Opacité page / bloc"
+
+#~ msgid "Separator line"
+#~ msgstr "Trait séparateur"
+
+#~ msgid "Buttons style"
+#~ msgstr "Style des boutons"
+
+#~ msgid "Bordered"
+#~ msgstr "Bordures"
+
+#~ msgid "Full color"
+#~ msgstr "Fond uni"
+
+#~ msgid "Buttons"
+#~ msgstr "Boutons"
+
+#~ msgid "Buttons text"
+#~ msgstr "Texte des boutons"
+
+#~ msgid "Title and text"
+#~ msgstr "Titres et texte"
+
+#~ msgid "Links"
+#~ msgstr "Liens"
+
+#~ msgid "Links hover"
+#~ msgstr "Liens au survol"
+
+#~ msgid "Informations (author, date...)"
+#~ msgstr "Informations (auteur, date...)"
+
+#~ msgid "BOTTOM PAGE"
+#~ msgstr "BAS DE PAGE"
+
+#~ msgid "Widgets area background"
+#~ msgstr "Arrière-plan de la zone des widgets"
+
+#~ msgid "Widgets area opacity"
+#~ msgstr "Opacité de la zone des widgets"
+
+#~ msgid "Widgets background"
+#~ msgstr "Arrière-plan des widgets"
+
+#~ msgid "Widgets opacity"
+#~ msgstr "Opacité des widgets"
+
+#~ msgid "Widgets text"
+#~ msgstr "Texte des widgets"
+
+#~ msgid "Widgets links"
+#~ msgstr "Liens des widgets"
+
+#~ msgid "Widgets links hover"
+#~ msgstr "Liens des widgets au survol"
+
+#~ msgid "Footer background"
+#~ msgstr "Fond du pied de page"
+
+#~ msgid "Footer text"
+#~ msgstr "Texte du pied de page"
+
+#~ msgid "Background image"
+#~ msgstr "Image d'arrière-plan"
+
+#~ msgid "Background cover"
+#~ msgstr "Couverture d’arrière-plan"
+
+#~ msgid "Typography"
+#~ msgstr "Typographie"
+
+#~ msgid "SITE TITLE"
+#~ msgstr "TITRE DU SITE"
+
+#~ msgid "Font"
+#~ msgstr "Police"
+
+#~ msgid "Font Weight"
+#~ msgstr "Epaisseur de police"
+
+#~ msgid "Size"
+#~ msgstr "Taille"
+
+#~ msgid "SITE SUBTITLE"
+#~ msgstr "SOUS-TITRE DU SITE"
+
+#~ msgid "TITLES"
+#~ msgstr "TITRES"
+
+#~ msgid "Font titles"
+#~ msgstr "Police des titres"
+
+#~ msgid "Font titles weight"
+#~ msgstr "Epaisseur de police des titres"
+
+#~ msgid "Titles size"
+#~ msgstr "Taille des titres"
+
+#~ msgid "TEXT"
+#~ msgstr "TEXTE"
+
+#~ msgid "Text font"
+#~ msgstr "Police du texte"
+
+#~ msgid "Text size"
+#~ msgstr "Taille du texte"
+
+#~ msgid "Default"
+#~ msgstr "Défaut"
+
+#~ msgid "Clean"
+#~ msgstr "Clean"
+
+#~ msgid "Beach"
+#~ msgstr "Plage"
+
+#~ msgid "Jungle"
+#~ msgstr "Jungle"
+
+#~ msgid "Specter"
+#~ msgstr "Spectre"
+
+#~ msgid "Strawberry"
+#~ msgstr "Fraise"
+
+#~ msgid "Salty"
+#~ msgstr "Salé"
+
+#~ msgid "Leather"
+#~ msgstr "Cuir"
+
+#~ msgid "Dark green"
+#~ msgstr "Vert sombre"
+
+#~ msgid "Dark blue"
+#~ msgstr "Bleu sombre"
+
+#~ msgid "COLOR SCHEMES"
+#~ msgstr "JEUX DE COULEURS"
+
+#~ msgid ""
+#~ "Warning : If you want to keep your own customization, don't press the "
+#~ "\"Save and Publish\" button after changing the color scheme."
+#~ msgstr ""
+#~ "Attention : si vous souhaitez garder votre propre personnalisation, ne "
+#~ "cliquez pas sur « Enregistrer et Publier » après avoir cliqué sur un jeu "
+#~ "de couleur."
+
+#~ msgid "My Information"
+#~ msgstr "Mes informations"
+
+#~ msgid "My addresses"
+#~ msgstr "Mes adresses"
+
+#~ msgid "My address"
+#~ msgstr "Mon adresse"
+
+#~ msgid "My recent orders"
+#~ msgstr "Mes commandes"
+
+#~ msgid "My premium content"
+#~ msgstr "Mon contenu premium"
+
+#~ msgid "My available downloads"
+#~ msgstr "Mes téléchargements disponibles"
+
+#~ msgid "My bookings"
+#~ msgstr "Mes réservations"
+
+#~ msgid "My loyalty points"
+#~ msgstr "Mes points de fidélité"
+
+#~ msgid "Log out"
+#~ msgstr "Se déconnecter"
+
+#~ msgid "My points"
+#~ msgstr "Mes points de fidélité"
+
+#~ msgid ""
+#~ "Your account is actually awaiting validation. You will be alerted by e-"
+#~ "mail when your account will be validated."
+#~ msgstr ""
+#~ "Votre compte est actuellement en attente de validation. Vous serez "
+#~ "prévenu par e-mail lorsque votre compte sera validé."
+
+#~ msgid ""
+#~ "You are a member of the site. You can access to <a href='%s' class='alert-"
+#~ "link'>the private area</a>."
+#~ msgstr ""
+#~ "Vous êtes membre du site. Vous pouvez accéder à <a href=\"%s\" "
+#~ "class=\"alert-link\">l’espace privé</a>."
+
+#~ msgid "Do not show this message again"
+#~ msgstr "Ne plus afficher ce message"
+
+#~ msgid "last name"
+#~ msgstr "nom"
+
+#~ msgid "Changer your password"
+#~ msgstr "Modifier votre mot de passe"
+
+#~ msgid "Carousel (Optional)"
+#~ msgstr "Carousel (optionnel)"
+
+#~ msgid "Featured area (Optional)"
+#~ msgstr "Zone \"A la Une\" (optionnelle)"
+
+#~ msgid "Content"
+#~ msgstr "Contenu"
+
+#~ msgid "Theme options"
+#~ msgstr "Options du thème"
+
+#~ msgid "Items"
+#~ msgstr "&Eacute;l&eacute;ments"
+
+#~ msgid "Display choice"
+#~ msgstr "Choix de la pr&eacute;sentation"
+
+#~ msgid "Create an account allows you"
+#~ msgstr "Créer un compte vous permet"
+
+#~ msgid "address@email.com"
+#~ msgstr "adresse@email.com"
+
+#~ msgid "Remember this password, it will be used to log you in."
+#~ msgstr "Retenez bien ce mot de passe car il servira à vous connecter."
+
+#~ msgid "Repeat Password"
+#~ msgstr "Saisir à nouveau votre mot de passe"
+
+#~ msgid ""
+#~ "I ask the administrator to authorize me the access to the private area"
+#~ msgstr ""
+#~ "Je demande à l’administrateur du site de m’autoriser l’accès à l’espace "
+#~ "privé"
+
+#~ msgid "Create my account"
+#~ msgstr "Créer mon compte"
+
+#~ msgid "Creation in progress"
+#~ msgstr "Création en cours"
+
+#~ msgid "Firstname"
+#~ msgstr "Prénom"
+
+#~ msgid "Phone number"
+#~ msgstr "Numéro de téléphone"
+
+#~ msgid "Social capital"
+#~ msgstr "Capital social"
+
+#~ msgid "N&deg;RCS"
+#~ msgstr "N&deg;RCS"
+
+#~ msgid "Intra-community TVA number"
+#~ msgstr "N&deg; de TVA intracommunautaire"
+
+#~ msgid "Reference for professionnal title and professionnal applicable rules"
+#~ msgstr ""
+#~ "Référence au titre professionnel et aux règles professionnelles "
+#~ "applicables"
+
+#~ msgid "CNIL statement number"
+#~ msgstr "N&deg; de déclaration CNIL"
+
+#~ msgid "Responsible of publication"
+#~ msgstr "Responsable de la publication"
+
+#~ msgid "Website realisation"
+#~ msgstr "Réalisation du site"
+
+#~ msgid "System"
+#~ msgstr "Système"
+
+#~ msgid "by"
+#~ msgstr "par"
+
+#~ msgid ""
+#~ "Your password reset link has expired. Please request a new link below."
+#~ msgstr ""
+#~ "Votre lien de réinitialisation de mot de passe a expiré. Veuillez en "
+#~ "demander un nouveau sur le lien ci-dessous."
+
+#~ msgid ""
+#~ "Hint: The password should be at least twelve characters long. To make it "
+#~ "stronger, use upper and lower case letters, numbers, and symbols like ! "
+#~ "\" ? $ % ^ &amp; )."
+#~ msgstr ""
+#~ "Astuce&nbsp;: le mot de passe doit contenir au moins 12 caractères. Pour "
+#~ "le rendre plus sûr, utilisez des lettres en majuscule et minuscule, des "
+#~ "nombres, et des symboles tels que ! «  ? $ % ^ &amp; )."
+
+#~ msgid "Please enter a valid email address."
+#~ msgstr "Veuillez entrer une adresse e-mail valide."
+
+#~ msgid "Cookie Notice"
+#~ msgstr "Mentions cookie"
+
+#~ msgid "Cart"
+#~ msgstr "Panier"
+
+#~ msgid "results"
+#~ msgstr "r&eacute;sultats"
+
+#~ msgid "result"
+#~ msgstr "r&eacute;sultat"
+
+#~ msgid "No result found for your \"%1$s\" query."
+#~ msgstr "Aucun résultat ne correspond à la recherche \"%1$s »."
+
+#~ msgid ""
+#~ "For further navigation please use the top horizontal bar or vertical "
+#~ "sidebar down the left side."
+#~ msgstr ""
+#~ "Vous pouvez poursuivre votre visite grâce au menu de navigation situé en "
+#~ "haut de la page ou au plan du site ci-dessous."
+
+#~ msgid "Contact"
+#~ msgstr "Contact"
+
+#~ msgid "Keyword"
+#~ msgstr "Mot-clé"
+
+#~ msgid "No result found for \"%1$s\"."
+#~ msgstr "Aucun résultat ne correspond à la recherche \"%1$s\"."
+
+#~ msgid "Ex : Brian John"
+#~ msgstr "Ex : Paul Dupont"
+
+#~ msgid "Mail"
+#~ msgstr "E-mail"
+
+#~ msgid "Ex : myaddress@myemail.com"
+#~ msgstr "Ex : monadresse@monemail.com"
+
+#~ msgid "Send me a copy of message."
+#~ msgstr "Je souhaite recevoir une copie de ce message par e-mail"
+
+#~ msgid "Message object"
+#~ msgstr "Objet du message"
+
+#~ msgid "Message from the contact form"
+#~ msgstr "Message par le formulaire de contact"
+
+#~ msgid "Name : "
+#~ msgstr "Nom : "
+
+#~ msgid "E-mail : "
+#~ msgstr "E-mail : "
+
+#~ msgid "Phone number : "
+#~ msgstr "Numéro de téléphone : "
+
+#~ msgid "Message : "
+#~ msgstr "Message : "
+
+#~ msgid "Your message has been sent. Thanks you."
+#~ msgstr "Votre message a bien été envoyé. Merci."
+
+#~ msgid "Some required fields are empty."
+#~ msgstr "Tous les champs obligatoires ne sont pas remplis."
+
+#~ msgid "Hi, your message has successfully been sent"
+#~ msgstr "Bonjour, votre message a bien été envoyé"
+
+#~ msgid "Copy of your e-mail"
+#~ msgstr "Copie de votre e-mail"
+
+#~ msgid "Click on the lock to send your message."
+#~ msgstr "Cliquez sur le cadenas pour pouvoir envoyer votre message."
+
+#~ msgid "SEND"
+#~ msgstr "ENVOYER"
+
+#~ msgid "SENDING"
+#~ msgstr "ENVOI EN COURS"
+
+#~ msgid "I want to receive a copy of this message by e-mail"
+#~ msgstr "Je souhaite recevoir une copie de ce message par e-mail"
+
+#~ msgid "Key: "
+#~ msgstr "Clés : "
+
+#~ msgid "Try again"
+#~ msgstr "Essayer à nouveau"
+
+#~ msgid "Add Key"
+#~ msgstr "Ajouter une clés"
+
+#~ msgid "Display settings"
+#~ msgstr "Paramètres d’affichage"
+
+#~ msgid "Trash"
+#~ msgstr "Poublle"
+
+#~ msgid "Open in a new tab"
+#~ msgstr "Ouvrir dans une nouvel onglet ou fenêtre"
+
+#~ msgid "Add the item"
+#~ msgstr "Ajout une élément"
+
+#~ msgid "Title"
+#~ msgstr "Titre"
+
+#~ msgid "The options has been successfully saved."
+#~ msgstr "Les options ont bien été enregistrées."
+
+#~ msgid "General"
+#~ msgstr "Général"
+
+#~ msgid "Products list"
+#~ msgstr "Liste produits"
+
+#~ msgid "Detailed product"
+#~ msgstr "Fiche produit"
+
+#~ msgid "Promotion"
+#~ msgstr "Promotion"
+
+#~ msgid "Products"
+#~ msgstr "Produits"
+
+#~ msgid "Title page shop"
+#~ msgstr "Titre de la page Boutique"
+
+#~ msgid "This determines the title that will be displayed on the store page."
+#~ msgstr "Détermine le titre de la page boutique."
+
+#~ msgid "Shop Page Display"
+#~ msgstr "Affichage page boutique"
+
+#~ msgid "Show products"
+#~ msgstr "Afficher les produits"
+
+#~ msgid "Show categories &amp; subcategories"
+#~ msgstr "Afficher les catégories et sous-catégories"
+
+#~ msgid "Show both"
+#~ msgstr "Tout afficher"
+
+#~ msgid "This controls what is shown on the product archive."
+#~ msgstr "Détermine ce qui est affiché sur la page liste de produits."
+
+#~ msgid "Default Category Display"
+#~ msgstr "Affichage par défaut de la catégorie"
+
+#~ msgid "Show subcategories"
+#~ msgstr "Afficher les sous-catégories"
+
+#~ msgid "This controls what is shown on category archives."
+#~ msgstr "Détermine ce qui est affiché sur la page liste des catégories."
+
+#~ msgid "Default Product Sorting"
+#~ msgstr "Tri par défaut des produits"
+
+#~ msgid "Default sorting (custom ordering + name)"
+#~ msgstr "Tri par défaut (ordre personnalisé + nom)"
+
+#~ msgid "Popularity (sales)"
+#~ msgstr "Popularité (ventes)"
+
+#~ msgid "Average Rating"
+#~ msgstr "Moyenne des notes"
+
+#~ msgid "Sort by most recent"
+#~ msgstr "Tri par le plus récent"
+
+#~ msgid "Sort by price (asc)"
+#~ msgstr "Tri par prix croissant"
+
+#~ msgid "Sort by price (desc)"
+#~ msgstr "Tri par prix décroissant"
+
+#~ msgid "This controls the default sort order of the catalog."
+#~ msgstr "Détermine le tri par défaut de la liste de produits."
+
+#~ msgid "Add to cart behaviour"
+#~ msgstr "Comportement du panier"
+
+#~ msgid "Redirect to the cart page after successful addition"
+#~ msgstr "Rediriger vers le panier après un ajout réussi"
+
+#~ msgid "Enable AJAX add to cart buttons on archives"
+#~ msgstr ""
+#~ "Activer l’ajout dynamique au panier sur la boutique (sans chargement de "
+#~ "la page)"
+
+#~ msgid "Related contents"
+#~ msgstr "Produits apparentés"
+
+#~ msgid "Show the related contents on a product page"
+#~ msgstr "Afficher les produits apparentés sur chaque fiche produit"
+
+#~ msgid "Specific sidebar for products"
+#~ msgstr "Colonne latérale spécifique pour les produits"
+
+#~ msgid ""
+#~ "You can define settings of the custom sidebar for the entire website on "
+#~ "this %spage%s"
+#~ msgstr ""
+#~ "Vous pouvez définir les réglages de la colonne latérale pour l’ensemble "
+#~ "du site sur cette %spage%s"
+
+#~ msgid "Featured image display"
+#~ msgstr "Affichage des images à la une"
+
+#~ msgid "Crop square"
+#~ msgstr "Recadrage carré"
+
+#~ msgid "Crop landscape"
+#~ msgstr "Recadrage paysage"
+
+#~ msgid "No crop"
+#~ msgstr "Sans recadrage"
+
+#~ msgid "Items number"
+#~ msgstr "Nombre d’éléments"
+
+#~ msgid "Number of products per page"
+#~ msgstr "Nombre de produits par page"
+
+#~ msgid "Number of category per line"
+#~ msgstr "Nombre de catégories par ligne"
+
+#~ msgid "Displays"
+#~ msgstr "Affichage"
+
+#~ msgid "Categories selector"
+#~ msgstr "Sélecteur de catégories"
+
+#~ msgid "Yes"
+#~ msgstr "Oui"
+
+#~ msgid "No"
+#~ msgstr "Non"
+
+#~ msgid ""
+#~ "This option displays at the top of your list of products containing a "
+#~ "combo product categories."
+#~ msgstr ""
+#~ "Cette option affiche en haut de votre liste de produits la liste des "
+#~ "catégories de produits."
+
+#~ msgid "Button \"Add to cart\""
+#~ msgstr "Bouton « Ajouter au panier »"
+
+#~ msgid "Results count"
+#~ msgstr "Nombre de résultats"
+
+#~ msgid "Filters"
+#~ msgstr "Tris"
+
+#~ msgid "List of filters"
+#~ msgstr "Liste de tris"
+
+#~ msgid "Filter by popularity"
+#~ msgstr "Tri par popularité"
+
+#~ msgid "Filter by average rating"
+#~ msgstr "Tri par notes moyennes"
+
+#~ msgid "Filter by newness"
+#~ msgstr "Tri par nouveauté"
+
+#~ msgid "Filter by increasing price"
+#~ msgstr "Tri par tarif croissant"
+
+#~ msgid "Filter by decreasing price"
+#~ msgstr "Tri par tarif décroissant"
+
+#~ msgid "Hide categories"
+#~ msgstr "Cacher les catégories"
+
+#~ msgid "Hide tags"
+#~ msgstr "Cacher les étiquettes"
+
+#~ msgid "Hide UGS reference"
+#~ msgstr "Cacher la référence UGS"
+
+#~ msgid "Hide weight and dimensions"
+#~ msgstr "Cacher le poids et les dimensions"
+
+#~ msgid ""
+#~ "The weight and dimensions are displayed on the product page in the tab "
+#~ "\"additional information\"."
+#~ msgstr ""
+#~ "Le poids et les dimensions sont affichés sur la fiche produit, dans "
+#~ "l’onglet « Informations complémentaires »."
+
+#~ msgid "On the detailed page"
+#~ msgstr "Sur les pages détaillées"
+
+#~ msgid "Title for related products"
+#~ msgstr "Titre des produits apparentés"
+
+#~ msgid "Default expedition terms"
+#~ msgstr "Conditions d’expédition par défaut"
+
+#~ msgid "Products on offer"
+#~ msgstr "Produits en promotion"
+
+#~ msgid "Manage available labels"
+#~ msgstr "Gérer les libellés disponibles"
+
+#~ msgid "Go to this %1$s setting page %2$s to translate these labels."
+#~ msgstr "Pour traduire ces libellés, allez sur cette %1$s page%2$s."
+
+#~ msgid "This label is uneditable and will appear if no label is selected."
+#~ msgstr ""
+#~ "Ce libellé n’est pas modifiable et apparaîtra par défaut si aucun libellé "
+#~ "par défaut n’est choisi."
+
+#~ msgid "Label show on all products on offer"
+#~ msgstr "Libellé affiché sur tous les produits en promotion"
+
+#~ msgid "This option can be overridden on the product"
+#~ msgstr "Cette option pourra être surchargée sur le produit"
+
+#~ msgid "Please, create a new label above, for selecting one."
+#~ msgstr ""
+#~ "Veuillez créer un nouveau label ci-dessus pour pouvoir en sélectionner un."
+
+#~ msgid "Show the percentage of money saved on a product on offer"
+#~ msgstr "Afficher le pourcentage économisé sur un produit en promotion"
+
+#~ msgid ""
+#~ "If you have shopped with us before, please enter your details in the "
+#~ "boxes below. If you are a new customer please proceed to the Billing "
+#~ "&amp; Shipping section."
+#~ msgstr ""
+#~ "Si vous avez déjà effectué un achat avec nous auparavant, veuillez "
+#~ "utiliser le formulaire ci-dessous. Si vous êtes un nouveau client, "
+#~ "veuillez utiliser le formulaire  « Détails de la facturation » pour créer "
+#~ "votre compte et passer commande."
+
+#~ msgid ""
+#~ "Unfortunately your order cannot be processed as the originating bank/"
+#~ "merchant has declined your transaction."
+#~ msgstr ""
+#~ "Malheureusement votre commande ne peut pas être traité, la transaction "
+#~ "entre la banque et le site marchand a échouée."
+
+#~ msgid "Please attempt your purchase again or go to your account page."
+#~ msgstr ""
+#~ "S'il vous plaît essayer à nouveau votre achat ou aller sur la page de "
+#~ "votre de compte."
+
+#~ msgid ""
+#~ "An order has been created for you on %s. To pay for this order please use "
+#~ "the following link.<br />%s"
+#~ msgstr ""
+#~ "Une commande a été créée pour vous sur %s. Pour régler cette commande, "
+#~ "veuillez utiliser le lien suivant.<br />%s"
+
+#~ msgid "Product search"
+#~ msgstr "Rechercher un produit"
+
+#~ msgid "%s review"
+#~ msgid_plural "%s reviews"
+#~ msgstr[0] "%s avis"
+#~ msgstr[1] "%s avis"
+
+#~ msgid "Product Layered Nav Filters"
+#~ msgstr "Produits - Filtres actifs"
+
+#~ msgid "Hide on tablet"
+#~ msgstr "Cacher sur tablette"
+
+#~ msgid "Hide on smartphone"
+#~ msgstr "Cacher sur smartphone"
+
+#~ msgid "Header appearence"
+#~ msgstr "Apparence de l’entête"
+
+#~ msgid "Custom colors"
+#~ msgstr "Couleurs personnalisées"
+
+#~ msgid "White"
+#~ msgstr "Blanc"
+
+#~ msgid "Black"
+#~ msgstr "Noir"
+
+#~ msgid "Product Layered Nav"
+#~ msgstr "Produits - Filtrer par attribut"
+
+#~ msgid "Filter by"
+#~ msgstr "Filtrer par"
+
+#~ msgid "AND"
+#~ msgstr "ET"
+
+#~ msgid "OR"
+#~ msgstr "OU"
+
+#~ msgid "Price Filter"
+#~ msgstr "Produits - Filtrer par prix"
+
+#~ msgid "Filter by price"
+#~ msgstr "Filtrer par prix"
+
+#~ msgid "Display full of product categories. (picture, title)"
+#~ msgstr "Affichage complet des catégories de produits (Image, titre, …)"
+
+#~ msgid "Product Categories Full display"
+#~ msgstr "Catégories des produits - Affichage complet"
+
+#~ msgid "Product Categories"
+#~ msgstr "Catégories des produits"
+
+#~ msgid "Columns number"
+#~ msgstr "Nombre de colonnes"
+
+#~ msgid "Show the sub-category"
+#~ msgstr "Afficher les sous-catégories"
+
+#~ msgid "This widget is not suitable for this area."
+#~ msgstr "Ce widget n’est pas approprié pour cette zone."
+
+#~ msgid "Product Search"
+#~ msgstr "Rechercher un produit"
+
+#~ msgid "All Products"
+#~ msgstr "Tous les produits"
+
+#~ msgid "Product Recently Viewed"
+#~ msgstr "Produits vus récemment "
+
+#~ msgid "Recently Viewed Products"
+#~ msgstr "Produits vus récement"
+
+#~ msgid "Top Rated Products"
+#~ msgstr "Produits - Les mieux notés"
+
+#~ msgid "Pacific Franc"
+#~ msgstr "Franc Pacifique"
+
+#~ msgid "All products"
+#~ msgstr "Tous les produits"
+
+#~ msgid "<sup>*</sup> Order with obligation to pay."
+#~ msgstr "<sup>*</sup> Commande avec obligation de paiement."
+
+#~ msgid "Add"
+#~ msgstr "Ajouter"
+
+#~ msgid "Check out our online store."
+#~ msgstr "De commander sur notre boutique en ligne."
+
+#~ msgid "List of products and categories"
+#~ msgstr "Liste des produits et des catégories"
+
+#~ msgid ""
+#~ "You can custom the number of products or categories to display on the "
+#~ "pages your store."
+#~ msgstr ""
+#~ "Vous pouvez personnaliser le nombre de produits ou de catégories à "
+#~ "afficher sur les pages de votre boutique."
+
+#~ msgid "List of categories"
+#~ msgstr "Liste des catégories"
+
+#~ msgid "Display the list of categories"
+#~ msgstr "Afficher la liste des catégories"
+
+#~ msgid "Buttons \"Add to cart\""
+#~ msgstr "Bouton « Ajouter au panier »"
+
+#~ msgid "This option display buttons \"Add to Cart\" in product lists."
+#~ msgstr ""
+#~ "Cette option affiche les boutons « Ajouter au panier » sur les listes de "
+#~ "produits."
+
+#~ msgid "Result count"
+#~ msgstr "Nombre de résultat"
+
+#~ msgid "Display result count"
+#~ msgstr "Afficher le nombre de résultat"
+
+#~ msgid "Display or not sort the result count."
+#~ msgstr "Afficher ou non le nombre de résultat dans la liste des produits."
+
+#~ msgid "Display"
+#~ msgstr "Afficher"
+
+#~ msgid "Sort list"
+#~ msgstr "Liste de tris"
+
+#~ msgid "Display or not sort list and choice the option."
+#~ msgstr "Afficher ou non la liste de tri et choisir les options disponibles."
+
+#~ msgid "Display the sort list"
+#~ msgstr "Afficher la liste de tri"
+
+#~ msgid "Sort by popularity"
+#~ msgstr "Tri par popularité (ventes)"
+
+#~ msgid "Enable this choice"
+#~ msgstr "Activer ce choix"
+
+#~ msgid "Sort by average rating"
+#~ msgstr "Tri par moyenne des notes"
+
+#~ msgid "Sort by newness"
+#~ msgstr "Tri par le plus récent"
+
+#~ msgid "Sort by price: low to high"
+#~ msgstr "Tri par prix croissant"
+
+#~ msgid "Sort by price: high to low"
+#~ msgstr "Tri par prix décroissant"
+
+#~ msgid "Meta informations"
+#~ msgstr "Méta informations"
+
+#~ msgid "The meta information is displayed on the product page."
+#~ msgstr "Les méta informations sont affichées sur la page du produit."
+
+#~ msgid "Hide"
+#~ msgstr "Cacher"
+
+#~ msgid ""
+#~ "The additional information is displayed on the product page in the tab "
+#~ "\"additional information\"."
+#~ msgstr ""
+#~ "Les informations complémentaires sont affichées dans l’onglet "
+#~ "« Informations complémentaires » de la page produit."
+
+#~ msgid "Expedition Terms default products"
+#~ msgstr "Conditions d’expéditions par défaut"
+
+#~ msgid "Text"
+#~ msgstr "Texte"
+
+#~ msgid "This text is displayed on the products."
+#~ msgstr "Ce texte est affiché sur les fiches produit."
+
+#~ msgid "Disable"
+#~ msgstr "Désactiver"
+
+#~ msgid "Disable buying"
+#~ msgstr "Désactiver l'achat"
+
+#~ msgid ""
+#~ "This option allows you to use the shop without displaying buy buttons and "
+#~ "basket on menu.<br/><strong>Warning:</strong> for the variable product, "
+#~ "lists to choose a variation will not be available on product detail page."
+#~ msgstr ""
+#~ "Cette option permet d’utiliser la fonctionnalité avancée « Boutique » "
+#~ "sans afficher les boutons « Acheter » et le l’accès au panier dans le "
+#~ "menu.<br/><strong>Attention :</strong> pour les produits variables, les "
+#~ "listes permettants de choisir une déclinaison du produit sur la page "
+#~ "produit ne seront pas affichées."
+
+#~ msgid "Update completed successfully."
+#~ msgstr "Mise à jour réussie."
+
+#~ msgid "Expeditions conditions"
+#~ msgstr "Conditions d’expéditions"
+
+#~ msgid "Default terms"
+#~ msgstr "Conditions par défaut"
+
+#~ msgid "No specified conditions"
+#~ msgstr "Aucune condition par défaut."
+
+#~ msgid "Edit the default conditions"
+#~ msgstr "Modifier les conditions par défaut"
+
+#~ msgid "Custum terms"
+#~ msgstr "Conditions personnalisées"
+
+#~ msgid "Specific terms of delivery for this product."
+#~ msgstr "Conditions d’expéditions particulières pour ce produit."
+
+#~ msgid "Your conditions"
+#~ msgstr "Vos conditions"
+
+#~ msgid "%s week"
+#~ msgid_plural "%s weeks"
+#~ msgstr[0] "%s semaine"
+#~ msgstr[1] "%s semaines"
+
+#~ msgid "%s day"
+#~ msgid_plural "%s days"
+#~ msgstr[0] "%s jour"
+#~ msgstr[1] "%s jours"
+
+#~ msgid "%s month"
+#~ msgid_plural "%s months"
+#~ msgstr[0] "%s mois"
+#~ msgstr[1] "%s mois"
+
+#~ msgid "%s year"
+#~ msgid_plural "%s years"
+#~ msgstr[0] "%s an"
+#~ msgstr[1] "%s ans"
+
+#~ msgid "%s minute"
+#~ msgid_plural "%s minutes"
+#~ msgstr[0] "%s minute"
+#~ msgstr[1] "%s minutes"
+
+#~ msgid "%s hour"
+#~ msgid_plural "%s hours"
+#~ msgstr[0] "%s heure"
+#~ msgstr[1] "%s heures"
+
+#~ msgid "%s night"
+#~ msgid_plural "%s nights"
+#~ msgstr[0] "%s nuit"
+#~ msgstr[1] "%s nuits"
+
+#~ msgid "Default label"
+#~ msgstr "Libellé par défaut"
+
+#~ msgid "Promotion label"
+#~ msgstr "Libellé de promotion"
+
+#~ msgid "Ex : +39 (0)660 931 238"
+#~ msgstr "Exemple : 06 60 93 12 38"
+
+#~ msgid "On the list page"
+#~ msgstr "Sur la page liste"
+
+#~ msgid "Show list of categories"
+#~ msgstr "Afficher la liste des catégories"
+
+#~ msgid "Show button \"Add to cart\" on products lists"
+#~ msgstr "Afficher le bouton « Ajouter au panier » sur les listes de produits"
+
+#~ msgid "Show results count on products lists"
+#~ msgstr "Afficher le nombre de résultats dans les listes de produits"
+
+#~ msgid "Show list of filters"
+#~ msgstr "Afficher la liste de tri"
+
+#~ msgid "Enable filtering by popularity"
+#~ msgstr "Activer le tri par popularité"
+
+#~ msgid "Enable filtering by average rating"
+#~ msgstr "Activer le tri par notes moyennes"
+
+#~ msgid "Enable filtering by newness"
+#~ msgstr "Activer le tri par nouveauté"
+
+#~ msgid "Enable filtering by price low to high"
+#~ msgstr "Activer le tri par tarif croissant"
+
+#~ msgid "Enable filtering by price high to low"
+#~ msgstr "Activer le tri par tarif décroissant"
+
+#~ msgid "Product Tags"
+#~ msgstr "Tags des produits"
+
+#~ msgid "General conditions of sale"
+#~ msgstr "Conditions générales de vente"
+
+#~ msgid "My Addresses"
+#~ msgstr "Mes adresses"
+
+#~ msgid "My Address"
+#~ msgstr "Mon adresse"
+
+#~ msgid "Blue"
+#~ msgstr "Bleu"
+
+#~ msgid "Light blue"
+#~ msgstr "Bleu clair"
+
+#~ msgid "Green"
+#~ msgstr "Vert"
+
+#~ msgid "Orange"
+#~ msgstr "Orange"
+
+#~ msgid "Red"
+#~ msgstr "Rouge"
+
+#~ msgid ""
+#~ "You are a member of the site. You can access to <a href=\"%s\" "
+#~ "class=\"alert-link\">the private area</a>."
+#~ msgstr ""
+#~ "Vous êtes membre du site. Vous  pouvez accéder à <a href=« %s » "
+#~ "class=« alert-link »>l’espace privé</a>."
+
+#~ msgid "Web provider name"
+#~ msgstr "Nom de l’hébergeur du site"
+
+#~ msgid "Web provider address"
+#~ msgstr "Adresse de l’hébergeur du site"
+
+#~ msgid "Web provider phone"
+#~ msgstr "Téléphone de l’hébergeur du site"
+
+#~ msgid "Color scheme"
+#~ msgstr "Jeux de couleurs"
+
+#~ msgid "Main content"
+#~ msgstr "Contenu principal"
+
+#~ msgid "Customization of the main components of your website."
+#~ msgstr "Personnalisation des composants principaux de votre site."
+
+#~ msgid "Customization"
+#~ msgstr "Personnalisation"
+
+#~ msgid "Page / Blocs"
+#~ msgstr "Page / Blocs"
+
+#~ msgid "Disable shadow"
+#~ msgstr "Désactiver l'ombre"
+
+#~ msgid "Opacity"
+#~ msgstr "Opacité"
+
+#~ msgid "Bottom of page"
+#~ msgstr "Bas de page"
+
+#~ msgid "Block area background"
+#~ msgstr "Arrière-plan de la zone des blocs"
+
+#~ msgid "Blocks"
+#~ msgstr "Blocs"
+
+#~ msgid "Blocs text"
+#~ msgstr "Texte des blocs"
+
+#~ msgid ""
+#~ "These additional information are displayed on the page of a product in "
+#~ "the \"additional information\" tab."
+#~ msgstr ""
+#~ "Ces informations sont affichées dans la fiche d’un produit dans l’onglet "
+#~ "« Caractéristiques »."
+
+#~ msgid ""
+#~ "This option allows you to use the shop without displaying prices, buy "
+#~ "buttons, sort by price, widget filter price and basket on menu.<br/"
+#~ "><strong>Warning:</strong> for the variable product, lists to choose a "
+#~ "variation will not be available on product detail page "
+#~ msgstr ""
+#~ "Cette option permet d’utiliser la boutique sans afficher les prix des "
+#~ "produits, les boutons « acheter », le tri par prix, le widget "
+#~ "« Produits : filtrer par prix » et le panier présent dans le menu.<br/"
+#~ "><strong>Attention : </strong>les listes permettant de choisir une "
+#~ "variation ne seront pas disponibles sur la page détaillée du produit."
+
+#~ msgid ""
+#~ "This option allows you to use the shop without displaying prices, buy "
+#~ "buttons, sort by price, widget filter price and basket on menu. "
+#~ "<strong>Warning:</strong> for the variable product, lists to choose a "
+#~ "variation will not be available on product detail page "
+#~ msgstr ""
+#~ "Cette option permet d’utiliser la boutique sans afficher les prix des "
+#~ "produits, les boutons « acheter », le tri par prix, le widget "
+#~ "« Produits : filtrer par prix », le panier présent dans le menu. "
+#~ "<strong>Attention : </strong>les listes permettant choisir une variation "
+#~ "ne sera pas disponible sur la page détaillée du produit."
+
+#~ msgid ""
+#~ "This option allows you to use the shop without displaying prices, buy "
+#~ "buttons, sort lidte by price, widget filter price and basket. "
+#~ "<strong>Warning:</strong> for the variable product, lists to choose a "
+#~ "variation will not be available on product detail page "
+#~ msgstr ""
+#~ "Cette option permet d’utiliser la boutique sans afficher les prix des "
+#~ "produits, les boutons « acheter », les listes permettant choisir une "
+#~ "variation ne sera pas disponible sur la page détaillée du produit"
+
+#~ msgid "Order: %s"
+#~ msgstr "Commande: %s"
+
+#~ msgid "Transparent background"
+#~ msgstr "Arrière-plan transparent"
+
+#~ msgid "%s version"
+#~ msgstr "Version %s"
+
+#~ msgid "Private result search page"
+#~ msgstr "Page privée de résultats de recherche"
+
+#~ msgid "Private keywords page"
+#~ msgstr "Page privée de mot-clés"
+
+#~ msgid "Public keywords page"
+#~ msgstr "Page publique de mot-clés"
+
+#~ msgid "Public result search page"
+#~ msgstr "Page publique de résultats de recherche"
+
+#~ msgid "Keywords page"
+#~ msgstr "Page de mot-clés"
+
+#~ msgid "Result search page"
+#~ msgstr "Page de résultats de recherche"
+
+#~ msgid "Sitemap"
+#~ msgstr "Plan du site"
+
+#~ msgid "Legal notices"
+#~ msgstr "Mentions légales"
+
+#~ msgid "There is no result for "
+#~ msgstr "Aucun r&eacute;sultat ne correspond &agrave; la recherche"
+
+#~ msgid "Product - Sidebar"
+#~ msgstr "Produit - Colonne latérale"
+
+#~ msgid "Display buttons"
+#~ msgstr "Afficher les boutons"

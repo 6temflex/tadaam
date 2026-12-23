@@ -1,0 +1,541 @@
+# Copyright (C) 2024 6tem9
+# This file is distributed under the .
+msgid ""
+msgstr ""
+"Project-Id-Version: conciergerie 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/conciergerie\n"
+"POT-Creation-Date: 2024-04-15T16:22:22+02:00\n"
+"PO-Revision-Date: 2024-04-15 16:28+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.4.2\n"
+"X-Domain: conciergerie\n"
+
+#. Theme Name of the theme
+msgid "conciergerie"
+msgstr "conciergerie"
+
+#. Theme URI of the theme
+#. Author URI of the theme
+msgid "http://www.6tem9.com/"
+msgstr "http://www.6tem9.com/"
+
+#. Description of the theme
+msgid "Thème du site Conciergerie"
+msgstr "Thème du site Conciergerie"
+
+#. Author of the theme
+msgid "6tem9"
+msgstr "6tem9"
+
+#. Template Name of the theme
+msgid "404"
+msgstr "404"
+
+#. Template Name of the theme
+msgid "Espace personnel / Accueil"
+msgstr "Espace personnel / Accueil"
+
+#: admin/accueil.php:104
+msgid "New requests"
+msgstr "Nouvelles demandes"
+
+#: admin/accueil.php:105
+msgid "updated"
+msgstr "mise à jour"
+
+#: admin/accueil.php:162 admin/mesPrestations.php:215
+#: admin/mesPrestationsDetailUne.php:88
+msgid "by"
+msgstr "par"
+
+#: admin/accueil.php:166
+msgid "By resident"
+msgstr "Par le résident"
+
+#: admin/accueil.php:202
+msgid "Process the request"
+msgstr "Traiter la demande"
+
+#: admin/accueil.php:205
+msgid "Resident information"
+msgstr "Profil du résident"
+
+#: admin/accueil.php:214
+msgid "View all demands"
+msgstr "Voir toutes les demandes"
+
+#: admin/accueil.php:242
+msgid "New request"
+msgstr "Nouvelle demande"
+
+#: admin/accueil.php:247
+msgid "Our teams are at your service..."
+msgstr "Nos équipes sont à votre écoute…"
+
+#: admin/accueil.php:265
+msgid "Be contacted"
+msgstr "Être recontacté(e)"
+
+#: admin/accueil.php:271
+msgid "We will get back to you very quickly"
+msgstr "Nous vous recontactons très rapidement"
+
+#: admin/accueil.php:289
+msgid "List of your demands"
+msgstr "Liste de vos demandes"
+
+#: admin/accueil.php:294
+msgid "Quotes, messages..."
+msgstr "Devis, messages …"
+
+#: admin/accueil.php:350
+msgid "Last updates"
+msgstr "Dernières mises à jour"
+
+#: admin/accueil.php:351
+msgid "update"
+msgstr "mise à jour"
+
+#: admin/accueil.php:464
+msgid "Process the requests"
+msgstr "Traiter les demandes"
+
+#: admin/accueil.php:467
+msgid "Résident Information"
+msgstr "Profil du résident"
+
+#: admin/accueil.php:475
+msgid "See all requests"
+msgstr "Voir toutes les demandes"
+
+#. Template Name of the theme
+msgid "Espace personnel / Admin / Prestations / Vue Kanban"
+msgstr "Espace personnel / Admin / Prestations / Vue Kanban"
+
+#. Template Name of the theme
+msgid "Espace personnel / Client / Demande Prestation"
+msgstr "Espace personnel / Client / Demande Prestation"
+
+#: admin/demandePrestation.php:59
+msgid "Describe your request"
+msgstr "Décrivez votre demande"
+
+#: admin/demandePrestation.php:94
+msgid "Type of service"
+msgstr "Type de prestation"
+
+#: admin/demandePrestation.php:96
+msgid "Choose a type of service"
+msgstr "Choisir un type de prestation"
+
+#: admin/demandePrestation.php:122
+msgid "Other"
+msgstr "Autre"
+
+#: admin/demandePrestation.php:185
+msgid "Cancel"
+msgstr "Annuler"
+
+#. Template Name of the theme
+msgid "Espace personnel / Concierge / MODIFY Demande Prestation"
+msgstr "Espace personnel / Concierge / MODIFY Demande Prestation"
+
+#. Template Name of the theme
+msgid ""
+"Espace personnel / Concierge / Demande Prestation RAPIDE (par concierge)"
+msgstr ""
+"Espace personnel / Concierge / Demande Prestation RAPIDE (par concierge)"
+
+#. Template Name of the theme
+msgid ""
+"Espace personnel / Concierge / Demande Prestation RAPIDE (par concierge "
+"prestataire connu)"
+msgstr ""
+"Espace personnel / Concierge / Demande Prestation RAPIDE (par concierge "
+"prestataire connu)"
+
+#. Template Name of the theme
+msgid "Espace personnel / Concierge / Demande Prestation (par concierge)"
+msgstr "Espace personnel / Concierge / Demande Prestation (par concierge)"
+
+#. Template Name of the theme
+msgid "Espace personnel / Client / Demande Rapide"
+msgstr "Espace personnel / Client / Demande Rapide"
+
+#: admin/demandeRapideClient.php:63
+msgid "Request to be contacted"
+msgstr "Être recontacté(e)"
+
+#: admin/demandeRapideClient.php:91
+msgid "If you would like to leave a message regarding your request"
+msgstr "Si vous souhaitez nous laisser un message"
+
+#: admin/demandeRapideClient.php:107
+msgid "Send your request"
+msgstr "Envoyer votre demande"
+
+#: admin/menu-resident.php:312 admin/menu-resident.php:339 admin/menu.php:423
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#: admin/menu-resident.php:343 admin/page-templates/menus/menu-client.php:23
+#: admin/page-templates/menus/menu-client.php:25
+msgid "New Request"
+msgstr "Nouvelle demande"
+
+#: admin/menu-resident.php:347 admin/page-templates/menus/menu-client.php:64
+#: admin/page-templates/menus/menu-client.php:66
+msgid "Current Requests"
+msgstr "Demandes en cours"
+
+#: admin/menu-resident.php:369 admin/menu.php:455
+msgid "Change password"
+msgstr "Modifier le mot de passe"
+
+#: admin/menu-resident.php:375 admin/menu.php:463
+msgid "Log out"
+msgstr "Déconnexion"
+
+#. Template Name of the theme
+msgid "Espace personnel / Client / Mes Prestations"
+msgstr "Espace personnel / Client / Mes Prestations"
+
+#: admin/mesPrestations.php:153
+msgid "created on"
+msgstr "créée le"
+
+#: admin/mesPrestations.php:166
+msgid "more details"
+msgstr "plus de détails"
+
+#: admin/mesPrestations.php:209
+msgid "Last intervention"
+msgstr "Dernière intervention"
+
+#: admin/mesPrestations.php:219 admin/mesPrestationsDetailUne.php:92
+msgid "by me"
+msgstr "par moi"
+
+#: admin/mesPrestations.php:233
+msgid "quote selected"
+msgstr "devis sélectionné"
+
+#: admin/mesPrestations.php:239
+msgid "quote(s) waiting"
+msgstr "devis sélectionné(s)"
+
+#: admin/mesPrestations.php:241
+msgid "message(s)"
+msgstr "message(s)"
+
+#. Template Name of the theme
+msgid "Espace personnel / Client / Une prestation (vision résident)"
+msgstr "Espace personnel / Client / Une prestation (vision résident)"
+
+#: admin/mesPrestationsDetailUne.php:111
+msgid "Subject"
+msgstr "Sujet"
+
+#: admin/mesPrestationsDetailUne.php:127
+msgid "Suggested solutions"
+msgstr "Solutions proposées"
+
+#: admin/mesPrestationsDetailUne.php:136
+msgid "View the file"
+msgstr "Voir le fichier"
+
+#: admin/mesPrestationsDetailUne.php:163
+msgid "Leave a response for your concierge"
+msgstr "Laissez une réponse à votre intervenant"
+
+#: admin/mesPrestationsDetailUne.php:176
+msgid "Choose a proposal"
+msgstr "Choisir une proposition"
+
+#: admin/mesPrestationsDetailUne.php:199
+msgid "None"
+msgstr "Aucune"
+
+#: admin/mesPrestationsDetailUne.php:202
+msgid "Not chosen"
+msgstr "Non choisi"
+
+#: admin/mesPrestationsDetailUne.php:215
+msgid "Your message"
+msgstr "Votre message"
+
+#: admin/mesPrestationsDetailUne.php:228
+msgid "Confirm the information above?"
+msgstr "Confirmez les informations ci-dessus ?"
+
+#: admin/mesPrestationsDetailUne.php:228
+msgid "Make sure you have chosen the option that suits you best."
+msgstr ""
+"Assurez-vous d’avoir bien choisi la proposition qui vous convient le mieux."
+
+#: admin/mesPrestationsDetailUne.php:237
+msgid "Validate and send"
+msgstr "Valider et envoyer"
+
+#. Template Name of the theme
+msgid "Mon compte"
+msgstr "Mon compte"
+
+#: admin/monCompte.php:38
+msgid "My datas"
+msgstr "Mes informations"
+
+#. Template Name of the theme
+msgid "Espace personnel / Mon profil"
+msgstr "Espace personnel / Mon profil"
+
+#: admin/monProfil.php:35
+msgid "My profile"
+msgstr "Mon profil"
+
+#. Template Name of the theme
+msgid "Espace personnel / Mes adresses"
+msgstr "Espace personnel / Mes adresses"
+
+#. Template Name of the theme
+msgid "Espace personnel / Détail commande"
+msgstr "Espace personnel / Détail commande"
+
+#. Template Name of the theme
+msgid "Espace personnel / Liste de commandes"
+msgstr "Espace personnel / Liste de commandes"
+
+#: admin/page-templates/menus/menu-client.php:50
+msgid "All Requests"
+msgstr "Voir toutes les demandes"
+
+#: admin/page-templates/menus/menu-client.php:73
+#: admin/page-templates/menus/menu-client.php:75
+msgid "Past Requests"
+msgstr "Anciennes demandes"
+
+#: admin/page-templates/prestations/CI-demande-visionClient.php:10
+msgid "Details of the initial request"
+msgstr "Détails de la demande initiale"
+
+#: admin/page-templates/prestations/CI-demande-visionClient.php:43
+msgid "Request ID"
+msgstr "ID Demande"
+
+#: admin/page-templates/prestations/CI-demande-visionClient.php:49
+msgid "Request date"
+msgstr "Date demande"
+
+#: admin/page-templates/prestations/CI-demande-visionClient.php:55
+msgid "Request type"
+msgstr "Type demande"
+
+#: admin/page-templates/prestations/CI-demande-visionClient.php:61
+msgid "Number of pers."
+msgstr "Nb personnes"
+
+#: admin/page-templates/prestations/CI-demande-visionClient.php:68
+msgid "Supported"
+msgstr "Prise en charge"
+
+#: admin/page-templates/prestations/CI-demande-visionClient.php:75
+msgid "Execution date"
+msgstr "Date d’exécution"
+
+#: admin/page-templates/prestations/CI-demande-visionClient.php:81
+msgid "Destination"
+msgstr "Destination"
+
+#: admin/page-templates/prestations/CI-demande-visionClient.php:88
+msgid "Options"
+msgstr "Options"
+
+#: admin/page-templates/prestations/CI-demande-visionClient.php:95
+msgid "Comments"
+msgstr "Commentaires"
+
+#: admin/page-templates/prestations/Resident-demande-historique.php:15
+msgid "Messages history"
+msgstr "Historique des échanges"
+
+#. Template Name of the theme
+msgid "Espace personnel / Centres / Paramètres"
+msgstr "Espace personnel / Centres / Paramètres"
+
+#. Template Name of the theme
+msgid "Espace personnel / Statistiques / Général"
+msgstr "Espace personnel / Statistiques / Général"
+
+#. Template Name of the theme
+msgid "Espace personnel / Prestataire / Creer Prestataire"
+msgstr "Espace personnel / Prestataire / Creer Prestataire"
+
+#. Template Name of the theme
+msgid "Espace personnel / Tableau de bord"
+msgstr "Espace personnel / Tableau de bord"
+
+#. Template Name of the theme
+msgid "Espace personnel / Clients - Lister"
+msgstr "Espace personnel / Clients - Lister"
+
+#. Template Name of the theme
+msgid "Espace personnel / Création fiche pro"
+msgstr "Espace personnel / Création fiche pro"
+
+#. Template Name of the theme
+msgid "Espace personnel / FTP"
+msgstr "Espace personnel / FTP"
+
+#. Template Name of the theme
+msgid "Espace personnel / WebToPrint"
+msgstr "Espace personnel / WebToPrint"
+
+#. Template Name of the theme
+msgid "Espace personnel / Abonnement"
+msgstr "Espace personnel / Abonnement"
+
+#. Template Name of the theme
+msgid "Espace personnel / Actions / RDV Annulés"
+msgstr "Espace personnel / Actions / RDV Annulés"
+
+#. Template Name of the theme
+msgid "Espace personnel / Liste des actualités privées"
+msgstr "Espace personnel / Liste des actualités privées"
+
+#. Template Name of the theme
+msgid "Espace personnel / Compte professionnel"
+msgstr "Espace personnel / Compte professionnel"
+
+#. Template Name of the theme
+msgid "Espace personnel / Contacts FRP2i"
+msgstr "Espace personnel / Contacts FRP2i"
+
+#. Template Name of the theme
+msgid "Espace personnel / Conversation"
+msgstr "Espace personnel / Conversation"
+
+#. Template Name of the theme
+msgid "Espace personnel / RDV / Démarrer Consultation"
+msgstr "Espace personnel / RDV / Démarrer Consultation"
+
+#. Template Name of the theme
+msgid "Espace personnel / Ajout-modification de contenu"
+msgstr "Espace personnel / Ajout-modification de contenu"
+
+#. Template Name of the theme
+msgid "Espace personnel / Exports"
+msgstr "Espace personnel / Exports"
+
+#. Template Name of the theme
+msgid "Espace personnel / Favoris"
+msgstr "Espace personnel / Favoris"
+
+#. Template Name of the theme
+msgid "Espace personnel / Avis / Gestion"
+msgstr "Espace personnel / Avis / Gestion"
+
+#. Template Name of the theme
+msgid "Espace centre / Reglements / Historiques"
+msgstr "Espace centre / Reglements / Historiques"
+
+#. Template Name of the theme
+msgid "Espace centre / Relances / Historiques"
+msgstr "Espace centre / Relances / Historiques"
+
+#. Template Name of the theme
+msgid "Espace personnel / Page horaires"
+msgstr "Espace personnel / Page horaires"
+
+#. Template Name of the theme
+msgid "Espace personnel / Informations de facturation"
+msgstr "Espace personnel / Informations de facturation"
+
+#. Template Name of the theme
+msgid "Espace personnel / Liste de contenus"
+msgstr "Espace personnel / Liste de contenus"
+
+#. Template Name of the theme
+msgid "Espace personnel / Liste factures"
+msgstr "Espace personnel / Liste factures"
+
+#. Template Name of the theme
+msgid "Espace personnel / Messagerie"
+msgstr "Espace personnel / Messagerie"
+
+#. Template Name of the theme
+msgid "Espace personnel / Page ouverture compte pro"
+msgstr "Espace personnel / Page ouverture compte pro"
+
+#. Template Name of the theme
+msgid "Espace personnel / Page privée type"
+msgstr "Espace personnel / Page privée type"
+
+#. Template Name of the theme
+msgid "Espace personnel / SMS / Actions"
+msgstr "Espace personnel / SMS / Actions"
+
+#. Template Name of the theme
+msgid "Espace personnel / Utilisateurs / Lister"
+msgstr "Espace personnel / Utilisateurs / Lister"
+
+#. Template Name of the theme
+msgid "My / Règlement consultation"
+msgstr "My / Règlement consultation"
+
+#. Template Name of the theme
+msgid "Espace personnel / Connexion"
+msgstr "Espace personnel / Connexion"
+
+#. Template Name of the theme
+msgid "Contact"
+msgstr "Contact"
+
+#. Template Name of the theme
+msgid "Désabonnement newsletter"
+msgstr "Désabonnement newsletter"
+
+#. Template Name of the theme
+msgid "Espace personnel / Inscription"
+msgstr "Espace personnel / Inscription"
+
+#. Template Name of the theme
+msgid "Page standard"
+msgstr "Page standard"
+
+#. Template Name of the theme
+msgid "Page unsuscribe"
+msgstr "Page unsuscribe"
+
+#. Template Name of the theme
+msgid "Page WooCommerce"
+msgstr "Page WooCommerce"
+
+#. Template Name of the theme
+msgid "Sitemap"
+msgstr "Sitemap"
+
+#. Template Name of the theme
+msgid "Page une compétence"
+msgstr "Page une compétence"
+
+#. Template Name of the theme
+msgid "Gestion des alertes"
+msgstr "Gestion des alertes"
+
+#. Template Name of the theme
+msgid "Livre d'or"
+msgstr "Livre d’or"
+
+#. Template Name of the theme
+msgid "Nos Services"
+msgstr "Nos Services"
+
+#, fuzzy
+#~| msgid "View all demands"
+#~ msgid "New demand"
+#~ msgstr "Voir toutes les demandes"

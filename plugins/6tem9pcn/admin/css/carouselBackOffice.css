@@ -1,0 +1,84 @@
+#subtitlePhotoField, #slideLinkField, #buttonText { 
+font-size: 1.1em;
+width: 100%;
+outline: none;
+}
+
+#photoField {
+height: 25px;
+width: 25px;
+margin-top: 0;
+}
+
+#photoField:checked:before {
+vertical-align: middle;
+width: 9px;
+height: 9px;
+margin: 7px;
+line-height: 16px;
+}
+
+#fieldSlideLink { width: 100%; }
+
+#containerSlideType {
+line-height: 25px;
+margin-bottom: 20px;
+}
+
+#containerSlideType label {
+font-size: 20px;
+margin-right: 10px;
+color: #959595;
+}
+
+#metaboxPhoto .inside {
+padding: 15px;
+margin: 0;
+}
+
+.customUploader .customMediaImage {
+margin: 0 auto 10px auto;
+display: block;
+height: auto;
+width: 100%;
+}
+
+.customUploader.previewSlideFormat .customMediaImage { width: 100%; }
+/*.customUploader .customMediaAdd, .customUploader .customMediaRemove { padding: 15px 15px 0 15px; }*/
+.customMediaRemove { padding-top: 5px; }
+.customUploader.previewSlideFormat .dashicons-image-crop { 
+position: absolute;
+top: 50%;
+width: 100%;
+font-size: 50px;
+color: #000;
+}
+
+#containerImageOption {
+width: 100%;
+line-height: 40px;
+}
+
+#containerImageOption label.labelTitle {
+margin-right: 7px;
+font-weight: 800;
+}
+
+#extraInformations table th, #displayOptions table th { text-align: left; width: 250px; }
+#extraInformations table tr, #displayOptions table tr { line-height: 50px; }
+
+#displayOptions select { width: 100%; height: 40px; }
+
+/*#metaboxPhoto .customMediaModify { display: block; padding: 15px; }*/
+/*#metaboxPhoto .customMediaModify img { margin-top: 15px; }*/
+#minor-publishing-actions, #edit-slug-box, .hideNotice { display: none; }
+
+.column-slideThumbnail { width: 250px; }
+
+.column-date { width: 10%; }
+
+.widefat th.column-slideOrderPostType,
+.column-slideOrderPostType{width: 3em;text-align:center;}
+td.column-slideOrderPostType{ color:#ccc;  }
+
+#preview-action{ display: none; }

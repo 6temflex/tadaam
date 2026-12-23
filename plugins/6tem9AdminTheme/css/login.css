@@ -1,0 +1,81 @@
+@import url("http://fonts.googleapis.com/css?family=Basic");
+
+html, body {
+/* background: url('images/backgroundLogin.png') !important; */
+}
+
+.login-action-lostpassword #nav, .login-action-resetpass #nav, .login-action-resetpass p.reset-pass a { display: none; }
+
+#login {
+width: 320px;
+padding: 60px 0 0;
+margin: auto;
+}
+
+.login h1 a {
+background: none;
+background-size: auto;
+width: 314px;
+height: auto;
+text-indent: -9999px;
+overflow: hidden;
+padding-bottom: 10px;
+display: block;
+margin: 0 auto;
+}
+
+
+.login h1 a img {
+display: block;
+width: 100%;
+height: auto;
+}
+
+.login form {
+background: #f7f4ee!important;
+border-radius: 10px;
+-moz-border-radius: 10px;
+-webkit-border-radius: 10px;
+-khtml-border-radius: 10px;
+/*border: 1px solid #E5E5E5;*/
+border: none;
+-moz-box-shadow: 0 1px 6px rgba(0,0,0,0.3);
+-ms-box-shadow: 0 1px 6px rgba(0,0,0,0.3);
+-webkit-box-shadow: 0 1px 6px rgba(0,0,0,0.3);
+box-shadow: 0 1px 6px rgba(0,0,0,0.3);
+}
+
+.login form .input {
+font-weight: 200;
+font-size: 24px;
+line-height: 1;
+width: 100%;
+padding: 3px;
+margin-top: 2px;
+margin-right: 6px;
+margin-bottom: 16px;
+border: 1px solid #d2c080;
+background: #FBFBFB;
+outline: none;
+-moz-box-shadow: inset 1px 1px 2px rgba(200,200,200,0.2);
+-webkit-box-shadow: inset 1px 1px 2px rgba(200,200,200,0.2);
+box-shadow: inset 1px 1px 2px rgba(200,200,200,0.2);
+}
+
+.login label {
+color: #6d2a3d;
+font-size: 15px;
+/*font-weight: bold;*/
+text-shadow: 1px 1px 2px #F0EAC8;
+font-family: 'Basic', sans-serif;
+}
+
+.login form .forgetmenot label {
+font-size: 13px;
+line-height: 22px;
+}
+
+.login #nav a, .login #backtoblog a {
+color: #6d2a3d!important;
+text-shadow: none;
+}

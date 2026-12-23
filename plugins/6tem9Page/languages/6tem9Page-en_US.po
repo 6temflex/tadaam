@@ -1,0 +1,140 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: 6tem9Page\n"
+"POT-Creation-Date: 2015-04-16 14:13+0100\n"
+"PO-Revision-Date: 2015-04-16 14:13+0100\n"
+"Last-Translator: \n"
+"Language-Team: 6tem9\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 1.5.7\n"
+"X-Poedit-Basepath: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Poedit-KeywordsList: __\n"
+"X-Poedit-SearchPath-0: /Users/guillaumealtemaire/Desktop/"
+"Transfert/6tem9Page\n"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:57
+msgid "Free pages"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:58
+msgid "Free page"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:59
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:60
+msgid "Add page"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:61
+msgid "Edit page"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:62
+msgid "New page"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:63
+msgid "View page"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:64
+msgid "Search page"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:65
+msgid "No page found"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:66
+msgid "No page found in Trash"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:185
+msgid "Edit this item"
+msgstr "Editer"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:295
+msgid "Free"
+msgstr "Libre"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:297
+msgid "Testimonials"
+msgstr "Témoignages"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:299
+msgid "Contact"
+msgstr "Contact"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:301
+msgid "Legal notices"
+msgstr "Mentions légales"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/6tem9Page.php:303
+msgid "Hidden"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/update/plugin-updater.php:380
+msgid "An Unexpected HTTP Error occurred during the API request."
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/update/plugin-updater.php:380
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/update/plugin-updater.php:545
+msgid "Try again"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/update/plugin-updater.php:421
+msgid "An unknown error occurred"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/update/plugin-updater.php:457
+msgid ""
+"The plugin has been updated, but could not be reactivated. Please reactivate "
+"it manually."
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/update/plugin-updater.php:458
+msgid "Plugin reactivated successfully. "
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/update/plugin-updater.php:480
+msgid " Plugin Updates"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/update/plugin-updater.php:519
+msgid "Username: "
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/update/plugin-updater.php:523
+msgid "Email: "
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/update/plugin-updater.php:529
+msgid "Key: "
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/update/plugin-updater.php:540
+msgid "Edit Key"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9Page/update/plugin-updater.php:550
+msgid "Add Key"
+msgstr ""
+
+#~ msgid "Special pages"
+#~ msgstr "Pages"
+
+#~ msgid "Home page"
+#~ msgstr "Home"
+
+#~ msgid "News Item"
+#~ msgstr "News"
+
+#~ msgid "Featured Image"
+#~ msgstr "Featured image"
+
+#~ msgid "NewsSingular"
+#~ msgstr "News"

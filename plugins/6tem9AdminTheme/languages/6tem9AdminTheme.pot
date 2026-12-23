@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: 6tem9AdminTheme\n"
+"POT-Creation-Date: 2014-07-03 11:50+0100\n"
+"PO-Revision-Date: 2014-07-03 11:52+0100\n"
+"Last-Translator: \n"
+"Language-Team: 6tem9 <contact@6tem9.com>\n"
+"Language: English\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 1.5.7\n"
+"X-Poedit-KeywordsList: _;_e;__\n"
+"X-Poedit-Basepath: /Users/guillaumealtemaire/Desktop/"
+"Transfert/6tem9AdminTheme\n"
+"X-Poedit-SearchPath-0: /Users/guillaumealtemaire/Desktop/"
+"Transfert/6tem9AdminTheme\n"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionNetwork.php:9
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionNetwork.php:23
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:106
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:200
+msgid "Administration"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionNetwork.php:36
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:206
+msgid "Settings has been updated."
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionNetwork.php:59
+msgid "New sites will have this site configuration :"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionNetwork.php:86
+msgid ""
+"Your network doesn't have sites, create one to use network functionnalities "
+"for administration options."
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:106
+msgid "Back office"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:123
+msgid "Description"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:125
+msgid ""
+"This option page allow you to customize the header, footer admin page and "
+"the login page."
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:220
+msgid "Favicon"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:225
+msgid "Choose a favicon"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:233
+msgid "Logo"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:239
+msgid "Choose a logo"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:246
+msgid "Background color"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:255
+msgid "Header"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:258
+msgid "Show a header in back office"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:264
+msgid "Slogan"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:268
+msgid "Show slogan in header"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:285
+msgid "Advanced options"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:291
+msgid "TinyMce Editor"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:295
+msgid "Rich"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:297
+msgid "Simple"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:299
+msgid "Essential"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:306
+msgid "Footer text"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:315
+msgid "Site version"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:324
+msgid "Custom Post Types Icons"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:350
+msgid "Admin bar"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:353
+msgid "Show top admin bar in front"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:358
+msgid "Updates"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:361
+msgid "Show Plugins and Wordpress updates"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:366
+msgid "Wordpress version"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:369
+msgid "Show Wordpress version in footer"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:377
+msgid "Wordpress SEO"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:380
+msgid "Enable SEO score"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:390
+msgid "Save all options"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:395
+msgid "Restore default options"
+msgstr ""

@@ -1,0 +1,52 @@
+@font-face {
+    font-family: 'Janson Text LT Std';
+    src: url('JansonTextLTStd-Bold.eot');
+    src: local('Janson Text LT Std 75 Bold'), local('JansonTextLTStd-Bold'),
+        url('JansonTextLTStd-Bold.eot?#iefix') format('embedded-opentype'),
+        url('JansonTextLTStd-Bold.woff2') format('woff2'),
+        url('JansonTextLTStd-Bold.woff') format('woff'),
+        url('JansonTextLTStd-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Janson Text LT Std';
+    src: url('JansonTextLTStd-Italic.eot');
+    src: local('Janson Text LT Std 56 Italic'), local('JansonTextLTStd-Italic'),
+        url('JansonTextLTStd-Italic.eot?#iefix') format('embedded-opentype'),
+        url('JansonTextLTStd-Italic.woff2') format('woff2'),
+        url('JansonTextLTStd-Italic.woff') format('woff'),
+        url('JansonTextLTStd-Italic.ttf') format('truetype');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Janson Text LT Std';
+    src: url('JansonTextLTStd-Roman.eot');
+    src: local('Janson Text LT Std 55 Roman'), local('JansonTextLTStd-Roman'),
+        url('JansonTextLTStd-Roman.eot?#iefix') format('embedded-opentype'),
+        url('JansonTextLTStd-Roman.woff2') format('woff2'),
+        url('JansonTextLTStd-Roman.woff') format('woff'),
+        url('JansonTextLTStd-Roman.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Janson Text LT Std';
+    src: url('JansonTextLTStd-BoldItalic.eot');
+    src: local('Janson Text LT Std 76 Bold Italic'), local('JansonTextLTStd-BoldItalic'),
+        url('JansonTextLTStd-BoldItalic.eot?#iefix') format('embedded-opentype'),
+        url('JansonTextLTStd-BoldItalic.woff2') format('woff2'),
+        url('JansonTextLTStd-BoldItalic.woff') format('woff'),
+        url('JansonTextLTStd-BoldItalic.ttf') format('truetype');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+

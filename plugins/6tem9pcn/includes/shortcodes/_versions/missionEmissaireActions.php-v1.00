@@ -1,0 +1,198 @@
+<?php
+// --------------------------------------------------------------------------------
+//
+//		actions possibles pour les MISSIONS
+//		coté EMISSAIRE (livreur)
+// --------------------------------------------------------------------------------
+//
+//
+//
+//
+//
+//
+//
+// --------------------------------------------------------------------------------
+
+
+
+// =================================================================================
+//
+// ajout des shortcodes
+//
+// =================================================================================
+// Liste des missions qui sont dispos pour MOi
+// * Utilisation : [missions_disponibles compact="true" radius="15"]
+add_shortcode('missions_disponibles', 'market_list_available_missions');
+
+// =================================================================================
+//
+// ajout des actions
+//
+// =================================================================================
+
+
+
+// =================================================================================
+//
+// FONCTIONS
+//
+// =================================================================================
+
+// --------------------------------------------------------------------------------
+// Liste des missions qui sont dispos pour MOi
+// --------------------------------------------------------------------------------
+function market_list_available_missions($atts) 
+{
+    // -------------------------------------
+    // 1. Paramétrage du shortcode
+    // -------------------------------------
+    $atts = shortcode_atts([
+        'compact' => 'false', 
+        'radius'  => 20 // Rayon de recherche par défaut en kilomètres
+    ], $atts);
+    
+    $is_compact = ($atts['compact'] === 'true');
+
+    // -------------------------------------
+    // 2. Vérification des accès de base
+    // -------------------------------------
+    if (!is_user_logged_in()) {
+        return '<div class="alert alert-warning text-center">Connectez-vous pour voir les missions disponibles.</div>';
+    }
+
+    $current_user_id = get_current_user_id();
+    $client = new cClient(['wpUserID' => $current_user_id]);
+    
+    // -------------------------------------
+    // Vérification du statut "Émissaire"
+    // -------------------------------------
+    if (!$client->isMyProfileEmissaire()) {
+        return '<div class="alert alert-info text-center">Veuillez compléter et valider votre profil émissaire pour accéder aux missions.</div>';
+    }
+
+    // -------------------------------------
+    // 3. Récupération des préférences et de la position
+    // -------------------------------------
+    $user_lat = get_user_meta($current_user_id, '_lat', true);
+    $user_lng = get_user_meta($current_user_id, '_lng', true);
+
+    if (!$user_lat || !$user_lng) {
+        return '<div class="alert alert-warning text-center">Veuillez configurer votre adresse dans votre profil pour trouver des missions à proximité.</div>';
+    }
+
+    // A. Surcharge du rayon par la préférence du client (s'il en a défini une)
+    $client_radius = $client->getRayonRecherche();
+    $radius = ($client_radius > 0) ? (float)$client_radius : (float)$atts['radius'];
+
+    // B. Détermination des tailles de colis acceptées
+    $max_size = $client->getMaxParcelSize();
+    $allowed_sizes = ['light']; // Par défaut, tout le monde peut prendre du léger
+    
+    jsLogs("max_size = ".$max_size);    
+    if ($max_size === 'medium') {
+        $allowed_sizes = ['light', 'medium'];
+    } elseif ($max_size === 'heavy') {
+        $allowed_sizes = ['light', 'medium', 'heavy'];
+    } elseif ($max_size === 'extra') {
+        $allowed_sizes = ['light', 'medium', 'heavy', 'extra'];
+    }
+
+    // Affichage d'un petit bandeau si l'utilisateur est en mode "Ne pas déranger"
+    $dnd_notice = '';
+    if ($client->isDoNotDisturb()) {
+        $dnd_notice = '<div class="alert alert-warning small text-center mb-4"><i class="fas fa-bed me-2"></i><strong>Mode "Ne pas déranger" actif.</strong> Vous ne recevez plus de notifications, mais vous pouvez toujours consulter les missions ci-dessous.</div>';
+    }
+
+    // -------------------------------------
+    // 4. Injection du calcul spatial (Haversine)
+    // -------------------------------------
+    $spatial_filter = function($clauses) use ($user_lat, $user_lng, $radius) {
+        global $wpdb;
+        
+        $clauses['join'] .= " 
+            INNER JOIN {$wpdb->postmeta} AS lat_meta ON ({$wpdb->posts}.ID = lat_meta.post_id AND lat_meta.meta_key = '_pickup_lat')
+            INNER JOIN {$wpdb->postmeta} AS lng_meta ON ({$wpdb->posts}.ID = lng_meta.post_id AND lng_meta.meta_key = '_pickup_lng') ";
+        
+        $haversine = " (6371 * acos(cos(radians($user_lat)) * cos(radians(lat_meta.meta_value)) * cos(radians(lng_meta.meta_value) - radians($user_lng)) + sin(radians($user_lat)) * sin(radians(lat_meta.meta_value)))) ";
+        
+        $clauses['where'] .= " AND $haversine <= $radius ";
+        
+        return $clauses;
+    };
+
+    add_filter('posts_clauses', $spatial_filter);
+
+    // -------------------------------------
+    // 5. Configuration de la requête WP_Query
+    // -------------------------------------
+    $args = [
+        'post_type'      => CPT_Mission::fGetSlug(),
+        'post_status'    => ['publish', 'draft'], // Attention: si 'draft', des missions non validées pourraient apparaître
+        'posts_per_page' => $is_compact ? 3 : 10,
+        
+        'meta_query'     => [
+            'relation' => 'AND',
+            [
+                // Exclure ses propres missions
+                'key'     => '_clientID',
+                'value'   => $client->ID(),
+                'compare' => '!='
+            ],
+            // [
+            //     // Filtrer par taille maximale acceptée
+            //     'key'     => '_sizeParcel',
+            //     'value'   => $allowed_sizes,
+            //     'compare' => 'IN'
+            // ]
+        ]
+    ];
+
+    $query = new WP_Query($args);
+    
+    // -------------------------------------
+    // 6. NETTOYAGE CRITIQUE
+    // -------------------------------------
+    remove_filter('posts_clauses', $spatial_filter);
+    
+    // -------------------------------------
+    // 7. Rendu HTML
+    // -------------------------------------
+    ob_start();
+    
+    // Affichage de l'avertissement "Ne pas déranger" si actif
+    echo $dnd_notice;
+
+    if ($query->have_posts()) : ?>
+        <div class="row g-3">
+            <?php while ($query->have_posts()) : $query->the_post();
+                $id = get_the_ID();
+                
+                $pickup = get_post_meta($id, '_namePickup', true);
+                $price  = get_post_meta($id, '_priceCalculated', true);
+                $ttc    = isset($price['TTC']) ? $price['TTC'] : '0.00';
+            ?>
+                <div class="<?php echo $is_compact ? 'col-md-12' : 'col-12'; ?>">
+                    <div class="card p-1 shadow-sm h-100 border-0 rounded-4" style="background-color: #fdfbfb;">
+                        <h6 class="fw-bold" style="color: #8A1538;">
+                            <i class="fas fa-map-marker-alt me-2 text-warning"></i>Retrait : <?php echo esc_html($pickup); ?>
+                        </h6>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="text-success fw-bold fs-5"><?php echo number_format((float)$ttc, 2, ',', ' '); ?> €</span>
+                            <a href="<?php echo get_permalink(); ?>" class="btn btn-sm text-white px-3" style="background-color: #E67E22; border-radius: 0.5rem;">
+                                Voir la mission
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            <?php endwhile; ?>
+        </div>
+    <?php else : ?>
+        <div class="alert alert-secondary text-center rounded-4 border-0 shadow-sm">
+            <i class="fas fa-search me-2"></i> Aucune mission ne correspond à vos critères dans un rayon de <?php echo esc_html($radius); ?> km.
+        </div>
+    <?php endif;
+    
+    wp_reset_postdata();
+
+    return ob_get_clean();
+}

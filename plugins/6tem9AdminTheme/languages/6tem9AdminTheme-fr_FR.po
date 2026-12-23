@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: 6tem9AdminTheme\n"
+"POT-Creation-Date: 2016-04-11 17:05+0200\n"
+"PO-Revision-Date: 2016-04-11 17:05+0200\n"
+"Last-Translator: \n"
+"Language-Team: 6tem9 <contact@6tem9.com>\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 1.8.6\n"
+"X-Poedit-KeywordsList: _;_e;__\n"
+"X-Poedit-Basepath: /Users/guillaumealtemaire/Desktop/"
+"Transfert/6tem9AdminTheme\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Poedit-SearchPath-0: /Users/guillaumealtemaire/Desktop/"
+"Transfert/6tem9AdminTheme\n"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/functions.php:451
+msgid "Show the website"
+msgstr "Voir le site"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/functions.php:467
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionNetwork.php:9
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionNetwork.php:23
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:86
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:176
+msgid "Administration"
+msgstr "Administration"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/functions.php:480
+msgid "Customization and Widgets"
+msgstr "Personnalisation et Widgets"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/functions.php:489
+msgid "Create"
+msgstr "Créer"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/functions.php:498
+msgid "Manage menu"
+msgstr "Gestion du menu"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/functions.php:510
+msgid "Edit this content"
+msgstr "Modifier ce contenu"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionNetwork.php:38
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:186
+msgid "Settings has been updated."
+msgstr "Les modifications ont &eacute;t&eacute; enregistr&eacute;es."
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionNetwork.php:63
+msgid "New sites will have this site configuration :"
+msgstr "Les nouveaux sites auront les param&egrave;tres de ce site :"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionNetwork.php:90
+msgid ""
+"Your network doesn't have sites, create one to use network functionnalities "
+"for administration options."
+msgstr ""
+"Votre r&eacute;seau ne contient pas de site. Pour utiliser les "
+"fonctionnalités multi-site de ce plugin, veuillez cr&eacute;er un site."
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionNetwork.php:106
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:523
+msgid "Settings"
+msgstr "Options"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:179
+msgid ""
+"This option page allow you to customize the header, footer admin page and "
+"the login page."
+msgstr ""
+"Cette page d'options vous permet de personnaliser l'entête, le pied de page "
+"et la page de connexion à votre administration."
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:199
+msgid "Logo"
+msgstr "Logo"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:205
+msgid "Choose a logo"
+msgstr "Choisissez un logo"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:208
+msgid ""
+"This logo will appear in the <strong>admin header</strong> and in your "
+"<strong>login page</strong>."
+msgstr ""
+"Ce logo apparaîtra dans <strong>l'entête de l'administration</strong> et "
+"dans votre <strong>page de connexion</strong>."
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:209
+msgid "Delete logo"
+msgstr "Supprimer le logo"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:216
+msgid "Background color"
+msgstr "Couleur de fond"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:220
+msgid ""
+"Background color of the <strong>admin header</strong> and of the "
+"<strong>login page</strong>."
+msgstr ""
+"Couleur de fond de <strong>l'entête de l'administration</strong> et de "
+"<strong>la page de connexion</strong>."
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:226
+msgid "Header"
+msgstr "Entête"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:229
+msgid "Show a header in back office"
+msgstr "Afficher l'entête dans l'administration"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:230
+msgid "Choose to show or hide the header in your <strong>admin</strong>."
+msgstr ""
+"Choisissez d'afficher ou de cacher l'entête dans <strong>l'administration.</"
+"strong>"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:236
+msgid "Title"
+msgstr "Titre"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:240
+msgid "Show title in header"
+msgstr "Afficher le titre dans l'ent&ecirc;te"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:241
+msgid ""
+"Choose to show or hide the website title in your <strong>admin</strong>."
+msgstr ""
+"Choisissez d'afficher ou de cacher le titre du site dans "
+"<strong>l'administration.</strong>"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:250
+msgid "Title color in the <strong>admin header</strong>."
+msgstr "Couleur de titre dans <strong>l'entête de l'administration</strong>."
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:263
+msgid "TinyMce Editor"
+msgstr "Editeur TinyMce"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:267
+msgid "Rich"
+msgstr "Riche"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:269
+msgid "Simple"
+msgstr "Simple"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:271
+msgid "Essential"
+msgstr "Essentiel"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:277
+msgid "Footer text"
+msgstr "Texte du pied de page"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:286
+msgid "Site version"
+msgstr "Version du site"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:295
+msgid "Admin bar"
+msgstr "Barre d'administration"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:298
+msgid "Show top admin bar in front"
+msgstr ""
+"Afficher la barre d'administration Wordpress sur le site en front office"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:303
+msgid "Updates"
+msgstr "Mises &agrave; jour"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:306
+msgid "Show Plugins and Wordpress updates"
+msgstr "Afficher les mises &agrave; jour Wordpress et de Plugins"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:311
+msgid "Wordpress version"
+msgstr "Version de Wordpress"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:314
+msgid "Show Wordpress version in footer"
+msgstr "Afficher la version de Wordpress dans le pied de page"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:381
+msgid "Active SEO metaboxes and scores for these roles"
+msgstr "Activer les metaboxes et scores SEO pour ces rôles"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:400
+msgid "Custom post types for SEO metaboxes"
+msgstr "Types de contenus sur lesquels afficher les métaboxes SEO"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:466
+msgid "Active Google Analytics setting page for these roles"
+msgstr "Activer la page d’option Google Analytics pour ces rôles"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:503
+msgid "Save all options"
+msgstr "Enregistrer les options"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/inc/pageOptionSite.php:508
+msgid "Restore default options"
+msgstr "Restaurer les options par d&eacute;faut"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:380
+msgid "An Unexpected HTTP Error occurred during the API request."
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:380
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:545
+msgid "Try again"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:421
+msgid "An unknown error occurred"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:457
+msgid ""
+"The plugin has been updated, but could not be reactivated. Please reactivate "
+"it manually."
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:458
+msgid "Plugin reactivated successfully. "
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:480
+#, fuzzy
+msgid " Plugin Updates"
+msgstr "Mises &agrave; jour"
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:519
+msgid "Username: "
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:523
+msgid "Email: "
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:529
+msgid "Key: "
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:535
+msgid "<p>Your plugin update is <span style=\"color:green\">active</span></p>"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:539
+msgid ""
+"<p>Your input is <span style=\"color:red\">not valid</span>, automatic "
+"updates is <span style=\"color:red\">not active</span>.</p>"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:540
+msgid "Edit Key"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:544
+msgid "<p>Unable to validate update activation.</p>"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:550
+msgid "Add Key"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:636
+msgid "User name"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:642
+msgid "Email"
+msgstr ""
+
+#: /Users/guillaumealtemaire/Desktop/Transfert/6tem9AdminTheme/update/plugin-updater.php:651
+msgid "Activation Key"
+msgstr ""
+
+#~ msgid "Favicon"
+#~ msgstr "Favicon"
+
+#~ msgid "Choose a favicon"
+#~ msgstr "Choisissez un favicon"
+
+#~ msgid ""
+#~ "The favicon is the icon of your website used in the web navigators. It "
+#~ "appear on all pages of your website."
+#~ msgstr ""
+#~ "Le favicon est l'icône de votre site web, utilisé par les navigateurs "
+#~ "web. Le favicon apparaîtra sur toutes les pages de votre site."
+
+#~ msgid "Ideal format is a png 32px/32px image."
+#~ msgstr "Le format idéal est une image png de 32px par 32px."
+
+#~ msgid "Delete favicon"
+#~ msgstr "Supprimer le favicon"
+
+#~ msgid "Advanced options"
+#~ msgstr "Options avanc&eacute;es"
+
+#~ msgid "Custom Post Types Icons"
+#~ msgstr "Ic&ocirc;nes des Custom Post Types"
+
+#~ msgid "SEO score"
+#~ msgstr "Score SEO"
+
+#~ msgid "Enable SEO score"
+#~ msgstr "Activer le score SEO"
+
+#~ msgid "Roles which can access SEO score"
+#~ msgstr "Rôles qui peuvent voir le score SEO"
+
+#~ msgid "SEO metaboxes"
+#~ msgstr "Métaboxes SEO"
+
+#~ msgid "Enable SEO metaboxes"
+#~ msgstr "Active les métaboxes SEO"
+
+#~ msgid "Roles which can view SEO metaboxes"
+#~ msgstr "Rôles qui peuvent voir les métaboxes SEO"
+
+#~ msgid "Back office"
+#~ msgstr "Espace d'administration"
+
+#~ msgid "Description"
+#~ msgstr "Description"
+
+#~ msgid "Wordpress SEO"
+#~ msgstr "Wordpress SEO"
+
+#~ msgid "Size must be 16x/16px or 32px/32px."
+#~ msgstr "La taille doit être de 16x/16px ou 32px/32px."
+
+#~ msgid "Slogan"
+#~ msgstr "Slogan"
+
+#~ msgid "General"
+#~ msgstr "G&eacute;n&eacute;ral"

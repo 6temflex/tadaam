@@ -1,0 +1,336 @@
+# Copyright (C) 2024 6tem9
+# This file is distributed under the same license as the 6tem9PCN plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: 6tem9PCN 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/6tem9pcn\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2024-04-16T10:02:01+02:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.4.0\n"
+"X-Domain: 6tem9pcn\n"
+
+#. Plugin Name of the plugin
+msgid "6tem9PCN"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+msgid "http://www.6tem9.com"
+msgstr ""
+
+#. Description of the plugin
+msgid "Plugin dédié au fonctionnement du site licence."
+msgstr ""
+
+#. Author of the plugin
+msgid "6tem9"
+msgstr ""
+
+#: admin/includes/pageOptionsAnnuaire.php:182
+msgid "Various label on site"
+msgstr ""
+
+#: admin/includes/pageOptionsAnnuaire.php:189
+#: admin/includes/pageOptionsAnnuaire.php:582
+msgid "Settings has been updated."
+msgstr ""
+
+#: admin/includes/pageOptionsAnnuaire.php:222
+msgid "Titre principal en haut"
+msgstr ""
+
+#: admin/includes/pageOptionsAnnuaire.php:226
+msgid "<strong>First line</strong> for slogan."
+msgstr ""
+
+#: admin/includes/pageOptionsAnnuaire.php:255
+msgid "Titre zone blog"
+msgstr ""
+
+#: admin/includes/pageOptionsAnnuaire.php:259
+msgid "<strong>Zone derniers articles du blog</strong> de la page d'accueil."
+msgstr ""
+
+#: admin/includes/pageOptionsAnnuaire.php:477
+msgid "Region"
+msgstr ""
+
+#: admin/includes/pageOptionsAnnuaire.php:501
+msgid "Ajouter une région"
+msgstr ""
+
+#: admin/includes/pageOptionsAnnuaire.php:572
+msgid "Mettre une annonce générale sur le forum"
+msgstr ""
+
+#: ajax/clients/removeFromAppartement.php:89
+msgid "Le résident vient d'être retiré de l'appartement"
+msgstr ""
+
+#: ajax/prestataires/addPrestataireValidate.php:126
+#: ajax/prestataires/ajaxModify.php:160
+#: ajax/prestations/addDemandePrestationParConcierge.php:113
+#: ajax/prestations/addDemandePrestationRapideParConcierge.php:141
+#: ajax/prestations/calculateCommission.php:124
+#: ajax/prestations/formPrestationTypeModify.php:85
+#: ajax/prestations/prestationAReouvrir.php:138
+#: ajax/prestations/prestationClotureRealisee.php:124
+#: ajax/prestations/prestationClotureRefusee.php:137
+#: ajax/prestations/traitementDemandePrestation.php:244
+#: ajax/service/addServiceValidate.php:137
+#: ajax/service/modifyServiceValidate.php:127
+msgid "Votre demande vient de nous parvenir"
+msgstr ""
+
+#: ajax/prestataires/getServicesFromPrestataire-specialCI.php:43
+#: ajax/prestataires/getServicesFromPrestataire.php:44
+msgid "Choisissez un service"
+msgstr ""
+
+#: ajax/prestations/addDemandePrestation.php:106
+#: ajax/prestations/addDemandeRapideClient.php:96
+msgid "Your request has just been registered"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:64
+msgid "Number of persons"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:86
+msgid "Start"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:96
+#: ajax/prestations/getAllChamps.php:101
+#: ajax/prestations/getAllChamps.php:106
+msgid "At home"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:96
+msgid "On site"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:101
+#: ajax/prestations/getAllChamps.php:106
+msgid "Au salon"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:109
+msgid "Preferred location"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:123
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:129
+msgid "Destination"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:130
+msgid "Desired date"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:136
+msgid "Desired time"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:143
+msgid "Return date"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:151
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:157
+#: includes/class-6tem9pcn-cpt.php:672
+msgid "Options"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:157
+msgid "Comments"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:163
+msgid "Send request"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:175
+msgid "Amount with tax"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:180
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:186
+msgid "ou Quantité (si commission calculée sur la quantité)"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:185
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:194
+msgid "Commissionable"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:190
+msgid "Service status"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:216
+msgid "Chosen Provider"
+msgstr ""
+
+#: ajax/prestations/getAllChamps.php:254
+msgid "Choose Provider"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:70
+msgid "Nombre personnes"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:92
+msgid "Départ"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:115
+msgid "Lieu souhaité"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:136
+msgid "Date souhaitée"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:142
+msgid "Heure souhaitée"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:149
+msgid "Date restitution"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:163
+msgid "Commentaires"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:169
+msgid "Envoyer la demande"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:181
+msgid "Montant TTC"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:208
+msgid "Statut de la prestation"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:234
+msgid "Prestataire Choisi"
+msgstr ""
+
+#: ajax/prestations/getAllChampsPourRapidePrestataire.php:272
+msgid "Choisissez un prestataire"
+msgstr ""
+
+#: ajax/prestations/getSousType.php:28
+msgid "Subtype"
+msgstr ""
+
+#: ajax/prestations/traitementPrestationInterventionClient.php:102
+msgid "Votre message vient de nous parvenir"
+msgstr ""
+
+#: includes/class-6tem9pcn-cpt.php:97
+msgctxt "masculine"
+msgid "Add a"
+msgstr ""
+
+#: includes/class-6tem9pcn-cpt.php:99
+msgctxt "feminine"
+msgid "Add a"
+msgstr ""
+
+#: includes/class-6tem9pcn-cpt.php:106
+msgid "Edit"
+msgstr ""
+
+#: includes/class-6tem9pcn-cpt.php:107
+msgid "New"
+msgstr ""
+
+#: includes/class-6tem9pcn-cpt.php:108
+msgid "View"
+msgstr ""
+
+#: includes/class-6tem9pcn-cpt.php:109
+msgid "Search"
+msgstr ""
+
+#: includes/class-6tem9pcn-cpt.php:110
+msgid "No items found"
+msgstr ""
+
+#: includes/class-6tem9pcn-cpt.php:111
+msgid "No items found in trash"
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:128
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:128
+msgid "Pictoramme"
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:129
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:129
+msgid "Url du pictogramme."
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:135
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:135
+msgid "Pictoramme blanc"
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:136
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:136
+msgid "Url du pictogramme blanc."
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:141
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:141
+msgid "Image illustrée avant"
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:142
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:142
+msgid "Pour la page d'accueil."
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:147
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:147
+msgid "Image illustrée arrière"
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-centre.php:148
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-revendeur.php:148
+msgid "Pour la page d'accueil, après rotation."
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-professionnel.php:182
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-vitrine.php:151
+#: includes/cpt/_olds/class-6tem9pcn-cpt-professionnel-jardin.php:98
+msgid "Price HT"
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-professionnel.php:183
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-vitrine.php:152
+#: includes/cpt/_olds/class-6tem9pcn-cpt-professionnel-jardin.php:99
+msgid "Subscription price HT."
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-professionnel.php:189
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-vitrine.php:158
+#: includes/cpt/_olds/class-6tem9pcn-cpt-professionnel-jardin.php:105
+msgid "VAT %"
+msgstr ""
+
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-professionnel.php:190
+#: includes/cpt/_olds/class-6tem9annuaire-cpt-vitrine.php:159
+#: includes/cpt/_olds/class-6tem9pcn-cpt-professionnel-jardin.php:106
+msgid "Taxe in percent."
+msgstr ""
