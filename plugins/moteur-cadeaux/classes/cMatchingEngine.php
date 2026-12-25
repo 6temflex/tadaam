@@ -28,6 +28,56 @@ if ( ! defined( 'ABSPATH' ) ) {
 class cMatchingEngine
 {
     /**
+     * Retourne la fourchette de budget effective pour un proche :
+     * son budget dédié s'il est défini, sinon le budget global du membre.
+     *
+     * @return array{min: int, max: int}
+     */
+    public static function getEffectiveBudget(cProche $oProche) : array
+    {
+        $dedie = $oProche->getBudgetDedie();
+        if (is_array($dedie) && isset($dedie['min'], $dedie['max'])) {
+            return [
+                'min' => max(0, (int) $dedie['min']),
+                'max' => max(max(0, (int) $dedie['min']), (int) $dedie['max']),
+            ];
+        }
+
+        $membre_id = (int) get_post_field('post_author', $oProche->getID());
+        $oMembre   = new cMembre(['ID' => $membre_id]);
+        return $oMembre->getBudgetPreference();
+    }
+
+    /**
+     * Retourne les termes 'interet' (WP_Term) partagés entre un proche et un produit.
+     *
+     * @return array<int, WP_Term>
+     */
+    public static function getMatchingTags(cProche $oProche, cProduit $oProduit) : array
+    {
+        $procheTags  = $oProche->getTagsInteret();
+        $produitTags = $oProduit->getTagsInteret();
+
+        if (empty($procheTags) || empty($produitTags)) {
+            return [];
+        }
+
+        $procheIds = [];
+        foreach ($procheTags as $term) {
+            $procheIds[(int) $term->term_id] = true;
+        }
+
+        $matching = [];
+        foreach ($produitTags as $term) {
+            if (isset($procheIds[(int) $term->term_id])) {
+                $matching[] = $term;
+            }
+        }
+
+        return $matching;
+    }
+
+    /**
      * Génère une liste d'idées cadeaux ciblées pour un proche donné.
      * 
      * @param cProche $oProche L'objet du proche pour qui on cherche un cadeau
@@ -47,9 +97,7 @@ class cMatchingEngine
             $term_ids[] = (int) $term->term_id;
         }
 
-        $membre_id  = (int) get_post_field('post_author', $oProche->getID());
-        $oMembre    = new cMembre(['ID' => $membre_id]);
-        $budget     = $oMembre->getBudgetPreference();
+        $budget     = self::getEffectiveBudget($oProche);
         $age_proche = $oProche->getAge(); // null si date de naissance non renseignée
 
         // 2. Requête SQL allégée (Statut, Tags et Budget DECIMAL uniquement)
@@ -176,10 +224,8 @@ class cMatchingEngine
      */
     public static function generer_recommandations_elargies(cProche $oProche, array $exclure_ids = [], int $limit = 4) : array
     {
-        // 1. Budget et Âge
-        $membre_id  = (int) get_post_field('post_author', $oProche->getID());
-        $oMembre    = new cMembre(['ID' => $membre_id]);
-        $budget     = $oMembre->getBudgetPreference();
+        // 1. Budget effectif et Âge
+        $budget     = self::getEffectiveBudget($oProche);
         $age_proche = $oProche->getAge(); // null si non renseigné
 
         // 2. Requête SQL simple et performante (Uniquement le Budget en DECIMAL)

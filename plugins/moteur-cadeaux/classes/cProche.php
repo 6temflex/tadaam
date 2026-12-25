@@ -25,6 +25,8 @@ class cProche
     private array $_antiTags = [];              // Ce que la personne n'aime pas
     private array $_autresEvenements = [];      // Dates secondaires (Noël, Mariage...)
     private array $_ideesSauvegardees = [];    // IDs des produits en Boîte à idées
+    private array $_cadeauxOfferts = [];        // IDs des produits déjà offerts
+    private ?array $_budgetDedie = null;        // Budget dédié ['min' => int, 'max' => int] ou null
 
     // -------------------------------------------------------------------------------------------
     // Constructeur
@@ -77,6 +79,28 @@ class cProche
         $this->_ideesSauvegardees = is_array($shortlist)
             ? array_values(array_unique(array_filter(array_map('intval', $shortlist))))
             : [];
+
+        // Chargement des cadeaux déjà offerts (IDs de produits en entiers uniques)
+        $offerts = (!empty($this->custom["_cadeaux_offerts"][0])) ? maybe_unserialize($this->custom["_cadeaux_offerts"][0]) : [];
+        $this->_cadeauxOfferts = is_array($offerts)
+            ? array_values(array_unique(array_filter(array_map('intval', $offerts))))
+            : [];
+
+        // Chargement du budget dédié optionnel (['min' => int, 'max' => int] ou null)
+        $budgetDedie = (isset($this->custom["_budgetDedie"][0]) && $this->custom["_budgetDedie"][0] !== '')
+            ? maybe_unserialize($this->custom["_budgetDedie"][0])
+            : null;
+        if (is_array($budgetDedie) && isset($budgetDedie['min'], $budgetDedie['max'])) {
+            $bMin = (int) $budgetDedie['min'];
+            $bMax = (int) $budgetDedie['max'];
+            if ($bMin >= 0 && $bMax >= $bMin) {
+                $this->_budgetDedie = ['min' => $bMin, 'max' => $bMax];
+            } else {
+                $this->_budgetDedie = null;
+            }
+        } else {
+            $this->_budgetDedie = null;
+        }
     }
 
     // =========================================================================
@@ -156,6 +180,63 @@ class cProche
         return $naissance->diff($aujourdhui)->y;
     }
 
+    /**
+     * Calcule le nombre de jours avant la prochaine occurrence annuelle d'une date.
+     * Gère les années bissextiles (29 février). Retourne null si timestamp <= 0.
+     */
+    public static function getDaysUntilNextOccurrence(int $timestamp) : ?int
+    {
+        if ($timestamp <= 0) {
+            return null;
+        }
+
+        $tz         = wp_timezone();
+        $today      = new DateTimeImmutable('today', $tz);
+        $sourceDate = (new DateTimeImmutable('@' . $timestamp))->setTimezone($tz);
+
+        $month = (int) $sourceDate->format('n');
+        $day   = (int) $sourceDate->format('j');
+        $year  = (int) $today->format('Y');
+
+        if ($month === 2 && $day === 29 && !checkdate(2, 29, $year)) {
+            $day = 28;
+        }
+
+        $candidate = $today->setDate($year, $month, $day);
+        if ($candidate < $today) {
+            $nextYear  = $year + 1;
+            $origDay   = (int) $sourceDate->format('j');
+            $nextDay   = ($month === 2 && $origDay === 29 && !checkdate(2, 29, $nextYear)) ? 28 : $origDay;
+            $candidate = $today->setDate($nextYear, $month, $nextDay);
+        }
+
+        return (int) $today->diff($candidate)->days;
+    }
+
+    // --- Budget dédié (optionnel, surcharge le budget global du membre) ---
+    public function getBudgetDedie() : ?array
+    {
+        return $this->_budgetDedie;
+    }
+
+    public function setBudgetDedie(?int $min, ?int $max) : void
+    {
+        if ($min === null && $max === null) {
+            $this->_budgetDedie = null;
+            delete_post_meta($this->ID, '_budgetDedie');
+            return;
+        }
+
+        $cleanMin = max(0, (int) ($min ?? 0));
+        $cleanMax = max($cleanMin, (int) ($max ?? max($cleanMin, 150)));
+        $clean    = ['min' => $cleanMin, 'max' => $cleanMax];
+
+        if ($this->_budgetDedie !== $clean) {
+            $this->_budgetDedie = $clean;
+            $this->updateMeta('_budgetDedie', $this->_budgetDedie);
+        }
+    }
+
     public function getAntiTags() : array { return $this->_antiTags; }
     public function setAntiTags(array $p = []) : void
     {
@@ -208,6 +289,40 @@ class cProche
             return $this->updateMeta('_idees_sauvegardees', $this->_ideesSauvegardees);
         }
 
+        return true;
+    }
+
+    // =========================================================================
+    // GESTION DES CADEAUX DÉJÀ OFFERTS
+    // =========================================================================
+
+    /**
+     * Retourne la liste des IDs produits marqués comme déjà offerts à ce proche.
+     */
+    public function getCadeauxOfferts() : array
+    {
+        return $this->_cadeauxOfferts;
+    }
+
+    /**
+     * Bascule l'état "offert" d'un produit pour ce proche.
+     * Retourne true si le produit est désormais marqué offert, false sinon.
+     */
+    public function toggleCadeauOffert(int $produit_id) : bool
+    {
+        if ($produit_id <= 0) {
+            return false;
+        }
+
+        if (in_array($produit_id, $this->_cadeauxOfferts, true)) {
+            $this->_cadeauxOfferts = array_values(array_diff($this->_cadeauxOfferts, [$produit_id]));
+            $this->updateMeta('_cadeaux_offerts', $this->_cadeauxOfferts);
+            return false;
+        }
+
+        $this->_cadeauxOfferts[] = $produit_id;
+        $this->_cadeauxOfferts   = array_values(array_unique($this->_cadeauxOfferts));
+        $this->updateMeta('_cadeaux_offerts', $this->_cadeauxOfferts);
         return true;
     }
 
@@ -339,20 +454,30 @@ class cProche
         $nom = isset($args['nom']) ? sanitize_text_field($args['nom']) : '';
         $postTitle = "Proche : " . $prenom . " " . $nom . " (Membre #" . $pUserID . ")";
 
+        $metaInput = [
+            '_prenom'             => $prenom,
+            '_nom'                => $nom,
+            '_lienParente'        => $lien,
+            '_dateAnniversaire'   => $dateAnniv,
+            '_antiTags'           => $antiTags,
+            '_autresEvenements'   => [], // Tableau vide à la création
+            '_idees_sauvegardees' => [], // Boîte à idées initialisée vide
+            '_cadeaux_offerts'    => [], // Historique cadeaux offerts initialisé vide
+        ];
+
+        // Budget dédié optionnel si renseigné à la création
+        if (isset($args['budgetDedie']) && is_array($args['budgetDedie']) && isset($args['budgetDedie']['min'], $args['budgetDedie']['max'])) {
+            $bMin = max(0, (int) $args['budgetDedie']['min']);
+            $bMax = max($bMin, (int) $args['budgetDedie']['max']);
+            $metaInput['_budgetDedie'] = ['min' => $bMin, 'max' => $bMax];
+        }
+
         $tabPost = [
             'post_type'    => 'proche',
             'post_title'   => wp_strip_all_tags($postTitle),
             'post_status'  => 'publish',
             'post_author'  => $pUserID,
-            'meta_input'   => [
-                '_prenom'             => $prenom,
-                '_nom'                => $nom,
-                '_lienParente'        => $lien,
-                '_dateAnniversaire'   => $dateAnniv,
-                '_antiTags'           => $antiTags,
-                '_autresEvenements'   => [], // Tableau vide à la création
-                '_idees_sauvegardees' => []  // Boîte à idées initialisée vide
-            ]
+            'meta_input'   => $metaInput,
         ];
 
         $postID = wp_insert_post($tabPost);

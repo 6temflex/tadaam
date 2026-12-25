@@ -7,8 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // ==========================================================
 // =
-// =    COMPOSANT : LISTE DES PROCHES
-// =    (Gère le Shortcode Front-End du tableau de bord B2C)
+// =    COMPOSANT : LISTE DES PROCHES (Vue 04 / 04b Stitch)
+// =    (Shortcode [liste_mes_proches])
 // =
 // ==========================================================
 
@@ -16,219 +16,362 @@ class cViewListeProches
 {
     public function __construct()
     {
-        add_shortcode('liste_mes_proches', [$this, 'renderTable']);
+        add_shortcode( 'liste_mes_proches', [ $this, 'renderTable' ] );
     }
 
-    public function renderTable()
+    /**
+     * Normalise la clé de filtre pour un lien de parenté donné.
+     */
+    private function normalizeLienKey( string $lien ) : string
     {
-        if (!is_user_logged_in()) {
-            return '<div class="mc-notice error">Vous devez être connecté pour voir cette page.</div>';
+        $clean = mb_strtolower( trim( $lien ), 'UTF-8' );
+        $clean = str_replace( [ 'é', 'è', 'ê', 'à' ], [ 'e', 'e', 'e', 'a' ], $clean );
+
+        if ( str_contains( $clean, 'conjoint' ) || str_contains( $clean, 'mari' ) || str_contains( $clean, 'femme' ) || str_contains( $clean, 'compagnon' ) ) {
+            return 'conjoint';
+        }
+        if ( str_contains( $clean, 'famill' ) || str_contains( $clean, 'mere' ) || str_contains( $clean, 'pere' ) || str_contains( $clean, 'maman' ) || str_contains( $clean, 'papa' ) || str_contains( $clean, 'soeur' ) || str_contains( $clean, 'frere' ) || str_contains( $clean, 'enfant' ) || str_contains( $clean, 'fils' ) || str_contains( $clean, 'fille' ) ) {
+            return 'famille';
+        }
+        if ( str_contains( $clean, 'ami' ) ) {
+            return 'ami';
+        }
+        if ( str_contains( $clean, 'collegu' ) || str_contains( $clean, 'pro' ) ) {
+            return 'collegue';
+        }
+        return 'autre';
+    }
+
+    public function renderTable() : string
+    {
+        if ( ! is_user_logged_in() ) {
+            return '<div class="td-notice is-error">Vous devez être connecté pour voir cette page.</div>';
         }
 
-        $user_id = get_current_user_id();
-        $oMembre = new cMembre(['ID' => $user_id]);
+        $user_id    = get_current_user_id();
+        $oMembre    = new cMembre( [ 'ID' => $user_id ] );
         $mesProches = $oMembre->getMesProches();
+        $total      = count( $mesProches );
+
+        $topBorders   = [ 'td-card-top-coral', 'td-card-top-mint', 'td-card-top-gold' ];
+        $avatarStyles = [ 'td-initials-coral', 'td-initials-mint', 'td-initials-primary' ];
+        $lienLabels   = [
+            'conjoint' => 'Conjoint',
+            'famille'  => 'Famille',
+            'ami'      => 'Ami',
+            'collegue' => 'Collègue',
+        ];
 
         ob_start();
         ?>
+        <div class="d-flex flex-column gap-4" id="td-mes-proches-app">
+            <input type="hidden" id="mc_proche_nonce" value="<?php echo esc_attr( wp_create_nonce( 'mc_proche_action' ) ); ?>">
 
-        <!-- STYLES -->
-        <style>
-            .mc-table-container { max-width: 1000px; margin: 0 auto; font-family: sans-serif; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-            .mc-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-            .mc-table th, .mc-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; vertical-align: middle; }
-            .mc-table th { background-color: #f8f9fa; font-weight: bold; color: #333; }
-            .mc-table tr:hover { background-color: #fdfdfd; }
-            .mc-tag { display: inline-block; background: #e3f2fd; color: #0d47a1; padding: 4px 8px; border-radius: 4px; font-size: 0.85em; margin: 2px 2px 2px 0; }
-            
-            /* Boutons d'action Icones */
-            .mc-actions { display: flex; gap: 10px; }
-            .mc-icon-btn { background: none; border: none; cursor: pointer; font-size: 1.2em; color: #6c757d; transition: color 0.2s; padding: 5px; }
-            .mc-icon-btn:hover { color: #007bff; }
-            .mc-icon-btn.delete:hover { color: #dc3545; }
-            .mc-icon-btn.add-date:hover { color: #28a745; }
+            <!-- Bannière d'en-tête pastel -->
+            <header class="td-page-banner td-page-banner-mint">
+                <div>
+                    <h1 class="td-headline-lg mb-1">Mes Proches</h1>
+                    <p class="td-body-md td-text-muted mb-0" id="td-proches-subtitle">
+                        Votre annuaire affectif : <span id="td-proches-count"><?php echo esc_html( $total ); ?></span> proche<?php echo $total > 1 ? 's' : ''; ?> enregistré<?php echo $total > 1 ? 's' : ''; ?>.
+                    </p>
+                </div>
+                <a href="<?php echo esc_url( home_url( '/ajouter-un-proche/' ) ); ?>" class="td-btn td-btn-mint flex-shrink-0">
+                    <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">person_add</span>
+                    <span>+ Nouveau proche</span>
+                </a>
+            </header>
 
-            /* Bouton principal Trouver un cadeau */
-            .mc-btn-action { display: inline-block; padding: 8px 12px; background: #FF6B6B; color: #fff; text-decoration: none; border-radius: 6px; font-size: 0.9em; transition: background 0.2s; font-weight: bold; }
-            .mc-btn-action:hover { background: #ff4c4c; color: #fff; }
-
-            /* Styles de la Modale */
-            .mc-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center; }
-            .mc-modal-overlay.active { display: flex; animation: fadeIn 0.3s; }
-            .mc-modal-box { background: #fff; padding: 25px; border-radius: 12px; width: 100%; max-width: 400px; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-            .mc-modal-close { position: absolute; top: 15px; right: 20px; font-size: 1.5em; cursor: pointer; color: #999; }
-            .mc-modal-close:hover { color: #333; }
-            .mc-group { margin-bottom: 15px; }
-            .mc-group label { display: block; margin-bottom: 5px; font-weight: bold; }
-            .mc-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
-            .mc-btn-submit { width: 100%; padding: 12px; background: #007bff; color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
-            
-            @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        </style>
-
-        <div class="mc-table-container">
-            <!-- Jeton de sécurité pour l'AJAX -->
-            <input type="hidden" id="mc_proche_nonce" value="<?php echo wp_create_nonce('mc_proche_action'); ?>">
-            
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h2>Mes Proches</h2>
-                <a href="/ajouter-un-proche/" class="mc-btn-action" style="background: #007bff;">+ Nouveau proche</a>
+            <!-- Barre de recherche + Filtres rapides par lien -->
+            <div class="td-filter-bar">
+                <div class="td-filter-search">
+                    <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                    <input type="search"
+                           id="td-proches-search"
+                           class="td-input"
+                           placeholder="Rechercher un proche ou une passion..."
+                           aria-label="Rechercher un proche ou une passion">
+                </div>
+                <div class="td-filter-pills" role="group" aria-label="Filtrer par lien">
+                    <button type="button" class="td-filter-pill is-active" data-filter="all">Tous (<span id="td-filter-all-count"><?php echo esc_html( $total ); ?></span>)</button>
+                    <button type="button" class="td-filter-pill" data-filter="conjoint">Conjoint</button>
+                    <button type="button" class="td-filter-pill" data-filter="famille">Famille</button>
+                    <button type="button" class="td-filter-pill" data-filter="ami">Amis</button>
+                    <button type="button" class="td-filter-pill" data-filter="collegue">Collègues</button>
+                </div>
             </div>
-            
-            <?php if (empty($mesProches)) : ?>
-                <div style="text-align: center; padding: 40px; color: #666;">
-                    <p>Vous n'avez pas encore ajouté de proche à votre liste.</p>
+
+            <div id="td-proches-notice" class="td-notice" role="status" aria-live="polite"></div>
+
+            <?php if ( empty( $mesProches ) ) : ?>
+                <div class="td-empty-card">
+                    <span class="material-symbols-outlined td-text-muted" style="font-size: 44px;" aria-hidden="true">group_add</span>
+                    <h2 class="td-title-lg mb-0">Aucun proche enregistré pour le moment</h2>
+                    <p class="td-body-md td-text-muted mb-2" style="max-width: 440px;">Ajoutez votre premier proche pour obtenir des rappels d'anniversaires et des idées cadeaux personnalisées.</p>
+                    <a href="<?php echo esc_url( home_url( '/ajouter-un-proche/' ) ); ?>" class="td-btn td-btn-tadaam">
+                        <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">person_add</span>
+                        <span>Ajouter mon premier proche</span>
+                    </a>
                 </div>
             <?php else : ?>
-                <table class="mc-table">
-                    <thead>
-                        <tr>
-                            <th>Prénom</th>
-                            <th>Lien</th>
-                            <th>Anniversaire</th>
-                            <th>Intérêts</th>
-                            <th>Idées Cadeaux</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach ($mesProches as $oProche) : 
-                            $timestamp = $oProche->getDateAnniversaire();
-                            $dateAffichee = ($timestamp > 0) ? wp_date('d/m/Y', $timestamp) : 'Non définie';
-                            $tags = $oProche->getTagsInteret();
-                        ?>
-                            <tr id="ligne-proche-<?php echo $oProche->getID(); ?>">
-                                <td><strong><?php echo esc_html($oProche->getPrenom()); ?></strong></td>
-                                <td><?php echo ucfirst(esc_html($oProche->getLienParente())); ?></td>
-                                <td><?php echo esc_html($dateAffichee); ?></td>
-                                <td>
-                                    <?php 
-                                    if (!empty($tags)) {
-                                        foreach ($tags as $tag) {
-                                            echo '<span class="mc-tag">' . esc_html($tag->name) . '</span>';
-                                        }
-                                    } else { echo '<em>Aucun</em>'; }
-                                    ?>
-                                </td>
-                                <td>
-                                    <a href="/tadaam-resultats/?proche_id=<?php echo $oProche->getID(); ?>" class="button" style="background: #FF6B6B; color: #fff; border: none; padding: 8px 15px; border-radius: 6px; text-decoration: none; font-weight: bold; display: inline-block;">
-                                        🎁 Tadaam !
-                                    </a>                                
-                                </td>
-                                <td>
-                                    <div class="mc-actions">
-                                        <!-- Bouton Voir / Modifier -->
-                                        <a href="/fiche-proche/?id=<?php echo $oProche->getID(); ?>" class="mc-icon-btn view" title="Modifier le profil">
-                                            <i class="fa-light fa-pen-to-square"></i>
+                <div class="row g-4" id="td-proches-grid">
+                    <?php foreach ( $mesProches as $idx => $oProche ) :
+                        $pid       = $oProche->getID();
+                        $prenom    = $oProche->getPrenom();
+                        $nom       = $oProche->getNom();
+                        $fullName  = trim( $prenom . ' ' . $nom );
+                        $initials  = mb_strtoupper( mb_substr( $prenom, 0, 1, 'UTF-8' ) . mb_substr( $nom, 0, 1, 'UTF-8' ), 'UTF-8' );
+                        if ( $initials === '' ) {
+                            $initials = 'P';
+                        }
+
+                        $rawLien   = $oProche->getLienParente();
+                        $lienKey   = $this->normalizeLienKey( $rawLien );
+                        $lienLabel = $lienLabels[ $lienKey ] ?? ( $rawLien !== '' ? ucfirst( $rawLien ) : 'Proche' );
+
+                        $timestamp = $oProche->getDateAnniversaire();
+                        $daysLeft  = cProche::getDaysUntilNextOccurrence( $timestamp );
+                        $age       = $oProche->getAge();
+
+                        if ( $timestamp > 0 ) {
+                            $dateText = wp_date( 'j F', $timestamp );
+                            if ( $age !== null && $age > 0 ) {
+                                $dateText .= ' (' . $age . ' ans)';
+                            }
+                        } else {
+                            $dateText = 'Date non renseignée';
+                        }
+
+                        $tags       = $oProche->getTagsInteret();
+                        $tagNames   = array_map( fn( $t ) => mb_strtolower( $t->name, 'UTF-8' ), $tags );
+                        $searchData = mb_strtolower( $fullName . ' ' . $lienLabel . ' ' . implode( ' ', $tagNames ), 'UTF-8' );
+                        $nbIdees    = count( $oProche->getIdeesSauvegardees() );
+
+                        $borderCls  = $topBorders[ $idx % count( $topBorders ) ];
+                        $avatarCls  = $avatarStyles[ $idx % count( $avatarStyles ) ];
+                        $badgeDaysCls = ( $daysLeft !== null && $daysLeft <= 30 ) ? 'td-badge-gold-solid' : 'td-badge-neutral';
+                    ?>
+                        <div class="col-12 col-md-6 col-xl-4 td-proche-col"
+                             id="ligne-proche-<?php echo esc_attr( $pid ); ?>"
+                             data-lien="<?php echo esc_attr( $lienKey ); ?>"
+                             data-search="<?php echo esc_attr( $searchData ); ?>">
+                            <article class="td-proche-card <?php echo esc_attr( $borderCls ); ?>">
+                                <div class="d-flex flex-column gap-3">
+                                    <div class="d-flex align-items-start justify-content-between gap-2">
+                                        <div class="d-flex align-items-center gap-3 min-w-0">
+                                            <div class="td-initials-avatar <?php echo esc_attr( $avatarCls ); ?>"><?php echo esc_html( $initials ); ?></div>
+                                            <div class="min-w-0">
+                                                <h2 class="td-title-lg mb-1 text-truncate"><?php echo esc_html( $fullName ); ?></h2>
+                                                <span class="td-badge td-badge-primary"><?php echo esc_html( $lienLabel ); ?></span>
+                                            </div>
+                                        </div>
+                                        <?php if ( $daysLeft !== null ) : ?>
+                                            <span class="td-badge <?php echo esc_attr( $badgeDaysCls ); ?> td-tabular flex-shrink-0">
+                                                <?php echo $daysLeft === 0 ? 'Jour J' : 'J-' . esc_html( $daysLeft ); ?>
+                                            </span>
+                                        <?php endif; ?>
+                                    </div>
+
+                                    <div class="d-flex align-items-center gap-2 td-body-sm td-text-muted">
+                                        <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">cake</span>
+                                        <span><?php echo esc_html( $dateText ); ?></span>
+                                    </div>
+
+                                    <div class="d-flex flex-wrap gap-1">
+                                        <?php if ( ! empty( $tags ) ) : ?>
+                                            <?php foreach ( array_slice( $tags, 0, 4 ) as $tag ) : ?>
+                                                <span class="td-badge td-badge-mint" style="padding: 3px 10px; font-size: 12px;"><?php echo esc_html( $tag->name ); ?></span>
+                                            <?php endforeach; ?>
+                                            <?php if ( count( $tags ) > 4 ) : ?>
+                                                <span class="td-badge td-badge-neutral" style="padding: 3px 8px; font-size: 11px;">+<?php echo esc_html( count( $tags ) - 4 ); ?></span>
+                                            <?php endif; ?>
+                                        <?php else : ?>
+                                            <span class="td-body-sm td-text-muted fst-italic">Aucune passion renseignée</span>
+                                        <?php endif; ?>
+                                    </div>
+
+                                    <p class="td-body-sm td-text-muted mb-0">
+                                        <?php echo esc_html( $nbIdees ); ?> idée<?php echo $nbIdees > 1 ? 's' : ''; ?> sauvegardée<?php echo $nbIdees > 1 ? 's' : ''; ?>
+                                    </p>
+                                </div>
+
+                                <footer class="td-proche-card-footer">
+                                    <a href="<?php echo esc_url( home_url( '/tadaam-resultats/?proche_id=' . $pid ) ); ?>" class="td-btn td-btn-tadaam td-btn-sm">
+                                        <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">redeem</span>
+                                        <span>Tadaam !</span>
+                                    </a>
+                                    <div class="d-flex align-items-center gap-1">
+                                        <a href="<?php echo esc_url( home_url( '/fiche-proche/?id=' . $pid ) ); ?>" class="td-icon-btn" title="Voir / Modifier la fiche" aria-label="Éditer <?php echo esc_attr( $fullName ); ?>">
+                                            <span class="material-symbols-outlined" aria-hidden="true">edit</span>
                                         </a>
-                                        <!-- Bouton Ajouter une date -->
-                                        <button type="button" class="mc-icon-btn add-date" data-id="<?php echo $oProche->getID(); ?>" data-nom="<?php echo esc_attr($oProche->getPrenom()); ?>" title="Ajouter un événement">
-                                            <i class="fa-light fa-calendar-plus"></i>
+                                        <button type="button" class="td-icon-btn js-add-date-btn" data-id="<?php echo esc_attr( $pid ); ?>" data-nom="<?php echo esc_attr( $prenom ); ?>" title="Ajouter un événement" aria-label="Ajouter un événement pour <?php echo esc_attr( $fullName ); ?>">
+                                            <span class="material-symbols-outlined" aria-hidden="true">event</span>
                                         </button>
-                                        <!-- Bouton Supprimer -->
-                                        <button type="button" class="mc-icon-btn delete" data-id="<?php echo $oProche->getID(); ?>" title="Retirer ce proche">
-                                            <i class="fa-light fa-trash"></i>
+                                        <button type="button" class="td-icon-btn td-icon-btn-danger js-delete-proche-btn" data-id="<?php echo esc_attr( $pid ); ?>" title="Retirer ce proche" aria-label="Supprimer <?php echo esc_attr( $fullName ); ?>">
+                                            <span class="material-symbols-outlined" aria-hidden="true">delete</span>
                                         </button>
                                     </div>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
+                                </footer>
+                            </article>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+
+                <div class="td-empty-card d-none" id="td-proches-no-match">
+                    <span class="material-symbols-outlined td-text-muted" style="font-size: 36px;" aria-hidden="true">search_off</span>
+                    <p class="td-body-md td-text-muted mb-0">Aucun proche ne correspond à votre recherche ou à ce filtre.</p>
+                </div>
             <?php endif; ?>
         </div>
 
-        <!-- ========================================== -->
-        <!-- LA FENÊTRE MODALE D'AJOUT D'ÉVÉNEMENT      -->
-        <!-- ========================================== -->
-        <div id="modalAddDate" class="mc-modal-overlay">
-            <div class="mc-modal-box">
-                <span class="mc-modal-close" id="closeModal">&times;</span>
-                <h3 style="margin-top:0;">Nouvel événement</h3>
-                <p style="color:#666; font-size:0.9em; margin-bottom:20px;">
+        <!-- Modale d'ajout d'événement -->
+        <div id="modalAddDate" class="td-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalAddDateTitle">
+            <div class="td-modal-box">
+                <button type="button" class="td-icon-btn td-modal-close" id="closeModal" aria-label="Fermer">
+                    <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                </button>
+                <h3 class="td-headline-sm mb-1" id="modalAddDateTitle">Nouvel événement</h3>
+                <p class="td-body-sm td-text-muted mb-3">
                     Ajouter une date importante pour <strong id="modalProcheNom"></strong>.
                 </p>
 
-                <form id="form-add-date">
+                <form id="form-add-date" class="d-flex flex-column gap-3">
                     <input type="hidden" id="modal_proche_id">
-                    <div class="mc-group">
-                        <label>Libellé de l'événement</label>
-                        <input type="text" id="modal_label" placeholder="Ex: Anniversaire de mariage, Fête..." required>
+                    <div>
+                        <label for="modal_label" class="td-label-md d-block mb-1">Libellé de l'événement</label>
+                        <input type="text" id="modal_label" class="td-input" placeholder="Ex : Anniversaire de mariage, Fête..." required>
                     </div>
-                    <div class="mc-group">
-                        <label>Date</label>
-                        <input type="date" id="modal_date" required>
+                    <div>
+                        <label for="modal_date" class="td-label-md d-block mb-1">Date</label>
+                        <input type="date" id="modal_date" class="td-input" required>
                     </div>
-                    <button type="submit" class="mc-btn-submit" id="btn-submit-date">Enregistrer la date</button>
+                    <button type="submit" class="td-btn td-btn-tadaam w-100 mt-1" id="btn-submit-date">Enregistrer la date</button>
                 </form>
             </div>
         </div>
 
-        <!-- ========================================== -->
-        <!-- SCRIPT JAVASCRIPT                          -->
-        <!-- ========================================== -->
         <script>
             class cProchesManager {
                 constructor() {
-                    // Initialisation des propriétés de la classe
-                    this.ajaxUrl    = "<?php echo admin_url('admin-ajax.php'); ?>";
-                    this.nonce      = document.getElementById('mc_proche_nonce').value;
-                    
-                    // Éléments de la Modale
-                    this.modal      = document.getElementById('modalAddDate');
-                    this.closeBtn   = document.getElementById('closeModal');
-                    this.formDate   = document.getElementById('form-add-date');
-                    this.inputID    = document.getElementById('modal_proche_id');
-                    this.inputNom   = document.getElementById('modalProcheNom');
-                    this.btnSubmit  = document.getElementById('btn-submit-date');
+                    this.ajaxUrl       = "<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>";
+                    this.nonceEl       = document.getElementById('mc_proche_nonce');
+                    this.nonce         = this.nonceEl ? this.nonceEl.value : '';
+                    this.searchInput   = document.getElementById('td-proches-search');
+                    this.filterBtns    = document.querySelectorAll('.td-filter-pill');
+                    this.cards         = document.querySelectorAll('.td-proche-col');
+                    this.noMatch       = document.getElementById('td-proches-no-match');
+                    this.notice        = document.getElementById('td-proches-notice');
+                    this.countEl       = document.getElementById('td-proches-count');
+                    this.allCountEl    = document.getElementById('td-filter-all-count');
+                    this.activeFilter  = 'all';
 
-                    // Lancement des écouteurs d'événements
+                    this.modal         = document.getElementById('modalAddDate');
+                    this.closeBtn      = document.getElementById('closeModal');
+                    this.formDate      = document.getElementById('form-add-date');
+                    this.inputID       = document.getElementById('modal_proche_id');
+                    this.inputNom      = document.getElementById('modalProcheNom');
+                    this.btnSubmit     = document.getElementById('btn-submit-date');
+
                     this.initEvents();
                 }
 
                 initEvents() {
-                    // Écouteurs pour la suppression
-                    document.querySelectorAll('.mc-icon-btn.delete').forEach(btn => {
+                    if (this.searchInput) {
+                        this.searchInput.addEventListener('input', () => this.applyFilters());
+                    }
+
+                    this.filterBtns.forEach(btn => {
                         btn.addEventListener('click', (e) => {
-                            const procheId = e.currentTarget.getAttribute('data-id');
-                            const rowElement = document.getElementById('ligne-proche-' + procheId);
-                            this.deleteProche(procheId, rowElement);
+                            this.filterBtns.forEach(b => b.classList.remove('is-active'));
+                            e.currentTarget.classList.add('is-active');
+                            this.activeFilter = e.currentTarget.getAttribute('data-filter') || 'all';
+                            this.applyFilters();
                         });
                     });
 
-                    // Écouteurs pour l'ouverture de la modale "Ajouter une date"
-                    document.querySelectorAll('.mc-icon-btn.add-date').forEach(btn => {
+                    document.querySelectorAll('.js-delete-proche-btn').forEach(btn => {
                         btn.addEventListener('click', (e) => {
                             const procheId = e.currentTarget.getAttribute('data-id');
-                            const procheNom = e.currentTarget.getAttribute('data-nom');
-                            this.openModal(procheId, procheNom);
+                            const cardCol  = document.getElementById('ligne-proche-' + procheId);
+                            this.deleteProche(procheId, cardCol);
                         });
                     });
 
-                    // Écouteurs de la Modale
-                    this.closeBtn.addEventListener('click', () => this.closeModal());
-                    this.modal.addEventListener('click', (e) => {
-                        if (e.target === this.modal) this.closeModal(); // Ferme si on clique à l'extérieur
+                    document.querySelectorAll('.js-add-date-btn').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            this.openModal(
+                                e.currentTarget.getAttribute('data-id'),
+                                e.currentTarget.getAttribute('data-nom')
+                            );
+                        });
                     });
-                    
-                    // Soumission du formulaire d'ajout de date
-                    this.formDate.addEventListener('submit', (e) => this.submitNewDate(e));
+
+                    if (this.closeBtn) {
+                        this.closeBtn.addEventListener('click', () => this.closeModal());
+                    }
+                    if (this.modal) {
+                        this.modal.addEventListener('click', (e) => {
+                            if (e.target === this.modal) this.closeModal();
+                        });
+                    }
+                    if (this.formDate) {
+                        this.formDate.addEventListener('submit', (e) => this.submitNewDate(e));
+                    }
+                }
+
+                showNotice(message, type = 'success') {
+                    if (!this.notice) return;
+                    this.notice.className = 'td-notice is-' + type;
+                    this.notice.textContent = message;
+                    setTimeout(() => {
+                        this.notice.className = 'td-notice';
+                        this.notice.textContent = '';
+                    }, 4000);
+                }
+
+                applyFilters() {
+                    const query = this.searchInput ? this.searchInput.value.trim().toLowerCase() : '';
+                    let visible = 0;
+
+                    document.querySelectorAll('.td-proche-col').forEach(col => {
+                        const lien   = col.getAttribute('data-lien') || '';
+                        const search = col.getAttribute('data-search') || '';
+                        const okLien = (this.activeFilter === 'all' || lien === this.activeFilter);
+                        const okText = (query === '' || search.includes(query));
+
+                        if (okLien && okText) {
+                            col.classList.remove('d-none');
+                            visible++;
+                        } else {
+                            col.classList.add('d-none');
+                        }
+                    });
+
+                    if (this.noMatch) {
+                        this.noMatch.classList.toggle('d-none', visible > 0 || document.querySelectorAll('.td-proche-col').length === 0);
+                    }
+                }
+
+                updateCounters() {
+                    const total = document.querySelectorAll('.td-proche-col').length;
+                    if (this.countEl) this.countEl.textContent = total;
+                    if (this.allCountEl) this.allCountEl.textContent = total;
                 }
 
                 openModal(procheId, procheNom) {
+                    if (!this.modal) return;
                     this.inputID.value = procheId;
-                    this.inputNom.innerText = procheNom;
+                    this.inputNom.textContent = procheNom;
                     this.formDate.reset();
-                    this.modal.classList.add('active');
+                    this.modal.classList.add('is-open');
                 }
 
                 closeModal() {
-                    this.modal.classList.remove('active');
+                    if (this.modal) this.modal.classList.remove('is-open');
                 }
 
                 async submitNewDate(e) {
                     e.preventDefault();
-                    this.btnSubmit.innerText = "Enregistrement...";
+                    this.btnSubmit.textContent = 'Enregistrement...';
                     this.btnSubmit.disabled = true;
 
                     const formData = new FormData();
@@ -240,24 +383,23 @@ class cViewListeProches
 
                     try {
                         const response = await fetch(this.ajaxUrl, { method: 'POST', body: formData });
-                        const result = await response.json();
-
+                        const result   = await response.json();
                         if (result.success) {
-                            alert("La date a bien été ajoutée !");
                             this.closeModal();
+                            this.showNotice('La date a bien été enregistrée !', 'success');
                         } else {
-                            alert(result.data.message || "Une erreur est survenue.");
+                            this.showNotice((result.data && result.data.message) || 'Une erreur est survenue.', 'error');
                         }
                     } catch (error) {
-                        alert("Erreur de connexion au serveur.");
+                        this.showNotice('Erreur de connexion au serveur.', 'error');
                     } finally {
-                        this.btnSubmit.innerText = "Enregistrer la date";
+                        this.btnSubmit.textContent = 'Enregistrer la date';
                         this.btnSubmit.disabled = false;
                     }
                 }
 
-                async deleteProche(procheId, rowElement) {
-                    if (!confirm("Êtes-vous sûr de vouloir retirer ce proche de votre liste ?")) {
+                async deleteProche(procheId, cardCol) {
+                    if (!confirm('Êtes-vous sûr de vouloir retirer ce proche de votre liste ?')) {
                         return;
                     }
 
@@ -268,18 +410,24 @@ class cViewListeProches
 
                     try {
                         const response = await fetch(this.ajaxUrl, { method: 'POST', body: formData });
-                        const result = await response.json();
+                        const result   = await response.json();
 
                         if (result.success) {
-                            // Disparition en douceur de la ligne
-                            rowElement.style.transition = "opacity 0.4s";
-                            rowElement.style.opacity = "0";
-                            setTimeout(() => rowElement.remove(), 400);
+                            if (cardCol) {
+                                cardCol.style.transition = 'opacity 0.25s ease';
+                                cardCol.style.opacity = '0';
+                                setTimeout(() => {
+                                    cardCol.remove();
+                                    this.updateCounters();
+                                    this.applyFilters();
+                                }, 250);
+                            }
+                            this.showNotice('Proche retiré de votre liste.', 'success');
                         } else {
-                            alert(result.data.message);
+                            this.showNotice((result.data && result.data.message) || 'Suppression impossible.', 'error');
                         }
                     } catch (error) {
-                        alert("Erreur de réseau lors de la suppression.");
+                        this.showNotice('Erreur de réseau lors de la suppression.', 'error');
                     }
                 }
             }
@@ -288,9 +436,8 @@ class cViewListeProches
                 new cProchesManager();
             });
         </script>
-
         <?php
-        return ob_get_clean();
+        return (string) ob_get_clean();
     }
 }
 

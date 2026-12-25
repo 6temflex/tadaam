@@ -54,6 +54,15 @@ if ( $is_moderateur && class_exists( 'cModerateur' ) ) {
 
 $display_first = $oUserContext->getFirstName() !== '' ? $oUserContext->getFirstName() : $user_obj->display_name;
 $is_dashboard  = is_page( 'espace-personnel-tableau-de-bord' );
+$has_custom_header = is_page( [
+    'espace-personnel-tableau-de-bord',
+    'mes-proches',
+    'ajouter-un-proche',
+    'fiche-proche',
+    'tadaam-resultats',
+    'fiche-cadeau',
+    'mon-profil-membre',
+] );
 
 // Compteur événements du mois (pour Top App Bar Mobile membre)
 $nb_events_mois = 0;
@@ -120,7 +129,7 @@ get_header( 'prive' );
     <!-- ============================================================= -->
     <!-- ZONE DE CONTENU PRINCIPALE                                    -->
     <!-- ============================================================= -->
-    <main class="td-private-main" id="espaceprive_deux<?php echo esc_attr( $suffixe_css ); ?>">
+    <main class="td-private-main td-private-main-has-bnav" id="espaceprive_deux<?php echo esc_attr( $suffixe_css ); ?>">
         <?php
         $rendered_content = '';
         if ( have_posts() ) :
@@ -136,7 +145,7 @@ get_header( 'prive' );
         if ( $is_dashboard && $is_membre && $plain_content === '' && shortcode_exists( 'dashboard_membre' ) ) {
             echo do_shortcode( '[dashboard_membre]' );
         } else {
-            if ( ! $is_dashboard ) :
+            if ( ! $has_custom_header ) :
                 ?>
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-3 border-bottom" style="border-color: var(--td-outline-variant) !important;">
                     <div>

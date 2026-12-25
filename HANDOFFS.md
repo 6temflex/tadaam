@@ -2,7 +2,7 @@
 
 **Dernière mise à jour :** 25/12/2026  
 **Branche / Environnement :** Développement (`moteur-cadeaux` + thème `tadaam`)  
-**Statut global :** Phase 0 terminée + Phase 1A livrée (site public B2C/B2B fidèle aux maquettes Stitch `627146812868409053`, écrans Connexion & Inscription Membre créés dans Stitch et intégrés, squelette Espace Privé Client + `[dashboard_membre]`). Prêt pour la Phase 1B (refonte Stitch des vues B2C internes 4–9 et B2B 10–14).
+**Statut global :** Phase 0 terminée + Phase 1A livrée + Phase 1B (Lot 1 — Espace Membre B2C complet `04–09` Desktop & Mobile + fonctionnalités métier/AJAX) livrée. Prêt pour le Lot 2 (Espace Partenaire B2B : vues `10–14`, `17–18`, `02b`).
 
 ---
 
@@ -55,45 +55,63 @@
   - `header-prive.php` + `page-standard-privee.php` (redirection `/connexion/` si non connecté, routage POO `cModerateur`/`cPartenairePro`/`cMembre`, rendu auto de `[dashboard_membre]` si le contenu de `/espace-personnel-tableau-de-bord/` est vide pour un `membre_b2c`).
   - Nouveau contrôleur `plugins/moteur-cadeaux/classes/actions/actionsMembre/cViewDashboardMembre.php` (`[dashboard_membre]` + `getUpcomingEvents(cMembre $oMembre, int $windowDays = 0)` avec gestion années bissextiles, proches récents et Boîte à idées).
 
+### Phase 1B — Lot 1 : Refonte Stitch & Fonctionnalités Espace Membre B2C (`04/04b` à `09/09b`)
+- **Base de données & WP-CLI :**
+  - Pages publiques créées via WP-CLI (`/accueil/` ID 43 définie en `page_on_front`, `/devenir-partenaire/` ID 44, `/connexion/` ID 45) ; pages existantes normalisées (`/inscription-membre/` ID 12, `/fiche-proche/` ID 21, `/ajouter-un-proche/` ID 6, `/espace-personnel-tableau-de-bord/` ID 17, `/tadaam-resultats/` ID 35).
+  - Ancien rôle `reseller` supprimé de `wp_user_roles` en BDD (note : le warning résiduel `class-wp-roles.php:310` provient de `6tem9Fonction/inc/utilisateur.php:272` qui recrée l'entrée en mémoire sans clé `capabilities`).
+- **Modèles & AJAX enrichis :**
+  - `cProche` : ajout `_budgetDedie` (optionnel, surcharge le budget global), `_cadeaux_offerts` (`toggleCadeauOffert()`) et `getDaysUntilNextOccurrence()`.
+  - `cMembre` : ajout `_rappelsPreferences` (`j15`, `j7`).
+  - `cMatchingEngine` : ajout `getEffectiveBudget(cProche)` et `getMatchingTags(cProche, cProduit)` (filtrage PHP d'âge et `DECIMAL(10,2)` préservés).
+  - `cAjaxProcheActions` : support `field=budgetDedie` dans `handleUpdateField()` + nouveau endpoint `mc_toggle_offert_proche`.
+- **Vues B2C refondues (zéro `<style>` inline, Material Symbols Outlined, Desktop + Mobile) :**
+  - `cViewListeProches` (`04/04b`) : bannière pastel, recherche temps réel, filtres par lien, cartes avec `J-X`, tags, modale ajout événement et suppression AJAX.
+  - `cViewAjoutProche` (`05/05b`) : stepper 3 étapes, accordéons hiérarchiques dynamiques des 7 univers `interet`, compteur `X / 10`, anti-tags en chips + suggestions, budget dédié optionnel.
+  - `cViewFicheProche` (`06/06b`) : grille 3 colonnes inline-edit (`prenom`, `nom`, `lienParente`, `dateAnniversaire`, `budgetDedie`), sélecteur hiérarchique passions + anti-tags AJAX, dates secondaires, Boîte à idées avec retrait shortlist AJAX et toggle `Déjà offert ✓`.
+  - `cViewTadaamResults` (`07/07b`) : bandeau célébration, critères actifs (budget effectif), Matchs Parfaits + Inspirations Découverte horizontales, Quick Save cœur AJAX, nom de la boutique partenaire.
+  - `cViewFicheCadeau` (`08/08b`) : PDP 2 colonnes + encadré dynamique « Pourquoi ce cadeau est fait pour [Prénom] ? », CTA adapté `direct`/`affiliation`, barre d'action fixe mobile synchronisée.
+  - `cViewProfilMembre` (`09/09b`) : double curseur interactif budget Min/Max, interrupteurs rappels `J-15` / `J-7` persistés, panneau sécurité mot de passe dépliable avec toggles œil (`js-toggle-password`).
+  - `page-standard-privee.php` : suppression du double en-tête sur les vues B2C Stitch + `padding-bottom` mobile pour la bottom nav bar.
+  - `themes/tadaam/assets/css/tadaam.css` : section complète des composants B2C `td-*`.
+
 ---
 
-## 2. Table canonique des slugs WordPress (à vérifier dans le back-office)
+## 2. Table canonique des slugs WordPress (état réel vérifié via WP-CLI)
 
-| Page | Slug canonique | Template / Shortcode |
-|---|---|---|
-| Accueil B2C | `/` | `front-page.php` / Template `Page Accueil` |
-| Devenir Partenaire (B2B) | `/devenir-partenaire/` | Template `Devenir Partenaire (Landing B2B)` |
-| Connexion | `/connexion/` | Template `Page Connexion` (ou `[connexion_tadaam]`) |
-| Inscription Membre | `/inscription-membre/` | Template `Page Inscription Membre` (`[inscription_membre]`) |
-| Inscription Partenaire | `/inscription-partenaire/` | `[inscription_partenaire]` |
-| Tableau de bord privé | `/espace-personnel-tableau-de-bord/` | Template `Espace Privé / Page privée standard` (`[dashboard_membre]`, auto-rendu si vide pour `membre_b2c`) |
-| Liste des proches | `/mes-proches/` | `[liste_mes_proches]` |
-| Ajouter un proche | `/ajouter-un-proche/` | `[wizard_ajout_proche]` |
-| Fiche proche | `/fiche-proche/` (`?id=X`) | `[fiche_proche]` |
-| Résultats Tadaam | `/tadaam-resultats/` (`?proche_id=X`) | `[tadaam_resultats]` |
-| Fiche cadeau | `/fiche-cadeau/` (`?produit_id=X&proche_id=Y`) | `[fiche_cadeau]` |
-| Profil membre | `/mon-profil-membre/` | `[profil_membre]` |
-| Mon catalogue | `/mon-catalogue/` | `[mon_catalogue]` |
-| Ajouter un produit | `/ajouter-un-produit/` | `[ajouter_produit]` |
-| Modifier un produit | `/modifier-produit/` (`?id=X`) | `[modifier_produit]` |
-| Mes commandes *(futur)* | `/mes-commandes/` | *(à créer)* |
-| Mes ventes *(futur)* | `/mes-ventes/` | *(à créer)* |
-| Profil pro *(futur)* | `/mon-profil-pro/` | *(à créer)* |
-| Modération *(futur)* | `/moderation/` | *(à créer)* |
-| Paiement direct *(futur)* | `/paiement/` (`?produit_id=X`) | *(à créer)* |
-| Confidentialité *(futur)* | `/confidentialite/` | *(à créer)* |
-
-> **Action post-déploiement :** Dans l'admin WordPress, vérifier/créer les pages `/devenir-partenaire/`, `/connexion/`, `/inscription-membre/` et `/espace-personnel-tableau-de-bord/` avec les templates ci-dessus (le thème `Tadaam` est déjà actif). Vérifier également la réactivation éventuelle du plugin `Tadaam — Moteur de Cadeaux (Core)` si les capacités des rôles n'ont pas encore été resynchronisées.
+| Page | ID | Slug canonique | Template / Shortcode |
+|---|---|---|---|
+| Accueil B2C | `43` | `/` (`/accueil/`) | Template `Page Accueil` (`page_on_front=43`) |
+| Devenir Partenaire (B2B) | `44` | `/devenir-partenaire/` | Template `Devenir Partenaire (Landing B2B)` |
+| Connexion | `45` | `/connexion/` | Template `Page Connexion` |
+| Inscription Membre | `12` | `/inscription-membre/` | Template `Page Inscription Membre` (`[inscription_membre]`) |
+| Inscription Partenaire | `23` | `/inscription-partenaire/` | `[inscription_partenaire]` |
+| Tableau de bord privé | `17` | `/espace-personnel-tableau-de-bord/` | Template `Espace Privé / Page privée standard` (`[dashboard_membre]` auto) |
+| Liste des proches | `10` | `/mes-proches/` | `[liste_mes_proches]` |
+| Ajouter un proche | `6` | `/ajouter-un-proche/` | `[wizard_ajout_proche]` |
+| Fiche proche | `21` | `/fiche-proche/` (`?id=X`) | `[fiche_proche]` |
+| Résultats Tadaam | `35` | `/tadaam-resultats/` (`?proche_id=X`) | `[tadaam_resultats]` |
+| Fiche cadeau | `39` | `/fiche-cadeau/` (`?produit_id=X&proche_id=Y`) | `[fiche_cadeau]` |
+| Profil membre | `37` | `/mon-profil-membre/` | `[profil_membre]` |
+| Mon catalogue | `29` | `/mon-catalogue/` | `[mon_catalogue]` |
+| Ajouter un produit | `25` | `/ajouter-un-produit/` | `[ajouter_produit]` |
+| Modifier un produit | `31` | `/modifier-produit/` (`?id=X`) | `[modifier_produit]` |
+| Mes commandes *(futur)* | — | `/mes-commandes/` | *(à créer)* |
+| Mes ventes *(futur)* | — | `/mes-ventes/` | *(à créer)* |
+| Profil pro *(futur)* | — | `/mon-profil-pro/` | *(à créer)* |
+| Modération *(futur)* | — | `/moderation/` | *(à créer)* |
+| Paiement direct *(futur)* | — | `/paiement/` (`?produit_id=X`) | *(à créer)* |
+| Confidentialité *(brouillon)* | `3` | `/politique-de-confidentialite/` | *(à finaliser)* |
 
 ---
 
 ## 3. Prochaines étapes (Backlog priorisé)
-1. **Phase 1 — Design System (Stitch) & Refactoring CSS/JS :** Intégrer les maquettes validées avec Stitch, extraire les `<style>`/`<script>` inline des vues vers `assets/css/` et `assets/js/`, créer les vues manquantes (Dashboard Membre, Dashboard Pro, Profil Pro, Modération Front), passer les intérêts en sélecteur hiérarchique partout.
+1. **Phase 1B — Lot 2 (Espace Partenaire B2B) :** Refonte Stitch + fonctionnalités des vues `10/10b` (Dashboard Partenaire), `11/11b` (Mon Catalogue), `12/12b` (Ajouter / Modifier Produit), `13/13b` (Mes Ventes & Revenus), `14/14b` (Ma Boutique & Paramètres Pro), `17/17b` (Connexion Partenaire), `18/18b` (Inscription Partenaire) et `02b` (Devenir Partenaire Mobile).
 2. **Phase 2 — Monétisation (Stripe Connect & Affiliation V2) :** Tracker d'impressions/clics sortants + whitelist domaines/tag affilié ; intégration Stripe Connect (`/paiement/`, CPT `commande`, webhooks, `/mes-ventes/`).
-3. **Phase 3 — Rétention & Acquisition :** Script WP-CLI + Cron Debian de rappels d'anniversaires/événements (J-15, J-7, `--dry-run`), budget par proche, historique « Déjà offert », mini-simulateur Tadaam sur l'accueil.
+3. **Phase 3 — Rétention & Acquisition :** Script WP-CLI + Cron Debian de rappels d'anniversaires/événements (J-15, J-7, `--dry-run`) branché sur `_rappelsPreferences`.
 
 ---
 
 ## 4. Notes techniques
 - Ne jamais remettre `_ageMin`/`_ageMax` dans la `meta_query` SQL de `WP_Query` : conserver le filtrage PHP dans `cMatchingEngine`.
+- `reseller` est absent de `wp_user_roles`, mais le plugin partagé `6tem9Fonction/inc/utilisateur.php:272` réinjecte `$wp_roles->roles['reseller']['name']` sans clé `capabilities` (hors scope de modification directe).
 - Autre plugin présent dans le dépôt non modifié : `plugins/6tem9pcn` (contient encore une ancienne référence `jfa-theme/img/logo-jfa.png` dans `class-facture.php`).

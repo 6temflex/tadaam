@@ -7,7 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // ==========================================================
 // =
-// =    COMPOSANT : RÉSULTATS TADAAM (Le moteur en action)
+// =    COMPOSANT : RÉSULTATS TADAAM (Vue 07 / 07b Stitch)
+// =    (Shortcode [tadaam_resultats])
 // =
 // ==========================================================
 
@@ -15,212 +16,272 @@ class cViewTadaamResults
 {
     public function __construct()
     {
-        add_shortcode('tadaam_resultats', [$this, 'renderPage']);
+        add_shortcode( 'tadaam_resultats', [ $this, 'renderPage' ] );
     }
 
-    public function renderPage()
+    /**
+     * Retourne le nom de la boutique partenaire pour un produit donné.
+     */
+    private function getShopName( cProduit $oProduit ) : string
     {
-        if (!is_user_logged_in()) {
-            return '<div class="mc-notice error">Veuillez vous connecter pour voir ces recommandations.</div>';
+        $proId = $oProduit->getProID();
+        if ( $proId <= 0 ) {
+            $proId = (int) get_post_field( 'post_author', $oProduit->getID() );
+        }
+        if ( $proId > 0 && class_exists( 'cPartenairePro' ) ) {
+            $oPro = new cPartenairePro( [ 'ID' => $proId ] );
+            if ( $oPro->getCompanyName() !== '' ) {
+                return $oPro->getCompanyName();
+            }
+            $ud = get_userdata( $proId );
+            if ( $ud && $ud->display_name !== '' ) {
+                return $ud->display_name;
+            }
+        }
+        return 'Boutique partenaire';
+    }
+
+    public function renderPage() : string
+    {
+        if ( ! is_user_logged_in() ) {
+            return '<div class="td-notice is-error">Veuillez vous connecter pour voir ces recommandations.</div>';
         }
 
         $membre_id = get_current_user_id();
-        $proche_id = isset($_GET['proche_id']) ? intval($_GET['proche_id']) : 0;
-        $post = get_post($proche_id);
+        $proche_id = isset( $_GET['proche_id'] ) ? intval( $_GET['proche_id'] ) : 0;
+        $post      = get_post( $proche_id );
 
-        if (!$post || $post->post_type !== 'proche' || (int) $post->post_author !== $membre_id) {
-            return '<div class="mc-notice error">Profil introuvable ou accès refusé.</div>';
+        if ( ! $post || $post->post_type !== 'proche' || (int) $post->post_author !== $membre_id ) {
+            return '<div class="td-notice is-error">Profil introuvable ou accès refusé.</div>';
         }
 
-        $oProche = new cProche(['ID' => $proche_id]);
-        $oMembre = new cMembre(['ID' => $membre_id]);
+        $oProche = new cProche( [ 'ID' => $proche_id ] );
+        $prenom  = $oProche->getPrenom();
+        $budget  = cMatchingEngine::getEffectiveBudget( $oProche );
 
-        // --- PRÉPARATION DES DONNÉES ---
-        $budget = $oMembre->getBudgetPreference();
-        
         $age_proche = $oProche->getAge();
-        if ($age_proche === null) {
+        if ( $age_proche === null ) {
             $age_text = 'Âge non renseigné';
-        } elseif ($age_proche === 0) {
-            $age_text = 'Moins d\'un an';
+        } elseif ( $age_proche === 0 ) {
+            $age_text = "Moins d'un an";
         } else {
-            $age_text = $age_proche . ' an' . ($age_proche > 1 ? 's' : '');
+            $age_text = $age_proche . ' an' . ( $age_proche > 1 ? 's' : '' );
         }
 
         $tags_proche = $oProche->getTagsInteret();
-        $noms_tags = [];
-        if (!empty($tags_proche)) {
-            foreach ($tags_proche as $tag) {
-                $noms_tags[] = esc_html($tag->name);
-            }
-        }
-        $tags_text = !empty($noms_tags) ? implode(', ', $noms_tags) : 'Aucun thème';
-
-        // Récupération de la shortlist actuelle pour savoir quels cœurs doivent être pleins
-        $shortlist = $oProche->getIdeesSauvegardees();
+        $shortlist   = $oProche->getIdeesSauvegardees();
 
         // --- APPEL DU MOTEUR ---
-        $resultats = cMatchingEngine::generer_recommandations($oProche, 12);
-        
+        $resultats = cMatchingEngine::generer_recommandations( $oProche, 12 );
+
         $resultats_elargis = [];
-        if (count($resultats) < 5) {
-            $ids_deja_trouves = array_column($resultats, 'produit_id');
-            $resultats_elargis = cMatchingEngine::generer_recommandations_elargies($oProche, $ids_deja_trouves, 4);
+        if ( count( $resultats ) < 5 ) {
+            $ids_deja_trouves  = array_column( $resultats, 'produit_id' );
+            $resultats_elargis = cMatchingEngine::generer_recommandations_elargies( $oProche, $ids_deja_trouves, 4 );
         }
 
         ob_start();
         ?>
+        <div class="d-flex flex-column gap-4">
+            <input type="hidden" id="qs_proche_id" value="<?php echo esc_attr( $proche_id ); ?>">
+            <input type="hidden" id="qs_nonce" value="<?php echo esc_attr( wp_create_nonce( 'mc_save_idea_action' ) ); ?>">
 
-        <style>
-            .mc-tadaam-container { max-width: 1200px; margin: 0 auto; font-family: sans-serif; }
-            .mc-tadaam-header { text-align: center; margin-bottom: 40px; padding: 30px 20px; background: #fdfdfd; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
-            .mc-tadaam-header h2 { margin: 0; color: #192F56; font-size: 2em; }
-            .mc-tadaam-header p { color: #666; font-size: 1.1em; margin-top: 10px; margin-bottom: 20px; }
-            
-            .mc-criteria-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 25px; }
-            .mc-criteria-badge { background: #f0fbfb; border: 1px solid #4ECDC4; color: #00766c; padding: 6px 15px; border-radius: 20px; font-size: 0.9em; display: flex; align-items: center; gap: 8px; }
-            
-            .mc-products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
-            .mc-product-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.06); transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; position: relative; }
-            .mc-product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
-            
-            /* Bouton Quick Save (Cœur) */
-            .mc-btn-quick-save { position: absolute; top: 12px; left: 12px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.95); border: none; color: #ccc; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition: all 0.2s; z-index: 10; font-size: 1.1em; }
-            .mc-btn-quick-save:hover { color: #FF6B6B; transform: scale(1.08); background: #fff; }
-            .mc-btn-quick-save.saved { color: #FF6B6B; }
-
-            .mc-product-img { width: 100%; height: 220px; object-fit: cover; background: #f8f9fa; border-bottom: 1px solid #eee; }
-            .mc-product-img-placeholder { width: 100%; height: 220px; background: #f8f9fa; display: flex; justify-content: center; align-items: center; font-size: 3em; color: #dee2e6; border-bottom: 1px solid #eee; }
-            .mc-product-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
-            .mc-product-title { margin: 0 0 10px 0; font-size: 1.1em; color: #192F56; line-height: 1.3; }
-            .mc-product-price { font-size: 1.3em; font-weight: bold; color: #4ECDC4; margin-bottom: 15px; }
-            
-            .mc-match-badge { position: absolute; top: 15px; right: 15px; background: #FF6B6B; color: #fff; padding: 5px 10px; border-radius: 20px; font-size: 0.8em; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 10; display: flex; align-items: center; gap: 5px; }
-            .mc-match-badge.discovery { background: #4ECDC4; }
-
-            .mc-btn-buy { margin-top: auto; display: block; width: 100%; text-align: center; padding: 12px; background: #292F36; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.2s; box-sizing: border-box; }
-            .mc-btn-buy:hover { background: #192F56; color: #fff; }
-            
-            .mc-empty-state { text-align: center; padding: 60px 20px; background: #f8f9fa; border-radius: 12px; border: 2px dashed #ddd; margin-bottom: 40px; }
-            .mc-empty-state i { font-size: 4em; color: #ccc; margin-bottom: 20px; }
-            .mc-empty-state h3 { color: #192F56; margin-bottom: 10px; }
-            .mc-empty-state p { color: #666; max-width: 500px; margin: 0 auto; }
-            .mc-section-title { font-size: 1.4em; color: #192F56; margin: 50px 0 20px 0; border-bottom: 2px solid #eee; padding-bottom: 10px; }
-        </style>
-
-        <div class="mc-tadaam-container">
-            <div class="mc-tadaam-header">
-                <h2>🎁 Tadaam !</h2>
-                <p>Voici nos meilleures idées cadeaux pour <strong><?php echo esc_html($oProche->getPrenom()); ?></strong>.</p>
-                
-                <div class="mc-criteria-bar">
-                    <div class="mc-criteria-badge" title="Votre budget"><i class="fa-light fa-wallet"></i> <?php echo esc_html($budget['min']); ?>€ - <?php echo esc_html($budget['max']); ?>€</div>
-                    <div class="mc-criteria-badge" title="Âge cible"><i class="fa-light fa-cake-candles"></i> <?php echo esc_html($age_text); ?></div>
-                    <div class="mc-criteria-badge" title="Passions"><i class="fa-light fa-heart"></i> <?php echo esc_html($tags_text); ?></div>
+            <!-- En-tête célébration pastel -->
+            <header class="td-page-banner td-page-banner-celebrate td-page-banner-stack gap-3">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="td-step-icon td-step-icon-coral" style="width: 44px; height: 44px;">
+                            <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">redeem</span>
+                        </span>
+                        <h1 class="td-headline-lg mb-0">Tadaam ! Nos meilleures idées pour <?php echo esc_html( $prenom ); ?></h1>
+                    </div>
+                    <a href="<?php echo esc_url( home_url( '/mes-proches/' ) ); ?>" class="td-label-md td-text-muted text-decoration-none d-inline-flex align-items-center gap-1">
+                        <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">arrow_back</span>
+                        <span>Mes proches</span>
+                    </a>
                 </div>
 
-                <div>
-                    <a href="/mes-proches/" style="color: #007bff; text-decoration: none; font-size: 0.9em;"><i class="fa-light fa-arrow-left mr-1"></i> Retour à mes proches</a>
-                </div>
-            </div>
-
-            <!-- BLOC 1 : MATCHS PARFAITS -->
-            <?php if (empty($resultats)) : ?>
-                <div class="mc-empty-state">
-                    <i class="fa-light fa-box-open"></i>
-                    <h3>Aucune idée parfaite pour le moment</h3>
-                    <p>L'algorithme n'a trouvé aucun cadeau correspondant exactement à l'âge, au budget et aux centres d'intérêt de <?php echo esc_html($oProche->getPrenom()); ?>.</p>
-                </div>
-            <?php else : ?>
-                <div class="mc-products-grid mb-5">
-                    <?php 
-                    foreach ($resultats as $resultat) : 
-                        $p_id = $resultat['produit_id'];
-                        $oProduit = new cProduit(['ID' => $p_id]);
-                        $thumbnail_url = get_the_post_thumbnail_url($p_id, 'medium');
-                        $is_saved = in_array($p_id, $shortlist); // Vérifie si déjà liké
-                    ?>
-                        <div class="mc-product-card">
-                            
-                            <!-- NOUVEAU : BOUTON QUICK SAVE -->
-                            <button type="button" class="mc-btn-quick-save <?php echo $is_saved ? 'saved' : ''; ?>" data-pid="<?php echo $p_id; ?>" title="Garder cette idée">
-                                <i class="fa-<?php echo $is_saved ? 'solid' : 'regular'; ?> fa-heart"></i>
-                            </button>
-
-                            <div class="mc-match-badge" title="<?php echo $resultat['score']; ?> point(s) de correspondance">
-                                <i class="fa-solid fa-fire-flame-curved"></i> <?php echo $resultat['score']; ?> Match
-                            </div>
-                            <?php if ($thumbnail_url) : ?>
-                                <img src="<?php echo esc_url($thumbnail_url); ?>" alt="<?php echo esc_attr($oProduit->getTitre()); ?>" class="mc-product-img">
-                            <?php else : ?>
-                                <div class="mc-product-img-placeholder"><i class="fa-light fa-image"></i></div>
+                <!-- Barre de critères actifs -->
+                <div class="td-criteria-bar">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="td-label-md td-text-muted">Critères actifs :</span>
+                        <span class="td-badge td-badge-primary td-tabular">Budget : <?php echo esc_html( $budget['min'] ); ?> € – <?php echo esc_html( $budget['max'] ); ?> €</span>
+                        <span class="td-badge td-badge-primary td-tabular"><?php echo esc_html( $age_text ); ?></span>
+                        <?php if ( ! empty( $tags_proche ) ) : ?>
+                            <?php foreach ( array_slice( $tags_proche, 0, 5 ) as $tag ) : ?>
+                                <span class="td-badge td-badge-mint" style="border: 1px solid var(--td-turquoise);"><?php echo esc_html( $tag->name ); ?></span>
+                            <?php endforeach; ?>
+                            <?php if ( count( $tags_proche ) > 5 ) : ?>
+                                <span class="td-badge td-badge-neutral">+<?php echo esc_html( count( $tags_proche ) - 5 ); ?></span>
                             <?php endif; ?>
-                            <div class="mc-product-body">
-                                <h3 class="mc-product-title"><?php echo esc_html($oProduit->getTitre()); ?></h3>
-                                <div class="mc-product-price"><?php echo number_format($oProduit->getPrix(), 2, ',', ' '); ?> €</div>
-                                <a href="/fiche-cadeau/?produit_id=<?php echo $p_id; ?>&proche_id=<?php echo $proche_id; ?>" class="mc-btn-buy">
-                                    Découvrir <i class="fa-light fa-arrow-right ml-1"></i>
-                                </a>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
+                        <?php else : ?>
+                            <span class="td-badge td-badge-neutral">Aucune passion définie</span>
+                        <?php endif; ?>
+                    </div>
+                    <a href="<?php echo esc_url( home_url( '/fiche-proche/?id=' . $proche_id ) ); ?>" class="td-label-md td-text-secondary text-decoration-none d-inline-flex align-items-center gap-1">
+                        <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">tune</span>
+                        <span>Affiner</span>
+                    </a>
                 </div>
-            <?php endif; ?>
+            </header>
 
-            <!-- BLOC 2 : INSPIRATIONS SUPPLÉMENTAIRES -->
-            <?php if (!empty($resultats_elargis)) : ?>
-                <h3 class="mc-section-title"><i class="fa-light fa-lightbulb-on mr-2" style="color: #FDC64A;"></i> Inspirations : Laissez-vous surprendre...</h3>
-                <p style="color: #666; margin-bottom: 25px;">Ces idées ne correspondent pas à ses centres d'intérêt habituels, mais elles sont parfaites pour son âge et votre budget.</p>
-                
-                <div class="mc-products-grid">
-                    <?php 
-                    foreach ($resultats_elargis as $resultat) : 
-                        $p_id = $resultat['produit_id'];
-                        $oProduit = new cProduit(['ID' => $p_id]);
-                        $thumbnail_url = get_the_post_thumbnail_url($p_id, 'medium');
-                        $is_saved = in_array($p_id, $shortlist); // Vérifie si déjà liké
-                    ?>
-                        <div class="mc-product-card">
-                            
-                            <!-- NOUVEAU : BOUTON QUICK SAVE -->
-                            <button type="button" class="mc-btn-quick-save <?php echo $is_saved ? 'saved' : ''; ?>" data-pid="<?php echo $p_id; ?>" title="Garder cette idée">
-                                <i class="fa-<?php echo $is_saved ? 'solid' : 'regular'; ?> fa-heart"></i>
-                            </button>
-
-                            <div class="mc-match-badge discovery">
-                                <i class="fa-regular fa-compass"></i> Découverte
-                            </div>
-                            <?php if ($thumbnail_url) : ?>
-                                <img src="<?php echo esc_url($thumbnail_url); ?>" alt="<?php echo esc_attr($oProduit->getTitre()); ?>" class="mc-product-img">
-                            <?php else : ?>
-                                <div class="mc-product-img-placeholder"><i class="fa-light fa-image"></i></div>
-                            <?php endif; ?>
-                            <div class="mc-product-body">
-                                <h3 class="mc-product-title"><?php echo esc_html($oProduit->getTitre()); ?></h3>
-                                <div class="mc-product-price"><?php echo number_format($oProduit->getPrix(), 2, ',', ' '); ?> €</div>
-                                <a href="/fiche-cadeau/?produit_id=<?php echo $p_id; ?>&proche_id=<?php echo $proche_id; ?>" class="mc-btn-buy">
-                                    Découvrir <i class="fa-light fa-arrow-right ml-1"></i>
-                                </a>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
+            <!-- Section 1 : Matchs Parfaits -->
+            <section class="d-flex flex-column gap-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <h2 class="td-headline-sm mb-0">Matchs Parfaits</h2>
+                    <span class="td-body-sm td-text-muted">Classés par pertinence</span>
                 </div>
-            <?php endif; ?>
 
+                <?php if ( empty( $resultats ) ) : ?>
+                    <div class="td-empty-card">
+                        <span class="material-symbols-outlined td-text-muted" style="font-size: 44px;" aria-hidden="true">inventory_2</span>
+                        <h3 class="td-title-lg mb-0">Aucune idée parfaite pour le moment</h3>
+                        <p class="td-body-md td-text-muted mb-2" style="max-width: 480px;">
+                            L'algorithme n'a trouvé aucun cadeau correspondant exactement à l'âge, au budget et aux centres d'intérêt de <?php echo esc_html( $prenom ); ?>.
+                        </p>
+                        <a href="<?php echo esc_url( home_url( '/fiche-proche/?id=' . $proche_id ) ); ?>" class="td-btn td-btn-outline td-btn-sm">
+                            Ajuster ses critères
+                        </a>
+                    </div>
+                <?php else : ?>
+                    <div class="row g-4">
+                        <?php foreach ( $resultats as $resultat ) :
+                            $p_id          = (int) $resultat['produit_id'];
+                            $score         = (int) $resultat['score'];
+                            $oProduit      = new cProduit( [ 'ID' => $p_id ] );
+                            $thumbnail_url = get_the_post_thumbnail_url( $p_id, 'medium' );
+                            $is_saved      = in_array( $p_id, $shortlist, true );
+                            $shop_name     = $this->getShopName( $oProduit );
+                            $p_tags        = array_slice( $oProduit->getTagsInteret(), 0, 2 );
+                            $badgeCls      = $score >= 3 ? 'td-match-pill-strong' : 'td-match-pill-soft';
+                        ?>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <article class="td-card td-card-hover overflow-hidden d-flex flex-column h-100">
+                                    <div class="position-relative" style="aspect-ratio: 4 / 3; background: var(--td-surface-variant);">
+                                        <?php if ( $thumbnail_url ) : ?>
+                                            <img src="<?php echo esc_url( $thumbnail_url ); ?>" alt="<?php echo esc_attr( $oProduit->getTitre() ); ?>" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
+                                        <?php else : ?>
+                                            <div class="d-flex align-items-center justify-content-center h-100 td-text-muted">
+                                                <span class="material-symbols-outlined" style="font-size: 44px;" aria-hidden="true">redeem</span>
+                                            </div>
+                                        <?php endif; ?>
+
+                                        <button type="button"
+                                                class="td-quick-save-btn js-quick-save <?php echo $is_saved ? 'is-saved' : ''; ?>"
+                                                data-pid="<?php echo esc_attr( $p_id ); ?>"
+                                                title="Garder cette idée"
+                                                aria-label="Sauvegarder <?php echo esc_attr( $oProduit->getTitre() ); ?> dans la Boîte à idées">
+                                            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">favorite</span>
+                                        </button>
+
+                                        <span class="td-match-pill <?php echo esc_attr( $badgeCls ); ?>">
+                                            <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">local_fire_department</span>
+                                            <span><?php echo esc_html( $score ); ?> Match<?php echo $score > 1 ? 's' : ''; ?></span>
+                                        </span>
+                                    </div>
+
+                                    <div class="p-4 d-flex flex-column justify-content-between flex-grow-1 gap-3">
+                                        <div>
+                                            <span class="td-label-sm td-text-muted d-block"><?php echo esc_html( $shop_name ); ?></span>
+                                            <h3 class="td-title-lg mt-1 mb-2"><?php echo esc_html( $oProduit->getTitre() ); ?></h3>
+                                            <?php if ( ! empty( $p_tags ) ) : ?>
+                                                <div class="d-flex flex-wrap gap-1">
+                                                    <?php foreach ( $p_tags as $pt ) : ?>
+                                                        <span class="td-badge td-badge-mint" style="padding: 2px 10px; font-size: 12px;"><?php echo esc_html( $pt->name ); ?></span>
+                                                    <?php endforeach; ?>
+                                                </div>
+                                            <?php endif; ?>
+                                        </div>
+
+                                        <div class="d-flex align-items-center justify-content-between pt-3 border-top" style="border-color: var(--td-outline-variant) !important;">
+                                            <span class="td-headline-sm td-text-secondary td-tabular"><?php echo esc_html( number_format( $oProduit->getPrix(), 0, ',', ' ' ) ); ?> €</span>
+                                            <a href="<?php echo esc_url( home_url( '/fiche-cadeau/?produit_id=' . $p_id . '&proche_id=' . $proche_id ) ); ?>" class="td-label-lg td-text-primary text-decoration-none">
+                                                Découvrir →
+                                            </a>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            </section>
+
+            <!-- Section 2 : Inspirations / Cold Start -->
+            <?php if ( ! empty( $resultats_elargis ) ) : ?>
+                <section class="d-flex flex-column gap-3 mt-2">
+                    <div class="td-discovery-banner">
+                        <span class="material-symbols-outlined flex-shrink-0" style="font-size: 28px;" aria-hidden="true">lightbulb</span>
+                        <div>
+                            <h2 class="td-title-lg mb-0">Inspirations : Laissez-vous surprendre</h2>
+                            <p class="td-body-sm mb-0">Des pépites hors de ses tags habituels, adaptées à son âge et à votre budget.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <?php foreach ( $resultats_elargis as $resultat ) :
+                            $p_id          = (int) $resultat['produit_id'];
+                            $oProduit      = new cProduit( [ 'ID' => $p_id ] );
+                            $thumbnail_url = get_the_post_thumbnail_url( $p_id, 'medium' );
+                            $is_saved      = in_array( $p_id, $shortlist, true );
+                            $shop_name     = $this->getShopName( $oProduit );
+                            $excerpt       = wp_trim_words( wp_strip_all_tags( $oProduit->getDescription() ), 12, '…' );
+                        ?>
+                            <div class="col-12 col-lg-6">
+                                <article class="td-discovery-card">
+                                    <div class="td-discovery-media">
+                                        <?php if ( $thumbnail_url ) : ?>
+                                            <img src="<?php echo esc_url( $thumbnail_url ); ?>" alt="<?php echo esc_attr( $oProduit->getTitre() ); ?>" loading="lazy">
+                                        <?php else : ?>
+                                            <div class="d-flex align-items-center justify-content-center h-100 td-text-muted">
+                                                <span class="material-symbols-outlined" style="font-size: 40px;" aria-hidden="true">explore</span>
+                                            </div>
+                                        <?php endif; ?>
+
+                                        <button type="button"
+                                                class="td-quick-save-btn js-quick-save <?php echo $is_saved ? 'is-saved' : ''; ?>"
+                                                data-pid="<?php echo esc_attr( $p_id ); ?>"
+                                                title="Garder cette idée"
+                                                aria-label="Sauvegarder <?php echo esc_attr( $oProduit->getTitre() ); ?>">
+                                            <span class="material-symbols-outlined" style="font-size: 19px;" aria-hidden="true">favorite</span>
+                                        </button>
+
+                                        <span class="td-match-pill td-match-pill-discovery">
+                                            <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">explore</span>
+                                            <span>Découverte</span>
+                                        </span>
+                                    </div>
+
+                                    <div class="p-4 d-flex flex-column justify-content-between flex-grow-1 gap-2">
+                                        <div>
+                                            <span class="td-label-sm td-text-muted d-block"><?php echo esc_html( $shop_name ); ?></span>
+                                            <h3 class="td-title-lg mt-1 mb-1"><?php echo esc_html( $oProduit->getTitre() ); ?></h3>
+                                            <?php if ( $excerpt !== '' ) : ?>
+                                                <p class="td-body-sm td-text-muted mb-0"><?php echo esc_html( $excerpt ); ?></p>
+                                            <?php endif; ?>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between pt-2 border-top" style="border-color: var(--td-outline-variant) !important;">
+                                            <span class="td-title-lg td-text-secondary td-tabular"><?php echo esc_html( number_format( $oProduit->getPrix(), 0, ',', ' ' ) ); ?> €</span>
+                                            <a href="<?php echo esc_url( home_url( '/fiche-cadeau/?produit_id=' . $p_id . '&proche_id=' . $proche_id ) ); ?>" class="td-label-lg td-text-primary text-decoration-none">
+                                                Découvrir →
+                                            </a>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </section>
+            <?php endif; ?>
         </div>
-
-        <!-- Champs cachés pour l'AJAX -->
-        <input type="hidden" id="qs_proche_id" value="<?php echo $proche_id; ?>">
-        <!-- Utilisation exacte du même jeton de sécurité (nonce) que dans la Fiche Cadeau -->
-        <input type="hidden" id="qs_nonce" value="<?php echo wp_create_nonce('mc_save_idea_action'); ?>">
 
         <script>
             class cQuickSaveApp {
                 constructor() {
-                    this.btns = document.querySelectorAll('.mc-btn-quick-save');
+                    this.btns     = document.querySelectorAll('.js-quick-save');
                     this.procheId = document.getElementById('qs_proche_id') ? document.getElementById('qs_proche_id').value : 0;
-                    this.nonce = document.getElementById('qs_nonce') ? document.getElementById('qs_nonce').value : '';
-                    this.ajaxUrl = "<?php echo admin_url('admin-ajax.php'); ?>";
+                    this.nonce    = document.getElementById('qs_nonce') ? document.getElementById('qs_nonce').value : '';
+                    this.ajaxUrl  = "<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>";
 
                     if (this.btns.length > 0) this.initEvents();
                 }
@@ -233,56 +294,35 @@ class cViewTadaamResults
 
                 async toggleSave(btnElement) {
                     const produitId = btnElement.getAttribute('data-pid');
-                    const isCurrentlySaved = btnElement.classList.contains('saved');
-                    const icon = btnElement.querySelector('i');
-                    
-                    // 1. Retour visuel immédiat (optimistic UI)
-                    if (isCurrentlySaved) {
-                        btnElement.classList.remove('saved');
-                        icon.classList.remove('fa-solid');
-                        icon.classList.add('fa-regular');
-                    } else {
-                        btnElement.classList.add('saved');
-                        icon.classList.remove('fa-regular');
-                        icon.classList.add('fa-solid');
-                    }
+                    const isSaved   = btnElement.classList.contains('is-saved');
 
-                    // 2. Préparation de la requête AJAX (on tape sur l'action existante mc_sauvegarder_idee)
+                    btnElement.classList.toggle('is-saved', !isSaved);
+
                     const formData = new FormData();
                     formData.append('action', 'mc_sauvegarder_idee');
                     formData.append('nonce', this.nonce);
                     formData.append('produit_id', produitId);
                     formData.append('proche_id', this.procheId);
-                    formData.append('sub_action', isCurrentlySaved ? 'remove' : 'add');
+                    formData.append('sub_action', isSaved ? 'remove' : 'add');
 
                     try {
                         const response = await fetch(this.ajaxUrl, { method: 'POST', body: formData });
-                        const result = await response.json();
-
+                        const result   = await response.json();
                         if (!result.success) {
-                            // En cas d'échec serveur, on annule l'effet visuel
-                            if (isCurrentlySaved) {
-                                btnElement.classList.add('saved');
-                                icon.classList.add('fa-solid');
-                                icon.classList.remove('fa-regular');
-                            } else {
-                                btnElement.classList.remove('saved');
-                                icon.classList.add('fa-regular');
-                                icon.classList.remove('fa-solid');
-                            }
-                            alert(result.data.message || "Erreur de sauvegarde.");
+                            btnElement.classList.toggle('is-saved', isSaved);
+                            alert((result.data && result.data.message) || 'Erreur de sauvegarde.');
                         }
                     } catch (error) {
-                        alert("Erreur réseau lors de la sauvegarde.");
+                        btnElement.classList.toggle('is-saved', isSaved);
+                        alert('Erreur réseau lors de la sauvegarde.');
                     }
                 }
             }
 
             document.addEventListener('DOMContentLoaded', () => new cQuickSaveApp());
         </script>
-
         <?php
-        return ob_get_clean();
+        return (string) ob_get_clean();
     }
 }
 

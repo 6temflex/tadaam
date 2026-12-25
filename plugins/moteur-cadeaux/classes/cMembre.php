@@ -18,6 +18,7 @@ class cMembre extends cUser
     // ------------------------------------------------------
     private bool $_onboardingCompleted = false; // L'utilisateur a-t-il fini son 1er paramétrage ?
     private array $_budgetPreference = ['min' => 0, 'max' => 150]; // Fourchette de budget globale préférée [min, max]
+    private array $_rappelsPreferences = ['j15' => true, 'j7' => true]; // Préférences de rappels email
 
     // ------------------------------------------------------
     // Données Mémoires (Cache d'instances)
@@ -49,6 +50,19 @@ class cMembre extends cUser
             }
         } else {
             $this->_budgetPreference = $defaultBudget;
+        }
+
+        // 4. Chargement des préférences de rappels email
+        $defaultRappels = ['j15' => true, 'j7' => true];
+        $rappels = $this->getUserMetaValue('_rappelsPreferences', $defaultRappels);
+        if (is_array($rappels)) {
+            $mergedRappels = array_merge($defaultRappels, $rappels);
+            $this->_rappelsPreferences = [
+                'j15' => filter_var($mergedRappels['j15'], FILTER_VALIDATE_BOOLEAN),
+                'j7'  => filter_var($mergedRappels['j7'], FILTER_VALIDATE_BOOLEAN),
+            ];
+        } else {
+            $this->_rappelsPreferences = $defaultRappels;
         }
     }
 
@@ -105,6 +119,29 @@ class cMembre extends cUser
             $this->_budgetPreference = $clean;
             // On enregistre le tableau sérialisé dans une seule meta
             $this->updateUserMeta('_budgetPreference', $this->_budgetPreference);
+        }
+    }
+
+    // --- rappelsPreferences ---
+
+    /**
+     * Récupère les préférences de rappels email (J-15 et J-7).
+     * @return array{j15: bool, j7: bool}
+     */
+    public function getRappelsPreferences() : array
+    {
+        return $this->_rappelsPreferences;
+    }
+
+    /**
+     * Met à jour les préférences de rappels email (J-15 et J-7).
+     */
+    public function setRappelsPreferences(bool $j15, bool $j7) : void
+    {
+        $clean = ['j15' => $j15, 'j7' => $j7];
+        if ($this->_rappelsPreferences !== $clean) {
+            $this->_rappelsPreferences = $clean;
+            $this->updateUserMeta('_rappelsPreferences', $this->_rappelsPreferences);
         }
     }
 

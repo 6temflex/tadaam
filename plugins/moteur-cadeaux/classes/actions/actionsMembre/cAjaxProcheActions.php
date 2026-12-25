@@ -16,6 +16,7 @@ class cAjaxProcheActions
         add_action('wp_ajax_mc_toggle_tag_proche', [$this, 'handleToggleTag']);
         add_action('wp_ajax_mc_remove_event_proche', [$this, 'handleRemoveEvent']);
         add_action('wp_ajax_mc_update_antitags_proche', [$this, 'handleUpdateAntiTags']);
+        add_action('wp_ajax_mc_toggle_offert_proche', [$this, 'handleToggleOffert']);
     }
 
     /**
@@ -139,6 +140,27 @@ class cAjaxProcheActions
                 }
                 break;
 
+            case 'budgetDedie':
+                $decoded = json_decode((string) $value, true);
+                if (!is_array($decoded)) {
+                    wp_send_json_error(['message' => 'Format de budget invalide.']);
+                    exit;
+                }
+                $rawMin = $decoded['min'] ?? '';
+                $rawMax = $decoded['max'] ?? '';
+                if ($rawMin === '' && $rawMax === '') {
+                    $oProche->setBudgetDedie(null, null);
+                } else {
+                    $bMin = max(0, (int) $rawMin);
+                    $bMax = ($rawMax === '' || $rawMax === null) ? max($bMin, 150) : max(0, (int) $rawMax);
+                    if ($bMin > $bMax) {
+                        wp_send_json_error(['message' => 'Le budget minimum ne peut pas dépasser le budget maximum.']);
+                        exit;
+                    }
+                    $oProche->setBudgetDedie($bMin, $bMax);
+                }
+                break;
+
             default:
                 wp_send_json_error(['message' => 'Champ non autorisé.']);
                 exit;
@@ -246,6 +268,31 @@ class cAjaxProcheActions
         wp_send_json_success([
             'message'  => 'Anti-tags mis à jour.',
             'antitags' => $oProche->getAntiTags(),
+        ]);
+        exit;
+    }
+
+    /**
+     * Bascule l'état "déjà offert" d'un produit pour un proche donné.
+     */
+    public function handleToggleOffert()
+    {
+        check_ajax_referer('mc_proche_action', 'nonce');
+
+        $proche_id  = isset($_POST['proche_id']) ? intval($_POST['proche_id']) : 0;
+        $produit_id = isset($_POST['produit_id']) ? intval($_POST['produit_id']) : 0;
+
+        if ($produit_id <= 0 || !$this->verifyProcheOwnership($proche_id)) {
+            wp_send_json_error(['message' => 'Action non autorisée.']);
+            exit;
+        }
+
+        $oProche  = new cProche(['ID' => $proche_id]);
+        $isOffert = $oProche->toggleCadeauOffert($produit_id);
+
+        wp_send_json_success([
+            'is_offert' => $isOffert,
+            'message'   => $isOffert ? 'Cadeau marqué comme offert.' : 'Marquage offert retiré.',
         ]);
         exit;
     }
