@@ -2324,3 +2324,43 @@ a {
     color: #fff;
     padding: 20px 16px 32px;
 }
+
+/* ==========================================================================
+   PAGES LÉGALES & CONTENU ÉDITORIAL
+   ========================================================================== */
+.td-legal-card {
+    max-width: 880px;
+}
+.tadaam-content {
+    color: var(--td-on-surface);
+    line-height: 1.75;
+    font-size: 0.975rem;
+}
+.tadaam-content h2 {
+    font-family: var(--td-font-heading);
+    color: var(--td-primary);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--td-outline-variant);
+}
+.tadaam-content h3 {
+    color: var(--td-primary);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-top: 1.25rem;
+}
+.tadaam-content ul,
+.tadaam-content ol {
+    padding-left: 1.35rem;
+    margin-bottom: 1rem;
+}
+.tadaam-content li {
+    margin-bottom: 0.35rem;
+}
+.tadaam-content a {
+    color: var(--td-secondary);
+    text-decoration: underline;
+}

@@ -2,7 +2,7 @@
 
 **Dernière mise à jour :** 25/12/2026  
 **Branche / Environnement :** Développement (`moteur-cadeaux` + thème `tadaam`)  
-**Statut global :** Phases 0, 1A, 1B (B2C + B2B + Planche 2 Pro + `19/19b` Validation Boutique + Modération Front), **Phase 2 (Affiliation V2, CPT `commande`, Stripe Connect & Mode Démo)** et **Phase 3 (Rappels WP-CLI J-15/J-7)** livrées et déployées.
+**Statut global :** Phases 0, 1A, 1B (B2C + B2B + Planche 2 Pro + `19/19b` Validation Boutique + Modération Front), **Phase 2 (Affiliation V2, CPT `commande`, Stripe Connect & Mode Démo)**, **Phase 3 (Rappels WP-CLI J-15/J-7 + CRON actif)** et **Point 3 (Politique de confidentialité RGPD publiée + correctif warning `reseller`)** livrés et déployés. Seule la configuration des clés Stripe Connect reste à effectuer.
 
 ---
 
@@ -107,6 +107,14 @@
   - `cViewCommandesMembre.php` (`/mes-commandes/`, ID 56) & `cViewVentesPartenaire.php` (`/mes-ventes/`, ID 51) : vraies commandes, vrais KPIs financiers, saisie du n° de suivi AJAX (`mc_save_tracking_commande`) + email client.
 - **Phase 3 — Rétention (Rappels WP-CLI) :**
   - `cRappelsService.php` : commande `wp tadaam rappels [--dry-run]`, idempotence `_rappels_envoyes`, emails HTML avec 3 recommandations `cMatchingEngine` branchés sur `_rappelsPreferences` (`j15`, `j7`).
+  - **CRON quotidien configuré en production** (confirmé actif).
+
+### Point 3 — Conformité RGPD & Nettoyage warning `reseller`
+- **Politique de confidentialité RGPD (`/politique-de-confidentialite/`, ID `3`) :** rédigée pour Tadaam (B2C, B2B, CRM proches, rappels J-15/J-7, Stripe Connect, affiliation, durées de conservation, cookies techniques, droits RGPD/CNIL) et **publiée** (`wp_page_for_privacy_policy = 3`).
+- **Footer & gabarit pages légales :** lien desktop harmonisé vers `/politique-de-confidentialite/` + lien ajouté sur le footer mobile (`themes/tadaam/footer.php`) ; styles éditoriaux `.td-legal-card` / `.tadaam-content` ajoutés dans `themes/tadaam/assets/css/tadaam.css` et gabarit `themes/tadaam/page.php` aligné sur le Design System.
+- **Correctif warning `reseller` (`class-wp-roles.php:310`) :**
+  - Garde-fou défensif ajouté dans `cSetupPlugin::cleanupBrokenResellerRole()` (`init`, priorité `20`) pour purger en mémoire tout rôle `reseller` orphelin dépourvu de clé `capabilities` (actif immédiatement en production).
+  - Patch local appliqué dans `plugins/6tem9Fonction/inc/utilisateur.php` (`isset()` sur `editor`/`reseller`/`author` dans `fChangeRolesNames()` et sur `$user->data->user_login` dans `fHideRoleFromUserList()`).
 
 ---
 
@@ -136,18 +144,19 @@
 | Mes commandes (Membre) | `56` | `/mes-commandes/` | Template `Espace Privé / Page privée standard` (`[mes_commandes_membre]`) |
 | Paiement direct | `55` | `/paiement/` (`?produit_id=X`) | Template `Espace Privé / Page privée standard` (`[paiement_tadaam]`) |
 | Modération Front | `54` | `/moderation/` | Template `Espace Privé / Page privée standard` (`[moderation_tadaam]`) |
-| Confidentialité *(brouillon)* | `3` | `/politique-de-confidentialite/` | *(à finaliser)* |
+| Politique de confidentialité | `3` | `/politique-de-confidentialite/` | Publiée — Page de confidentialité WP (`page.php`) |
 
 ---
 
 ## 3. Prochaines étapes (Backlog priorisé)
-1. **Configuration production Stripe Connect :** définir `TADAAM_STRIPE_PUBLISHABLE_KEY`, `TADAAM_STRIPE_SECRET_KEY` et `TADAAM_STRIPE_WEBHOOK_SECRET` dans `wp-config.php`, et enregistrer le webhook `https://<domaine>/wp-json/tadaam/v1/stripe-webhook`.
-2. **Activation CRON quotidien :** `0 8 * * * /usr/local/bin/wp tadaam rappels --path=/var/www/html/anniversaires/public_html >> /var/log/tadaam-rappels.log 2>&1` (après test `--dry-run`).
-3. **Finalisation contenu :** rédiger/publier `/politique-de-confidentialite/` (ID 3) et corriger le warning mémoire `reseller` dans `6tem9Fonction/inc/utilisateur.php:272`.
+1. **[À FAIRE] Configuration production Stripe Connect :** clés pas encore disponibles (Mode Démo actif en attendant). Dès réception, définir `TADAAM_STRIPE_PUBLISHABLE_KEY`, `TADAAM_STRIPE_SECRET_KEY` et `TADAAM_STRIPE_WEBHOOK_SECRET` dans `wp-config.php`, puis enregistrer le webhook `https://<domaine>/wp-json/tadaam/v1/stripe-webhook`.
+2. **[FAIT] Activation CRON quotidien :** `wp tadaam rappels` configuré et confirmé actif.
+3. **[FAIT] Point 3 — Politique de confidentialité & warning `reseller` :** page `/politique-de-confidentialite/` (ID `3`) publiée, footer harmonisé et rôle orphelin `reseller` purgé en mémoire par `cSetupPlugin::cleanupBrokenResellerRole()`.
+4. *(Optionnel)* Pages légales secondaires (`/mentions-legales/`, `/conditions-generales/`, `/contact/`) et synchronisation manuelle `sudo` du patch `plugins/6tem9Fonction/inc/utilisateur.php` sur le serveur.
 
 ---
 
 ## 4. Notes techniques
 - Ne jamais remettre `_ageMin`/`_ageMax` dans la `meta_query` SQL de `WP_Query` : conserver le filtrage PHP dans `cMatchingEngine`.
-- `reseller` est absent de `wp_user_roles`, mais le plugin partagé `6tem9Fonction/inc/utilisateur.php:272` réinjecte `$wp_roles->roles['reseller']['name']` sans clé `capabilities` (hors scope de modification directe).
+- `reseller` est absent de `wp_user_roles` ; le garde-fou `cSetupPlugin::cleanupBrokenResellerRole()` (`init` priorité `20`) purge en mémoire l'entrée incomplète réinjectée par `6tem9Fonction/inc/utilisateur.php:272`. Le fichier `plugins/6tem9Fonction/inc/utilisateur.php` est aussi patché localement (non déployé automatiquement car hors `DEPLOY_DIRS` et détenu par `www-data` sur le VPS).
 - Autre plugin présent dans le dépôt non modifié : `plugins/6tem9pcn` (contient encore une ancienne référence `jfa-theme/img/logo-jfa.png` dans `class-facture.php`).

@@ -21,6 +21,24 @@ class cSetupPlugin
         // On accroche nos méthodes au hook 'init' de WordPress
         add_action('init', [$this, 'registerTaxonomies']);
         add_action('init', [$this, 'registerCPTs']);
+        add_action('init', [$this, 'cleanupBrokenResellerRole'], 20);
+    }
+
+    /**
+     * Purge en mémoire tout rôle reseller orphelin injecté sans capabilities
+     * par un plugin tiers partagé (évite le warning WP_Roles::init_roles).
+     */
+    public function cleanupBrokenResellerRole() : void
+    {
+        global $wp_roles;
+
+        if ($wp_roles instanceof WP_Roles && isset($wp_roles->roles['reseller']) && !isset($wp_roles->roles['reseller']['capabilities'])) {
+            unset(
+                $wp_roles->roles['reseller'],
+                $wp_roles->role_names['reseller'],
+                $wp_roles->role_objects['reseller']
+            );
+        }
     }
 
     // =========================================================================

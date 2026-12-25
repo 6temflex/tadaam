@@ -10,10 +10,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main class="container py-5">
+<main class="td-container py-5">
     <?php while ( have_posts() ) : the_post(); ?>
-        <article <?php post_class( 'tadaam-surface p-4 p-md-5' ); ?>>
-            <h1 class="tadaam-text-navy mb-4"><?php the_title(); ?></h1>
+        <article <?php post_class( 'tadaam-surface p-4 p-md-5 mx-auto td-legal-card' ); ?>>
+            <h1 class="td-headline-lg tadaam-text-navy mb-4"><?php the_title(); ?></h1>
             <div class="tadaam-content">
                 <?php the_content(); ?>
             </div>

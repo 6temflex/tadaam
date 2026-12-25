@@ -266,14 +266,20 @@ function fChangeRolesNames()
     if ( ! isset( $wp_roles ) )
         $wp_roles = new WP_Roles();
 
-    $wp_roles->roles['editor']['name'] = __('Responsible of website', '6tem9Fonction');
-    $wp_roles->role_names['editor'] = __('Responsible of website', '6tem9Fonction');
+    if ( isset( $wp_roles->roles['editor'] ) && is_array( $wp_roles->roles['editor'] ) ) {
+        $wp_roles->roles['editor']['name'] = __('Responsible of website', '6tem9Fonction');
+        $wp_roles->role_names['editor'] = __('Responsible of website', '6tem9Fonction');
+    }
 
-    $wp_roles->roles['reseller']['name'] = __('Reseller', '6tem9Fonction');
-    $wp_roles->role_names['reseller'] = __('Reseller', '6tem9Fonction');
+    if ( isset( $wp_roles->roles['reseller'] ) && is_array( $wp_roles->roles['reseller'] ) ) {
+        $wp_roles->roles['reseller']['name'] = __('Reseller', '6tem9Fonction');
+        $wp_roles->role_names['reseller'] = __('Reseller', '6tem9Fonction');
+    }
 
-    $wp_roles->roles['author']['name'] = __('Author', '6tem9Fonction');
-    $wp_roles->role_names['author'] = __('Author', '6tem9Fonction');
+    if ( isset( $wp_roles->roles['author'] ) && is_array( $wp_roles->roles['author'] ) ) {
+        $wp_roles->roles['author']['name'] = __('Author', '6tem9Fonction');
+        $wp_roles->role_names['author'] = __('Author', '6tem9Fonction');
+    }
 }
 
 add_action('init', 'fChangeRolesNames');
@@ -454,7 +460,8 @@ if ( !function_exists( 'fHideRoleFromUserList' )  )
 						$support6temflexCondition = '';
 
 					# Condition to hide user '6tem9editeur'
-					if ( $user->data->user_login != '6tem9editeur' )
+					$user6tem9EditeurCondition = '';
+					if ( isset( $user->data->user_login ) && $user->data->user_login !== '6tem9editeur' )
 						$user6tem9EditeurCondition = " AND {$wpdb->users}.user_login NOT LIKE '%6tem9editeur%'";
 
 					$user_search->query_where = 

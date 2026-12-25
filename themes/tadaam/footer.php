@@ -42,7 +42,7 @@ $home_url = home_url( '/' );
                 <ul class="list-unstyled d-flex flex-column gap-2 mb-0 td-body-md">
                     <li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact</a></li>
                     <li><a href="<?php echo esc_url( home_url( '/conditions-generales/' ) ); ?>">Conditions générales</a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/confidentialite/' ) ); ?>">Confidentialité</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/politique-de-confidentialite/' ) ); ?>">Confidentialité</a></li>
                     <li><a href="<?php echo esc_url( home_url( '/mentions-legales/' ) ); ?>">Mentions légales</a></li>
                 </ul>
             </div>
@@ -63,6 +63,7 @@ $home_url = home_url( '/' );
         <div class="d-flex flex-wrap gap-3 td-body-sm">
             <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact</a>
             <a href="<?php echo esc_url( home_url( '/conditions-generales/' ) ); ?>">Conditions générales</a>
+            <a href="<?php echo esc_url( home_url( '/politique-de-confidentialite/' ) ); ?>">Confidentialité</a>
             <a href="<?php echo esc_url( home_url( '/mentions-legales/' ) ); ?>">Mentions légales</a>
         </div>
         <span class="td-body-sm" style="color: rgba(237, 240, 255, 0.8);">&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> Tadaam — Tous droits réservés.</span>
