@@ -24,6 +24,7 @@ class cPartenairePro extends cUser
     private string $_preferredSellMode = 'direct';   // 'direct' ou 'affiliation'
     private string $_stripeAccountId = '';           // ID compte Stripe Connect
     private string $_siret = '';                     // SIRET optionnel
+    private string $_shopStatus = 'verified';        // 'pending' | 'verified'
 
     // Données Mémoires (Cache)
     private ?array $_catalogue = null;          // Stockera le tableau d'objets 'cProduit'
@@ -46,6 +47,8 @@ class cPartenairePro extends cUser
         $this->_preferredSellMode  = in_array($mode, ['direct', 'affiliation'], true) ? $mode : 'direct';
         $this->_stripeAccountId    = (string) $this->getUserMetaValue('_stripeAccountId', '');
         $this->_siret              = (string) $this->getUserMetaValue('_siret', '');
+        $shopStatus                = (string) $this->getUserMetaValue('_shopStatus', 'verified');
+        $this->_shopStatus         = in_array($shopStatus, ['pending', 'verified'], true) ? $shopStatus : 'verified';
     }
 
     // =========================================================================
@@ -161,6 +164,20 @@ class cPartenairePro extends cUser
         if ($this->_siret !== $clean) {
             $this->_siret = $clean;
             $this->updateUserMeta('_siret', $this->_siret);
+        }
+    }
+
+    // --- shopStatus ('pending' | 'verified') ---
+    public function getShopStatus() : string
+    {
+        return $this->_shopStatus;
+    }
+    public function setShopStatus(string $p = 'pending') : void
+    {
+        $clean = in_array($p, ['pending', 'verified'], true) ? $p : 'pending';
+        if ($this->_shopStatus !== $clean) {
+            $this->_shopStatus = $clean;
+            $this->updateUserMeta('_shopStatus', $this->_shopStatus);
         }
     }
 

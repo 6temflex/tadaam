@@ -72,6 +72,9 @@ $has_custom_header = is_page( [
     'modifier-produit',
     'mes-ventes',
     'mon-profil-pro',
+    'moderation',
+    'paiement',
+    'mes-commandes',
 ] );
 
 // Compteur événements du mois (pour Top App Bar Mobile membre)
@@ -156,6 +159,8 @@ get_header( 'prive' );
             echo do_shortcode( '[dashboard_membre]' );
         } elseif ( $is_dashboard && $is_pro && $plain_content === '' && shortcode_exists( 'dashboard_partenaire' ) ) {
             echo do_shortcode( '[dashboard_partenaire]' );
+        } elseif ( $is_dashboard && $is_moderateur && ! $is_pro && ! $is_membre && $plain_content === '' && shortcode_exists( 'moderation_tadaam' ) ) {
+            echo do_shortcode( '[moderation_tadaam]' );
         } else {
             if ( ! $has_custom_header ) :
                 ?>

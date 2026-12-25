@@ -181,8 +181,10 @@ class cViewFicheCadeau
                                     <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">lock</span>
                                     <span>Acheter ce cadeau — Paiement sécurisé</span>
                                 </a>
-                            <?php elseif ( $type_vente === 'affiliation' && ! empty( $url_sortie ) ) : ?>
-                                <a href="<?php echo esc_url( $url_sortie ); ?>" target="_blank" rel="noopener noreferrer" class="td-btn td-btn-primary td-btn-lg w-100">
+                            <?php elseif ( $type_vente === 'affiliation' && ! empty( $url_sortie ) ) :
+                                $tracked_url = class_exists( 'cAffiliationTracker' ) ? cAffiliationTracker::getTrackedUrl( $produit_id ) : $url_sortie;
+                            ?>
+                                <a href="<?php echo esc_url( $tracked_url ); ?>" target="_blank" rel="noopener noreferrer" class="td-btn td-btn-primary td-btn-lg w-100">
                                     <span>Voir sur le site marchand</span>
                                     <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">open_in_new</span>
                                 </a>
@@ -215,8 +217,10 @@ class cViewFicheCadeau
                     <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">lock</span>
                     <span>Acheter — <?php echo esc_html( number_format( $oProduit->getPrix(), 0, ',', ' ' ) ); ?> €</span>
                 </a>
-            <?php elseif ( $type_vente === 'affiliation' && ! empty( $url_sortie ) ) : ?>
-                <a href="<?php echo esc_url( $url_sortie ); ?>" target="_blank" rel="noopener noreferrer" class="td-btn td-btn-primary flex-grow-1">
+            <?php elseif ( $type_vente === 'affiliation' && ! empty( $url_sortie ) ) :
+                $tracked_url = class_exists( 'cAffiliationTracker' ) ? cAffiliationTracker::getTrackedUrl( $produit_id ) : $url_sortie;
+            ?>
+                <a href="<?php echo esc_url( $tracked_url ); ?>" target="_blank" rel="noopener noreferrer" class="td-btn td-btn-primary flex-grow-1">
                     <span>Site marchand</span>
                     <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">open_in_new</span>
                 </a>

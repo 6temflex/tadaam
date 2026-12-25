@@ -2261,3 +2261,66 @@ a {
     background-color: var(--td-secondary-container);
     border-color: var(--td-secondary);
 }
+
+/* Planche 2 B2B Hero sombre + Bouton menthe Pro + Timeline 19/19b */
+.td-b2b-hero-dark {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--td-primary);
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.td-btn-mint-pro {
+    background-color: var(--td-turquoise);
+    color: var(--td-primary);
+    border: none;
+}
+.td-btn-mint-pro:hover {
+    opacity: 0.92;
+    color: var(--td-primary);
+}
+.td-nav-pro-active {
+    color: var(--td-turquoise) !important;
+    border-bottom: 2px solid var(--td-turquoise);
+    padding-bottom: 4px;
+}
+.td-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.td-timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+.td-timeline-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-color: var(--td-surface-variant);
+    color: var(--td-outline);
+}
+.td-timeline-dot.is-done {
+    background-color: var(--td-secondary);
+    color: var(--td-on-secondary);
+}
+.td-timeline-dot.is-current {
+    background-color: var(--td-tertiary-container);
+    color: var(--td-on-tertiary-container);
+    border: 1px solid var(--td-jaune-solaire);
+}
+.td-validation-mobile-header {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--td-primary);
+    color: #fff;
+    padding: 20px 16px 32px;
+}

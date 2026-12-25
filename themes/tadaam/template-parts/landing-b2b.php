@@ -1,6 +1,8 @@
 <?php
 /**
- * Vue 2 — Devenir Partenaire (Landing B2B) fidèle à screens/02-landing-b2b/DevenirPartenaire.html.
+ * Vue 2 — Devenir Partenaire (Landing B2B) fidèle à la Planche 2 mise à jour
+ * (screens/02-landing-b2b/DevenirPartenaire.html & DevenirPartenaireMobile.html) :
+ * Univers Tadaam Pro Bleu Nuit (#192F56) & Turquoise Menthe (#4ECDC4).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -11,40 +13,40 @@ $atelier_logo = get_template_directory_uri() . '/assets/img/stitch/atelier_logo.
 ?>
 <main class="flex-grow-1">
 
-    <!-- Hero orienté ROI -->
-    <section class="td-gradient-pastel-b2b border-bottom" style="border-color: var(--td-outline-variant) !important;">
-        <div class="td-blob td-blob-gold-tr" aria-hidden="true"></div>
-        <div class="td-blob td-blob-coral" aria-hidden="true"></div>
+    <!-- Hero orienté ROI (Univers Tadaam Pro Bleu Nuit) -->
+    <section class="td-b2b-hero-dark">
+        <div class="td-blob td-blob-pro-mint" aria-hidden="true"></div>
+        <div class="td-blob td-blob-pro-gold" aria-hidden="true"></div>
 
         <div class="td-container td-section td-relative-z">
             <div class="td-hero-grid align-items-center">
 
                 <div class="td-col-7 d-flex flex-column gap-3 gap-md-4">
-                    <div class="td-badge align-self-start bg-white" style="color: var(--td-on-secondary-container); border: 1px solid rgba(78, 205, 196, 0.45);">
-                        <span class="material-symbols-outlined td-text-secondary" style="font-size: 16px;" aria-hidden="true">storefront</span>
+                    <div class="td-badge align-self-start" style="background: rgba(255,255,255,0.1); color: var(--td-turquoise); border: 1px solid rgba(78,205,196,0.35);">
+                        <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">storefront</span>
                         <span>Pour créateurs, artisans &amp; e-commerçants</span>
                     </div>
 
-                    <h1 class="td-display-lg td-text-balance mb-0">
+                    <h1 class="td-display-lg text-white td-text-balance mb-0">
                         Mettez vos produits devant les bons acheteurs, au bon moment
                     </h1>
 
-                    <p class="td-body-lg td-text-muted mb-0" style="max-width: 60ch;">
+                    <p class="td-body-lg mb-0" style="max-width: 60ch; color: var(--td-primary-container);">
                         Zéro publicité à perte. L'algorithme Tadaam recommande vos créations uniquement aux membres dont les proches célèbrent bientôt un événement et partagent vos centres d'intérêt.
                     </p>
 
                     <div class="d-flex flex-wrap align-items-center gap-3">
-                        <a href="<?php echo esc_url( home_url( '/inscription-partenaire/' ) ); ?>" class="td-btn td-btn-tadaam">
+                        <a href="<?php echo esc_url( home_url( '/inscription-partenaire/' ) ); ?>" class="td-btn td-btn-mint-pro td-btn-lg">
                             <span>Créer mon compte Partenaire</span>
                             <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
                         </a>
-                        <span class="td-body-md td-text-muted">Inscription gratuite &middot; Sans abonnement mensuel</span>
+                        <span class="td-body-md" style="color: var(--td-primary-container);">Inscription gratuite &middot; Sans abonnement mensuel</span>
                     </div>
                 </div>
 
                 <!-- Bloc Preuve de valeur : Statistiques Atelier L'Écume -->
                 <div class="td-col-5">
-                    <div class="td-card td-card-xl p-4 d-flex flex-column gap-3">
+                    <div class="td-card td-card-xl td-card-top-mint p-4 d-flex flex-column gap-3" style="color: var(--td-on-surface);">
                         <div class="d-flex align-items-center justify-content-between pb-3 border-bottom" style="border-color: var(--td-outline-variant) !important;">
                             <div class="d-flex align-items-center gap-2">
                                 <img src="<?php echo esc_url( $atelier_logo ); ?>" alt="Logo Atelier L'Écume" class="rounded-circle border" style="width: 40px; height: 40px; object-fit: cover; border-color: var(--td-outline-variant) !important;">
@@ -170,9 +172,9 @@ $atelier_logo = get_template_directory_uri() . '/assets/img/stitch/atelier_logo.
     </section>
 
     <!-- Formulaire rapide d'inscription Partenaire -->
-    <section id="demande-partenaire" class="td-section" style="background-color: rgba(255, 237, 235, 0.45);">
+    <section id="demande-partenaire" class="td-section" style="background-color: var(--td-surface);">
         <div class="td-container" style="max-width: 780px;">
-            <div class="td-card td-card-xl p-4 p-md-5">
+            <div class="td-card td-card-xl td-card-top-mint p-4 p-md-5">
                 <h2 class="td-headline-md mb-1">Demander l'ouverture de votre espace Partenaire</h2>
                 <p class="td-body-md td-text-muted mb-4">Validation sous 24 h ouvrées par notre équipe curation.</p>
 
@@ -198,7 +200,7 @@ $atelier_logo = get_template_directory_uri() . '/assets/img/stitch/atelier_logo.
                         </label>
                     </div>
                     <div class="col-12 pt-2">
-                        <button type="submit" id="btn-partner-lead" class="td-btn td-btn-primary td-btn-lg td-btn-block">
+                        <button type="submit" id="btn-partner-lead" class="td-btn td-btn-mint td-btn-lg td-btn-block">
                             Envoyer ma demande partenaire
                         </button>
                     </div>

@@ -43,6 +43,16 @@ class cViewDashboardPartenaire
         ?>
         <div class="d-flex flex-column gap-4">
 
+            <?php if ( $oPro->getShopStatus() === 'pending' ) : ?>
+                <div class="td-notice is-warning mb-0 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <span class="d-inline-flex align-items-center gap-2">
+                        <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">hourglass_top</span>
+                        <span><strong>Boutique en cours de vérification</strong> (&lt; 24h ouvrées). Vous pouvez déjà préparer vos produits.</span>
+                    </span>
+                    <a href="<?php echo esc_url( home_url( '/validation-boutique/' ) ); ?>" class="td-label-md text-decoration-underline" style="color: inherit;">Suivre ma validation</a>
+                </div>
+            <?php endif; ?>
+
             <!-- En-tête pastel B2B -->
             <header class="td-page-banner td-page-banner-mint">
                 <div>

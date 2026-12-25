@@ -254,9 +254,10 @@ class cViewInscriptionPartenaire
                         if (result.success) {
                             this.showNotice(result.data.message, 'success');
                             this.form.reset();
+                            const dest = (result.data && result.data.redirect) ? result.data.redirect : '/validation-boutique/';
                             setTimeout(() => {
-                                window.location.href = '/espace-personnel-tableau-de-bord/';
-                            }, 1200);
+                                window.location.href = dest;
+                            }, 900);
                         } else {
                             this.showNotice((result.data && result.data.message) || 'Une erreur est survenue.', 'error');
                             this.btn.innerHTML = origHtml;
@@ -326,12 +327,16 @@ class cViewInscriptionPartenaire
         $oPartenaire->setCompanyName( $company );
         $oPartenaire->setShopUrl( $url );
         $oPartenaire->setPreferredSellMode( $sellMode );
+        $oPartenaire->setShopStatus( 'pending' );
 
         wp_clear_auth_cookie();
         wp_set_current_user( $user_id );
         wp_set_auth_cookie( $user_id, true );
 
-        wp_send_json_success( [ 'message' => 'Compte créé avec succès. Redirection vers votre tableau de bord...' ] );
+        wp_send_json_success( [
+            'message'  => 'Votre demande de boutique est bien enregistrée ! Redirection...',
+            'redirect' => home_url( '/validation-boutique/' ),
+        ] );
         exit;
     }
 }

@@ -23,7 +23,11 @@ require_once $classes_dir . 'cMembre.php';
 require_once $classes_dir . 'cPartenairePro.php';
 require_once $classes_dir . 'cProche.php';
 require_once $classes_dir . 'cProduit.php';
+require_once $classes_dir . 'cCommande.php';
 require_once $classes_dir . 'cMatchingEngine.php';
+require_once $classes_dir . 'cAffiliationTracker.php';
+require_once $classes_dir . 'cStripeService.php';
+require_once $classes_dir . 'cRappelsService.php';
 require_once $classes_dir . 'setupPlugin.php';
 
 // ACTIONS POTENTIELLES POUR UN MEMBRE
@@ -35,6 +39,8 @@ require_once $classes_dir . 'actions/actionsMembre/cViewListeProches.php';
 require_once $classes_dir . 'actions/actionsMembre/cViewFicheProche.php';
 require_once $classes_dir . 'actions/actionsMembre/cViewProfilMembre.php'; // mon profil de membre
 require_once $classes_dir . 'actions/actionsMembre/cViewFicheCadeau.php';
+require_once $classes_dir . 'actions/actionsMembre/cViewPaiement.php';
+require_once $classes_dir . 'actions/actionsMembre/cViewCommandesMembre.php';
 
 
 
@@ -42,6 +48,7 @@ require_once $classes_dir . 'actions/actionsMembre/cViewFicheCadeau.php';
 
 // LES ADMINS
 require_once $classes_dir . 'cModerateur.php';
+require_once $classes_dir . 'actions/actionsAdmin/cViewModeration.php';
 
 
 

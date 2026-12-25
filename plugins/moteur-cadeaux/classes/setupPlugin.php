@@ -116,6 +116,29 @@ class cSetupPlugin
         ];
 
         register_post_type('produit', $argsProduit);
+
+        // -------------------------------------------------
+        // C. CPT "Commande" (Ventes directes B2C -> B2B)
+        // -------------------------------------------------
+        $labelsCommande = [
+            'name'          => 'Commandes',
+            'singular_name' => 'Commande',
+            'menu_name'     => 'Commandes',
+            'all_items'     => 'Toutes les commandes',
+            'edit_item'     => 'Voir la commande',
+        ];
+
+        $argsCommande = [
+            'labels'       => $labelsCommande,
+            'public'       => false,
+            'show_ui'      => true,
+            'show_in_menu' => true,
+            'supports'     => ['title', 'author'],
+            'menu_icon'    => 'dashicons-money-alt',
+            'has_archive'  => false,
+        ];
+
+        register_post_type('commande', $argsCommande);
     }
 
     // =========================================================================

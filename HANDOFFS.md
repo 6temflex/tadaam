@@ -2,7 +2,7 @@
 
 **Dernière mise à jour :** 25/12/2026  
 **Branche / Environnement :** Développement (`moteur-cadeaux` + thème `tadaam`)  
-**Statut global :** Phase 0 + Phase 1A + Phase 1B (Lot 1 B2C `04–09` + Lot 2 B2B `10–14`, `17–18`, `02b`) **entièrement livrées et déployées**. Toutes les pages publiques, B2C et B2B sont créées/assignées dans WordPress. Prêt pour la **Phase 2 (Stripe Connect & Tracking d'affiliation V2)**.
+**Statut global :** Phases 0, 1A, 1B (B2C + B2B + Planche 2 Pro + `19/19b` Validation Boutique + Modération Front), **Phase 2 (Affiliation V2, CPT `commande`, Stripe Connect & Mode Démo)** et **Phase 3 (Rappels WP-CLI J-15/J-7)** livrées et déployées.
 
 ---
 
@@ -90,6 +90,24 @@
   - `page-connexion-partenaire.php` (`17/17b`), `page-inscription-partenaire.php`, Header Pro sombre dans `navbar.php`, logo/nom boutique dans `sidebar-prive.php` & Top App Bar mobile, ancre `#modes-de-vente` dans `landing-b2b.php`, section CSS B2B `td-*` dans `tadaam.css`.
   - Pages WP provisionnées via WP-CLI : `/connexion-partenaire/` (ID 50), `/inscription-partenaire/` (ID 23), `/mes-ventes/` (ID 51), `/mon-profil-pro/` (ID 52).
 
+### Phase 1C, Phase 2 & Phase 3 — Planche 2 Pro, Validation `19/19b`, Modération, Monétisation & Rappels
+- **Planche 2 Stitch & Écrans `19/19b` :**
+  - `landing-b2b.php` & `navbar.php` : refonte en univers sombre **Tadaam Pro** (`#192F56` + halos menthe/soleil + CTA `#4ECDC4` texte `#192F56`).
+  - `cPartenairePro` : ajout `_shopStatus` (`pending` | `verified`, défaut `verified` pour rétrocompatibilité ; `pending` à l'inscription avec redirection `/validation-boutique/`).
+  - `page-validation-boutique.php` (`19/19b`, ID 53) : timeline 3 étapes (desktop & mobile sombre relevé), bandeau d'alerte jaune sur `[dashboard_partenaire]` tant que `pending`.
+- **Modération Front (`/moderation/`, ID 54) :**
+  - `cModerateur` : `getProduitsEnAttente()`, `refuserProduit($id, $motif)`, `getBoutiquesEnAttente()`, `validerBoutique($proUserId)` avec emails `wp_mail()`.
+  - `cViewModeration.php` (`[moderation_tadaam]`) : validation/renvoi brouillon produits + activation boutiques partenaires via AJAX.
+- **Phase 2 — Monétisation (Affiliation V2 + Stripe Connect + CPT `commande`) :**
+  - `setupPlugin.php` : nouveau CPT `commande`.
+  - `cCommande.php` : gestion complète (`pending_payment`, `paid`, `shipped`, `delivered`, `refunded`), split commission 15 %, numéro de suivi.
+  - `cAffiliationTracker.php` : redirection 302 sécurisée (`http/https` uniquement, zéro open-redirect), compteur `_td_clics`, journal 200 entrées, `utm_source=tadaam`. Branché dans `cViewFicheCadeau`.
+  - `cStripeService.php` : lecture constantes `TADAAM_STRIPE_PUBLISHABLE_KEY`, `TADAAM_STRIPE_SECRET_KEY`, `TADAAM_STRIPE_WEBHOOK_SECRET` (aucune clé en dur) + `createPaymentIntent()` + endpoint REST `POST /wp-json/tadaam/v1/stripe-webhook` (HMAC-SHA256 `hash_equals()` + tolérance 300 s).
+  - `cViewPaiement.php` (`/paiement/`, ID 55) : mode Stripe live OU mode démonstration si clés absentes, crée la commande et redirige vers `/mes-commandes/?confirmation=1`.
+  - `cViewCommandesMembre.php` (`/mes-commandes/`, ID 56) & `cViewVentesPartenaire.php` (`/mes-ventes/`, ID 51) : vraies commandes, vrais KPIs financiers, saisie du n° de suivi AJAX (`mc_save_tracking_commande`) + email client.
+- **Phase 3 — Rétention (Rappels WP-CLI) :**
+  - `cRappelsService.php` : commande `wp tadaam rappels [--dry-run]`, idempotence `_rappels_envoyes`, emails HTML avec 3 recommandations `cMatchingEngine` branchés sur `_rappelsPreferences` (`j15`, `j7`).
+
 ---
 
 ## 2. Table canonique des slugs WordPress (état réel vérifié via WP-CLI)
@@ -112,19 +130,20 @@
 | Mon catalogue | `29` | `/mon-catalogue/` | `[mon_catalogue]` |
 | Ajouter un produit | `25` | `/ajouter-un-produit/` | `[ajouter_produit]` |
 | Modifier un produit | `31` | `/modifier-produit/` (`?id=X`) | `[modifier_produit]` |
-| Mes commandes *(futur)* | — | `/mes-commandes/` | *(à créer)* |
 | Mes ventes & Revenus | `51` | `/mes-ventes/` | Template `Espace Privé / Page privée standard` (`[mes_ventes_pro]`) |
 | Ma boutique & Paramètres Pro | `52` | `/mon-profil-pro/` | Template `Espace Privé / Page privée standard` (`[mon_profil_pro]`) |
-| Modération *(futur)* | — | `/moderation/` | *(à créer)* |
-| Paiement direct *(futur)* | — | `/paiement/` (`?produit_id=X`) | *(à créer)* |
+| Validation Boutique Pro | `53` | `/validation-boutique/` | Template `Validation Boutique Partenaire` |
+| Mes commandes (Membre) | `56` | `/mes-commandes/` | Template `Espace Privé / Page privée standard` (`[mes_commandes_membre]`) |
+| Paiement direct | `55` | `/paiement/` (`?produit_id=X`) | Template `Espace Privé / Page privée standard` (`[paiement_tadaam]`) |
+| Modération Front | `54` | `/moderation/` | Template `Espace Privé / Page privée standard` (`[moderation_tadaam]`) |
 | Confidentialité *(brouillon)* | `3` | `/politique-de-confidentialite/` | *(à finaliser)* |
 
 ---
 
 ## 3. Prochaines étapes (Backlog priorisé)
-1. **Phase 2 — Monétisation (Stripe Connect & Affiliation V2) :** Tracker d'impressions/clics sortants (`_td_clics`) + whitelist domaines/tag affilié ; intégration Stripe Connect (`/paiement/`, CPT `commande`, webhooks, `/mes-ventes/`).
-2. **Phase 3 — Rétention & Acquisition :** Script WP-CLI + Cron Debian de rappels d'anniversaires/événements (J-15, J-7, `--dry-run`) branché sur `_rappelsPreferences`.
-3. **Optionnel — Vue Modération Front (`/moderation/`)** & finalisation page `/politique-de-confidentialite/`.
+1. **Configuration production Stripe Connect :** définir `TADAAM_STRIPE_PUBLISHABLE_KEY`, `TADAAM_STRIPE_SECRET_KEY` et `TADAAM_STRIPE_WEBHOOK_SECRET` dans `wp-config.php`, et enregistrer le webhook `https://<domaine>/wp-json/tadaam/v1/stripe-webhook`.
+2. **Activation CRON quotidien :** `0 8 * * * /usr/local/bin/wp tadaam rappels --path=/var/www/html/anniversaires/public_html >> /var/log/tadaam-rappels.log 2>&1` (après test `--dry-run`).
+3. **Finalisation contenu :** rédiger/publier `/politique-de-confidentialite/` (ID 3) et corriger le warning mémoire `reseller` dans `6tem9Fonction/inc/utilisateur.php:272`.
 
 ---
 
