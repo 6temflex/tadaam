@@ -1,0 +1,155 @@
+/* ==========================================================================
+   TADAAM — Feuille de style principale du thème (Bootstrap 5 + Tokens)
+   ========================================================================== */
+
+:root {
+    --tadaam-navy: #192F56;
+    --tadaam-charcoal: #292F36;
+    --tadaam-coral: #FF6B6B;
+    --tadaam-coral-dark: #E85555;
+    --tadaam-mint: #4ECDC4;
+    --tadaam-mint-soft: #F0FBFB;
+    --tadaam-gold: #FDC64A;
+    --tadaam-bg: #F7F8FA;
+    --tadaam-border: #E9ECEF;
+    --tadaam-radius: 12px;
+    --tadaam-font-title: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --tadaam-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    font-family: var(--tadaam-font-body);
+    background-color: var(--tadaam-bg);
+    color: var(--tadaam-charcoal);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--tadaam-font-title);
+}
+
+/* --- Utilitaires couleurs & boutons --- */
+.tadaam-text-navy { color: var(--tadaam-navy) !important; }
+.tadaam-text-coral { color: var(--tadaam-coral) !important; }
+.tadaam-text-mint { color: var(--tadaam-mint) !important; }
+.tadaam-bg-navy { background-color: var(--tadaam-navy) !important; }
+
+.tadaam-btn-coral {
+    background-color: var(--tadaam-coral);
+    border-color: var(--tadaam-coral);
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.tadaam-btn-coral:hover,
+.tadaam-btn-coral:focus {
+    background-color: var(--tadaam-coral-dark);
+    border-color: var(--tadaam-coral-dark);
+    color: #fff;
+}
+
+.tadaam-btn-outline-navy {
+    color: var(--tadaam-navy);
+    border: 1px solid var(--tadaam-navy);
+    border-radius: 8px;
+    font-weight: 600;
+    background: transparent;
+}
+.tadaam-btn-outline-navy:hover {
+    background-color: var(--tadaam-navy);
+    color: #fff;
+}
+
+/* --- Surfaces & Cartes --- */
+.tadaam-surface {
+    background: #fff;
+    border-radius: var(--tadaam-radius);
+    border: 1px solid var(--tadaam-border);
+    box-shadow: 0 4px 16px rgba(25, 47, 86, 0.04);
+}
+
+.tadaam-card {
+    border-radius: var(--tadaam-radius);
+    border: 1px solid var(--tadaam-border);
+    box-shadow: 0 4px 12px rgba(25, 47, 86, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.tadaam-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(25, 47, 86, 0.08);
+}
+
+/* --- Navbar publique --- */
+.tadaam-navbar {
+    transition: box-shadow 0.2s ease;
+}
+.tadaam-navbar.scrolled {
+    box-shadow: 0 4px 16px rgba(25, 47, 86, 0.08);
+}
+.tadaam-navbar .nav-link {
+    color: var(--tadaam-charcoal);
+    font-weight: 500;
+}
+.tadaam-navbar .nav-link:hover {
+    color: var(--tadaam-coral);
+}
+
+/* --- Espace Privé & Sidebar --- */
+.tadaam-sidebar {
+    background-color: #fff;
+    border-right: 1px solid var(--tadaam-border);
+}
+.tadaam-sidebar-sticky {
+    position: sticky;
+    top: 64px;
+}
+.tadaam-sidebar-nav .nav-link {
+    color: var(--tadaam-charcoal);
+    border-radius: 8px;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.tadaam-sidebar-nav .nav-link:hover {
+    background-color: var(--tadaam-bg);
+    color: var(--tadaam-navy);
+}
+.tadaam-sidebar-nav .nav-link.active {
+    background-color: var(--tadaam-mint-soft);
+    color: var(--tadaam-navy);
+    font-weight: 600;
+}
+
+/* --- Pied de page --- */
+.tadaam-footer {
+    background-color: var(--tadaam-navy);
+    color: #fff;
+}
+.tadaam-footer-brand {
+    font-family: var(--tadaam-font-title);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #fff;
+}
+.tadaam-footer-links li {
+    margin-bottom: 0.45rem;
+}
+.tadaam-footer-links a {
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+.tadaam-footer-links a:hover {
+    color: var(--tadaam-mint);
+}
+
+/* --- Shims compatibilité classes BS4 utilisées temporairement par les vues du plugin --- */
+.mr-1 { margin-right: 0.25rem !important; }
+.mr-2 { margin-right: 0.5rem !important; }
+.ml-1 { margin-left: 0.25rem !important; }
+.ml-2 { margin-left: 0.5rem !important; }
+.float-right { float: right !important; }

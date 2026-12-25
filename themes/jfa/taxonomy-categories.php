@@ -1,1 +1,0 @@
-<?php include(TEMPLATEPATH . '/archive-fiches-pratiques.php'); ?>
