@@ -65,21 +65,20 @@ add_action( 'after_setup_theme', 'tadaam_setup' );
 // 3. HELPERS VISUELS & URLs
 // =========================================================================
 /**
- * Retourne le logo SVG vectoriel exact des maquettes Stitch Giftoom.
+ * Retourne le pictogramme officiel Giftoom (PNG transparent issu de Stitch).
  *
  * @param int $size Largeur/hauteur en pixels.
  */
 function tadaam_brand_svg( int $size = 36 ) : string
 {
     $size = max( 16, $size );
+    $path = get_template_directory() . '/assets/img/giftoom-mark.png';
+    $ver  = file_exists( $path ) ? (string) filemtime( $path ) : '1';
+    $url  = get_template_directory_uri() . '/assets/img/giftoom-mark.png?v=' . $ver;
+
     return sprintf(
-        '<svg width="%1$d" height="%1$d" viewBox="0 0 40 40" fill="none" aria-hidden="true">'
-        . '<path d="M22 10C14 10 8 16 8 23.5C8 30.5 14 35 22 35C27 35 31 33 33 30" stroke="#FF6B6B" stroke-width="4" stroke-linecap="round"/>'
-        . '<path d="M16 26C18.5 28.5 22.5 28.5 25 26" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round"/>'
-        . '<path d="M22 10C20 6 15 5 14 8C13 10.5 18 11 22 10Z" fill="#4ECDC4"/>'
-        . '<path d="M22 10C25 6 30 5 31 8C32 10.5 26 11 22 10Z" fill="#4ECDC4"/>'
-        . '<circle cx="22" cy="10" r="2.5" fill="#FDC64A"/>'
-        . '</svg>',
+        '<img src="%1$s" alt="" width="%2$d" height="%2$d" class="td-brand-mark" decoding="async" aria-hidden="true">',
+        esc_url( $url ),
         $size
     );
 }
@@ -574,12 +573,18 @@ function tadaam_user_last_login( string $user_login, WP_User $user ) : void
 add_action( 'wp_login', 'tadaam_user_last_login', 10, 2 );
 
 /**
- * Injecte le favicon sur le front-end.
+ * Injecte le favicon et l'icône Apple Touch sur le front-end.
  */
 function tadaam_add_favicon_front() : void
 {
-    $url = get_template_directory_uri() . '/assets/img/favicon.png';
-    echo '<link rel="icon" type="image/png" href="' . esc_url( $url ) . '" />' . "\n";
+    $theme_dir = get_template_directory();
+    $theme_uri = get_template_directory_uri();
+
+    $fav_ver = file_exists( $theme_dir . '/assets/img/favicon.png' ) ? (string) filemtime( $theme_dir . '/assets/img/favicon.png' ) : '1';
+    $app_ver = file_exists( $theme_dir . '/assets/img/apple-touch-icon.png' ) ? (string) filemtime( $theme_dir . '/assets/img/apple-touch-icon.png' ) : '1';
+
+    echo '<link rel="icon" type="image/png" sizes="64x64" href="' . esc_url( $theme_uri . '/assets/img/favicon.png?v=' . $fav_ver ) . '" />' . "\n";
+    echo '<link rel="apple-touch-icon" sizes="180x180" href="' . esc_url( $theme_uri . '/assets/img/apple-touch-icon.png?v=' . $app_ver ) . '" />' . "\n";
 }
 add_action( 'wp_head', 'tadaam_add_favicon_front' );
 
@@ -588,8 +593,10 @@ add_action( 'wp_head', 'tadaam_add_favicon_front' );
  */
 function tadaam_add_favicon_admin() : void
 {
-    $url = get_template_directory_uri() . '/assets/img/faviconAdmin.png';
-    echo '<link rel="icon" type="image/png" href="' . esc_url( $url ) . '" />' . "\n";
+    $theme_dir = get_template_directory();
+    $ver       = file_exists( $theme_dir . '/assets/img/faviconAdmin.png' ) ? (string) filemtime( $theme_dir . '/assets/img/faviconAdmin.png' ) : '1';
+    $url       = get_template_directory_uri() . '/assets/img/faviconAdmin.png?v=' . $ver;
+    echo '<link rel="icon" type="image/png" sizes="64x64" href="' . esc_url( $url ) . '" />' . "\n";
 }
 add_action( 'admin_head', 'tadaam_add_favicon_admin' );
 add_action( 'login_head', 'tadaam_add_favicon_admin' );

@@ -2663,3 +2663,8 @@ a {
     font-size: 18px;
     color: var(--td-outline);
 }
+.td-brand-mark {
+    display: block;
+    object-fit: contain;
+    flex-shrink: 0;
+}
