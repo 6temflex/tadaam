@@ -46,11 +46,14 @@ require_once $classes_dir . 'cModerateur.php';
 
 
 // ACTIONS POTENTIELLES POUR UN PARTENAIRE
+require_once $classes_dir . 'actions/actionsPartenaire/cViewDashboardPartenaire.php';
 require_once $classes_dir . 'actions/actionsPartenaire/cViewInscriptionPartenaire.php';
 require_once $classes_dir . 'actions/actionsPartenaire/cViewAjoutProduit.php';
 require_once $classes_dir . 'actions/actionsPartenaire/cAjaxProduitActions.php';
 require_once $classes_dir . 'actions/actionsPartenaire/cViewListeProduits.php';
 require_once $classes_dir . 'actions/actionsPartenaire/cViewModifProduit.php';
+require_once $classes_dir . 'actions/actionsPartenaire/cViewVentesPartenaire.php';
+require_once $classes_dir . 'actions/actionsPartenaire/cViewBoutiquePartenaire.php';
 
 
 // TADDAM ENGINE

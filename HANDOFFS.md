@@ -2,7 +2,7 @@
 
 **Dernière mise à jour :** 25/12/2026  
 **Branche / Environnement :** Développement (`moteur-cadeaux` + thème `tadaam`)  
-**Statut global :** Phase 0 terminée + Phase 1A livrée + Phase 1B (Lot 1 — Espace Membre B2C complet `04–09` Desktop & Mobile + fonctionnalités métier/AJAX) livrée. Prêt pour le Lot 2 (Espace Partenaire B2B : vues `10–14`, `17–18`, `02b`).
+**Statut global :** Phase 0 + Phase 1A + Phase 1B (Lot 1 B2C `04–09` + Lot 2 B2B `10–14`, `17–18`, `02b`) **entièrement livrées et déployées**. Toutes les pages publiques, B2C et B2B sont créées/assignées dans WordPress. Prêt pour la **Phase 2 (Stripe Connect & Tracking d'affiliation V2)**.
 
 ---
 
@@ -74,6 +74,22 @@
   - `page-standard-privee.php` : suppression du double en-tête sur les vues B2C Stitch + `padding-bottom` mobile pour la bottom nav bar.
   - `themes/tadaam/assets/css/tadaam.css` : section complète des composants B2C `td-*`.
 
+### Phase 1B — Lot 2 : Espace Partenaire B2B complet (`10/10b` à `14/14b`, `17/17b`, `18/18b`, `02b`)
+- **Modèles & AJAX enrichis :**
+  - `cPartenairePro` : ajout `_preferredSellMode`, `_stripeAccountId`, `_siret` et `getCatalogueStats()` (comptages réels `publish`/`pending`/`draft`, vues `_td_vues`, clics `_td_clics` et ajouts Boîte à idées agrégés depuis les CPT `proche`).
+  - `cAjaxProduitActions` : support transition `draft` / `pending` sur création et édition (sans jamais publier directement sans capacité `publish_produits`).
+  - `cViewFicheCadeau` : incrémentation réelle de `_td_vues` lors de la consultation d'une fiche cadeau par un membre (hors auteur du produit).
+- **Vues B2B créées / refondues (zéro `<style>` inline, Desktop + Mobile) :**
+  - `cViewDashboardPartenaire` (`10/10b`, `[dashboard_partenaire]`) : 4 KPIs réels, graphique 30 jours SVG, bloc `Actions requises` dynamique (produits en attente, statut Stripe, catalogue vide) ; auto-rendu sur `/espace-personnel-tableau-de-bord/` pour `partenaire_pro`.
+  - `cViewListeProduits` (`11/11b`, `[mon_catalogue]`) : onglets filtrants par statut, recherche live, tableau moderne desktop + cartes empilées mobile, suppression AJAX + mise à jour des compteurs.
+  - `cViewAjoutProduit` / `cViewModifProduit` (`12/12b`, `[ajouter_produit]` / `[modifier_produit]`) : éditeur unifié `cViewAjoutProduit::renderEditor()`, calcul live Net vendeur (85 %), sélecteur visuel mode de vente, accordéons hiérarchiques `interet`, dropzone 4:3 drag-and-drop et aperçu carte Tadaam sticky en temps réel.
+  - `cViewVentesPartenaire` (`13/13b`, `[mes_ventes_pro]`) : 4 KPIs financiers, onglets Commandes Vente Directe (prêt pour Phase 2 Stripe Connect) et Historique Affiliation réel.
+  - `cViewBoutiquePartenaire` (`14/14b`, `[mon_profil_pro]` + AJAX `mc_update_boutique_pro`) : identité marque + upload logo sécurisé (`<= 2 Mo`, JPG/PNG/WEBP), encart Stripe Connect, changement de mot de passe vérifié.
+  - `cViewInscriptionPartenaire` (`18/18b`, `[inscription_partenaire]`) : split-screen bleu nuit/menthe fidèle à Stitch + mode de vente préféré + validations strictes.
+- **Templates thème & pages WP :**
+  - `page-connexion-partenaire.php` (`17/17b`), `page-inscription-partenaire.php`, Header Pro sombre dans `navbar.php`, logo/nom boutique dans `sidebar-prive.php` & Top App Bar mobile, ancre `#modes-de-vente` dans `landing-b2b.php`, section CSS B2B `td-*` dans `tadaam.css`.
+  - Pages WP provisionnées via WP-CLI : `/connexion-partenaire/` (ID 50), `/inscription-partenaire/` (ID 23), `/mes-ventes/` (ID 51), `/mon-profil-pro/` (ID 52).
+
 ---
 
 ## 2. Table canonique des slugs WordPress (état réel vérifié via WP-CLI)
@@ -84,8 +100,9 @@
 | Devenir Partenaire (B2B) | `44` | `/devenir-partenaire/` | Template `Devenir Partenaire (Landing B2B)` |
 | Connexion | `45` | `/connexion/` | Template `Page Connexion` |
 | Inscription Membre | `12` | `/inscription-membre/` | Template `Page Inscription Membre` (`[inscription_membre]`) |
-| Inscription Partenaire | `23` | `/inscription-partenaire/` | `[inscription_partenaire]` |
-| Tableau de bord privé | `17` | `/espace-personnel-tableau-de-bord/` | Template `Espace Privé / Page privée standard` (`[dashboard_membre]` auto) |
+| Connexion Partenaire (B2B) | `50` | `/connexion-partenaire/` | Template `Page Connexion Partenaire` |
+| Inscription Partenaire | `23` | `/inscription-partenaire/` | Template `Page Inscription Partenaire` (`[inscription_partenaire]`) |
+| Tableau de bord privé | `17` | `/espace-personnel-tableau-de-bord/` | Template `Espace Privé / Page privée standard` (`[dashboard_membre]` / `[dashboard_partenaire]` auto) |
 | Liste des proches | `10` | `/mes-proches/` | `[liste_mes_proches]` |
 | Ajouter un proche | `6` | `/ajouter-un-proche/` | `[wizard_ajout_proche]` |
 | Fiche proche | `21` | `/fiche-proche/` (`?id=X`) | `[fiche_proche]` |
@@ -96,8 +113,8 @@
 | Ajouter un produit | `25` | `/ajouter-un-produit/` | `[ajouter_produit]` |
 | Modifier un produit | `31` | `/modifier-produit/` (`?id=X`) | `[modifier_produit]` |
 | Mes commandes *(futur)* | — | `/mes-commandes/` | *(à créer)* |
-| Mes ventes *(futur)* | — | `/mes-ventes/` | *(à créer)* |
-| Profil pro *(futur)* | — | `/mon-profil-pro/` | *(à créer)* |
+| Mes ventes & Revenus | `51` | `/mes-ventes/` | Template `Espace Privé / Page privée standard` (`[mes_ventes_pro]`) |
+| Ma boutique & Paramètres Pro | `52` | `/mon-profil-pro/` | Template `Espace Privé / Page privée standard` (`[mon_profil_pro]`) |
 | Modération *(futur)* | — | `/moderation/` | *(à créer)* |
 | Paiement direct *(futur)* | — | `/paiement/` (`?produit_id=X`) | *(à créer)* |
 | Confidentialité *(brouillon)* | `3` | `/politique-de-confidentialite/` | *(à finaliser)* |
@@ -105,9 +122,9 @@
 ---
 
 ## 3. Prochaines étapes (Backlog priorisé)
-1. **Phase 1B — Lot 2 (Espace Partenaire B2B) :** Refonte Stitch + fonctionnalités des vues `10/10b` (Dashboard Partenaire), `11/11b` (Mon Catalogue), `12/12b` (Ajouter / Modifier Produit), `13/13b` (Mes Ventes & Revenus), `14/14b` (Ma Boutique & Paramètres Pro), `17/17b` (Connexion Partenaire), `18/18b` (Inscription Partenaire) et `02b` (Devenir Partenaire Mobile).
-2. **Phase 2 — Monétisation (Stripe Connect & Affiliation V2) :** Tracker d'impressions/clics sortants + whitelist domaines/tag affilié ; intégration Stripe Connect (`/paiement/`, CPT `commande`, webhooks, `/mes-ventes/`).
-3. **Phase 3 — Rétention & Acquisition :** Script WP-CLI + Cron Debian de rappels d'anniversaires/événements (J-15, J-7, `--dry-run`) branché sur `_rappelsPreferences`.
+1. **Phase 2 — Monétisation (Stripe Connect & Affiliation V2) :** Tracker d'impressions/clics sortants (`_td_clics`) + whitelist domaines/tag affilié ; intégration Stripe Connect (`/paiement/`, CPT `commande`, webhooks, `/mes-ventes/`).
+2. **Phase 3 — Rétention & Acquisition :** Script WP-CLI + Cron Debian de rappels d'anniversaires/événements (J-15, J-7, `--dry-run`) branché sur `_rappelsPreferences`.
+3. **Optionnel — Vue Modération Front (`/moderation/`)** & finalisation page `/politique-de-confidentialite/`.
 
 ---
 

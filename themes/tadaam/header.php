@@ -23,7 +23,7 @@ $body_classes    = [ 'td-public-page', 'td-has-bottom-nav' ];
 <?php get_template_part( 'template-parts/navbar' ); ?>
 
 <?php
-if ( ! is_user_logged_in() && ! is_page_template( 'page-connexion.php' ) ) {
+if ( ! is_user_logged_in() && ! is_page_template( 'page-connexion.php' ) && ! is_page_template( 'page-connexion-partenaire.php' ) && ! is_page( [ 'connexion', 'connexion-partenaire' ] ) ) {
     get_template_part( 'template-parts/modal-connexion' );
 }
 ?>

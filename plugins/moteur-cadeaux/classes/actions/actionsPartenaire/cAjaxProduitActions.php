@@ -114,6 +114,12 @@ class cAjaxProduitActions
         }
 
         // 5. Création du produit
+        $requestedStatus = isset($_POST['post_status']) ? sanitize_key(wp_unslash($_POST['post_status'])) : 'pending';
+        $targetStatus    = ($requestedStatus === 'draft') ? 'draft' : 'pending';
+        if ($requestedStatus === 'publish' && current_user_can('publish_produits')) {
+            $targetStatus = 'publish';
+        }
+
         $args = [
             'titre'          => $titre,
             'description'    => $description,
@@ -126,8 +132,15 @@ class cAjaxProduitActions
         ];
         $produit_id = cProduit::create($args, get_current_user_id());
 
-        // 6. Traitement de l'image (si présente)
+        // 6. Ajustement du statut demandé ('draft' autorisé ; jamais 'publish' sans capacité) + image
         if ($produit_id > 0) {
+            if ($targetStatus !== 'pending') {
+                wp_update_post([
+                    'ID'          => $produit_id,
+                    'post_status' => $targetStatus,
+                ]);
+            }
+
             $upload_result = $this->validateAndUploadImage($produit_id);
             if (is_string($upload_result)) {
                 wp_send_json_error(['message' => 'Produit créé, mais erreur image : ' . $upload_result]);
@@ -135,7 +148,9 @@ class cAjaxProduitActions
             }
 
             wp_send_json_success([
-                'message' => 'Votre produit a été soumis avec succès !'
+                'message'    => ($targetStatus === 'draft') ? 'Produit enregistré en brouillon.' : 'Votre produit a été soumis pour validation !',
+                'produit_id' => $produit_id,
+                'status'     => $targetStatus,
             ]);
         } else {
             wp_send_json_error(['message' => 'Erreur lors de l\'enregistrement du produit.']);
@@ -187,12 +202,20 @@ class cAjaxProduitActions
             exit;
         }
 
-        // Mise à jour du post natif (Titre et contenu)
-        wp_update_post([
+        // Mise à jour du post natif (Titre, contenu et transition éventuelle draft <-> pending)
+        $currentStatus   = get_post_status($produit_id);
+        $requestedStatus = isset($_POST['post_status']) ? sanitize_key(wp_unslash($_POST['post_status'])) : '';
+        $updatePost      = [
             'ID'           => $produit_id,
             'post_title'   => $titre,
             'post_content' => $description
-        ]);
+        ];
+        if ($requestedStatus === 'draft') {
+            $updatePost['post_status'] = 'draft';
+        } elseif ($requestedStatus === 'pending' && $currentStatus === 'draft') {
+            $updatePost['post_status'] = 'pending';
+        }
+        wp_update_post($updatePost);
 
         // Mise à jour des métadonnées via l'objet
         $oProduit = new cProduit(['ID' => $produit_id]);

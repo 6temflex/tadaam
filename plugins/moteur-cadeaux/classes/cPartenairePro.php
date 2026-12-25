@@ -21,6 +21,9 @@ class cPartenairePro extends cUser
     private string $_shopLogo = '';             // URL ou ID de l'image du logo
     private string $_shortDescription = '';     // Courte description de l'activité
     private string $_subscriptionStatus = 'gratuit'; // Statut (ex: 'gratuit', 'premium')
+    private string $_preferredSellMode = 'direct';   // 'direct' ou 'affiliation'
+    private string $_stripeAccountId = '';           // ID compte Stripe Connect
+    private string $_siret = '';                     // SIRET optionnel
 
     // Données Mémoires (Cache)
     private ?array $_catalogue = null;          // Stockera le tableau d'objets 'cProduit'
@@ -39,6 +42,10 @@ class cPartenairePro extends cUser
         $this->_shopLogo           = (string) $this->getUserMetaValue('_shopLogo', '');
         $this->_shortDescription   = (string) $this->getUserMetaValue('_shortDescription', '');
         $this->_subscriptionStatus = (string) $this->getUserMetaValue('_subscriptionStatus', 'gratuit');
+        $mode                      = (string) $this->getUserMetaValue('_preferredSellMode', 'direct');
+        $this->_preferredSellMode  = in_array($mode, ['direct', 'affiliation'], true) ? $mode : 'direct';
+        $this->_stripeAccountId    = (string) $this->getUserMetaValue('_stripeAccountId', '');
+        $this->_siret              = (string) $this->getUserMetaValue('_siret', '');
     }
 
     // =========================================================================
@@ -115,6 +122,48 @@ class cPartenairePro extends cUser
         }
     }
 
+    // --- preferredSellMode ---
+    public function getPreferredSellMode() : string
+    {
+        return $this->_preferredSellMode;
+    }
+    public function setPreferredSellMode(string $p = 'direct') : void
+    {
+        $clean = in_array($p, ['direct', 'affiliation'], true) ? $p : 'direct';
+        if ($this->_preferredSellMode !== $clean) {
+            $this->_preferredSellMode = $clean;
+            $this->updateUserMeta('_preferredSellMode', $this->_preferredSellMode);
+        }
+    }
+
+    // --- stripeAccountId ---
+    public function getStripeAccountId() : string
+    {
+        return $this->_stripeAccountId;
+    }
+    public function setStripeAccountId(string $p = '') : void
+    {
+        $clean = sanitize_text_field($p);
+        if ($this->_stripeAccountId !== $clean) {
+            $this->_stripeAccountId = $clean;
+            $this->updateUserMeta('_stripeAccountId', $this->_stripeAccountId);
+        }
+    }
+
+    // --- siret ---
+    public function getSiret() : string
+    {
+        return $this->_siret;
+    }
+    public function setSiret(string $p = '') : void
+    {
+        $clean = sanitize_text_field($p);
+        if ($this->_siret !== $clean) {
+            $this->_siret = $clean;
+            $this->updateUserMeta('_siret', $this->_siret);
+        }
+    }
+
     // =========================================================================
     // MÉTHODES MÉTIER (Gestion du Catalogue)
     // =========================================================================
@@ -144,6 +193,76 @@ class cPartenairePro extends cUser
         }
 
         return $this->_catalogue;
+    }
+
+    /**
+     * Calcule les statistiques réelles du catalogue du partenaire.
+     *
+     * @return array<string, mixed>
+     */
+    public function getCatalogueStats() : array
+    {
+        $catalogue = $this->getCatalogue();
+        $stats = [
+            'total'                 => count($catalogue),
+            'published'             => 0,
+            'pending'               => 0,
+            'draft'                 => 0,
+            'pending_list'          => [],
+            'total_vues'            => 0,
+            'total_clics'           => 0,
+            'total_shortlists'      => 0,
+            'shortlists_by_product' => [],
+        ];
+
+        $productIdsMap = [];
+        foreach ($catalogue as $oProduit) {
+            $pid    = $oProduit->getID();
+            $status = get_post_status($pid);
+
+            $productIdsMap[$pid] = true;
+            $stats['shortlists_by_product'][$pid] = 0;
+
+            if ($status === 'publish') {
+                $stats['published']++;
+            } elseif ($status === 'pending') {
+                $stats['pending']++;
+                $stats['pending_list'][] = $oProduit;
+            } else {
+                $stats['draft']++;
+            }
+
+            $stats['total_vues']  += max(0, (int) get_post_meta($pid, '_td_vues', true));
+            $stats['total_clics'] += max(0, (int) get_post_meta($pid, '_td_clics', true));
+        }
+
+        // Compte des ajouts en Boîte à idées à partir des CPT 'proche'
+        if (!empty($productIdsMap)) {
+            $procheQuery = new WP_Query([
+                'post_type'      => 'proche',
+                'post_status'    => 'publish',
+                'posts_per_page' => -1,
+                'fields'         => 'ids',
+                'no_found_rows'  => true,
+            ]);
+
+            if ($procheQuery->have_posts()) {
+                foreach ($procheQuery->posts as $procheId) {
+                    $saved = get_post_meta((int) $procheId, '_idees_sauvegardees', true);
+                    if (!is_array($saved)) {
+                        continue;
+                    }
+                    foreach (array_unique(array_map('intval', $saved)) as $savedPid) {
+                        if (isset($productIdsMap[$savedPid])) {
+                            $stats['shortlists_by_product'][$savedPid]++;
+                            $stats['total_shortlists']++;
+                        }
+                    }
+                }
+            }
+        }
+
+        return $stats;
     }
 
 } // End cPartenairePro

@@ -42,6 +42,12 @@ class cViewFicheCadeau
 
         $oProduit      = new cProduit( [ 'ID' => $produit_id ] );
         $oProche       = new cProche( [ 'ID' => $proche_id ] );
+
+        // Compteur de vues ciblées (excluant l'auteur du produit)
+        if ( (int) $post_produit->post_author !== get_current_user_id() ) {
+            $currentVues = max( 0, (int) get_post_meta( $produit_id, '_td_vues', true ) );
+            update_post_meta( $produit_id, '_td_vues', $currentVues + 1 );
+        }
         $prenom        = $oProche->getPrenom();
         $shortlist     = $oProche->getIdeesSauvegardees();
         $is_saved      = in_array( $produit_id, $shortlist, true );

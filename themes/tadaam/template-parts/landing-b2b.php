@@ -92,7 +92,7 @@ $atelier_logo = get_template_directory_uri() . '/assets/img/stitch/atelier_logo.
     </section>
 
     <!-- Comparatif visuel des 2 modes de vente -->
-    <section class="bg-white border-bottom td-section" style="border-color: var(--td-outline-variant) !important;">
+    <section id="modes-de-vente" class="bg-white border-bottom td-section" style="border-color: var(--td-outline-variant) !important;">
         <div class="td-container">
             <div class="text-center mx-auto mb-5" style="max-width: 680px;">
                 <h2 class="td-headline-lg mb-2">Deux modes de vente adaptés à votre activité</h2>

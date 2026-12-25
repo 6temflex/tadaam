@@ -53,6 +53,11 @@ if ( $is_moderateur && class_exists( 'cModerateur' ) ) {
 }
 
 $display_first = $oUserContext->getFirstName() !== '' ? $oUserContext->getFirstName() : $user_obj->display_name;
+if ( $is_pro && method_exists( $oUserContext, 'getCompanyName' ) && $oUserContext->getCompanyName() !== '' ) {
+    $topbar_title = $oUserContext->getCompanyName();
+} else {
+    $topbar_title = 'Bonjour ' . $display_first;
+}
 $is_dashboard  = is_page( 'espace-personnel-tableau-de-bord' );
 $has_custom_header = is_page( [
     'espace-personnel-tableau-de-bord',
@@ -62,6 +67,11 @@ $has_custom_header = is_page( [
     'tadaam-resultats',
     'fiche-cadeau',
     'mon-profil-membre',
+    'mon-catalogue',
+    'ajouter-un-produit',
+    'modifier-produit',
+    'mes-ventes',
+    'mon-profil-pro',
 ] );
 
 // Compteur événements du mois (pour Top App Bar Mobile membre)
@@ -102,7 +112,7 @@ get_header( 'prive' );
             </button>
             <?php echo get_avatar( $current_user_id, 36, '', esc_attr( $display_first ), [ 'class' => 'rounded-circle border flex-shrink-0', 'style' => 'object-fit: cover;' ] ); ?>
             <div class="text-truncate">
-                <p class="td-title-md mb-0 text-truncate">Bonjour <?php echo esc_html( $display_first ); ?></p>
+                <p class="td-title-md mb-0 text-truncate"><?php echo esc_html( $topbar_title ); ?></p>
                 <p class="td-body-sm td-text-muted mb-0">
                     <?php if ( $is_membre ) : ?>
                         <?php echo esc_html( $nb_events_mois ); ?> événement<?php echo $nb_events_mois > 1 ? 's' : ''; ?> ce mois-ci
@@ -140,10 +150,12 @@ get_header( 'prive' );
             endwhile;
         endif;
 
-        // Si le tableau de bord membre est vide dans WP, on rend automatiquement [dashboard_membre]
+        // Si le tableau de bord membre ou partenaire est vide dans WP, on rend automatiquement le bon dashboard
         $plain_content = trim( wp_strip_all_tags( $rendered_content ) );
         if ( $is_dashboard && $is_membre && $plain_content === '' && shortcode_exists( 'dashboard_membre' ) ) {
             echo do_shortcode( '[dashboard_membre]' );
+        } elseif ( $is_dashboard && $is_pro && $plain_content === '' && shortcode_exists( 'dashboard_partenaire' ) ) {
+            echo do_shortcode( '[dashboard_partenaire]' );
         } else {
             if ( ! $has_custom_header ) :
                 ?>

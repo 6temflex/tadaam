@@ -30,18 +30,30 @@ $menu_args = [
 ?>
 
 <div class="d-flex flex-column gap-4">
-    <!-- Logo Tadaam -->
-    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="td-brand px-1" aria-label="Tadaam Accueil">
+    <!-- Logo Tadaam / Tadaam Pro -->
+    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="td-brand px-1" aria-label="<?php echo $is_pro ? 'Tadaam Pro Accueil' : 'Tadaam Accueil'; ?>">
         <?php echo tadaam_brand_svg( 32 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-        <span class="td-brand-name">Tadaam</span>
+        <span class="td-brand-name"><?php echo $is_pro ? 'Tadaam Pro' : 'Tadaam'; ?></span>
     </a>
 
     <!-- Mini carte profil -->
     <div class="td-sidebar-profile-card">
-        <?php echo get_avatar( $oUserContext->getID(), 40, '', esc_attr( $display_first ), [ 'class' => 'rounded-circle', 'style' => 'object-fit: cover;' ] ); ?>
+        <?php
+        $shopLogo  = ( $is_pro && method_exists( $oUserContext, 'getShopLogo' ) ) ? $oUserContext->getShopLogo() : '';
+        $cardName  = ( $is_pro && method_exists( $oUserContext, 'getCompanyName' ) && $oUserContext->getCompanyName() !== '' )
+            ? $oUserContext->getCompanyName()
+            : $display_first;
+        $badgeText = $is_pro ? 'Partenaire Vérifié' : $role_label;
+
+        if ( $shopLogo !== '' ) :
+        ?>
+            <img src="<?php echo esc_url( $shopLogo ); ?>" alt="<?php echo esc_attr( $cardName ); ?>" class="rounded-circle border" style="width: 40px; height: 40px; object-fit: cover; border-color: var(--td-outline-variant) !important;">
+        <?php else : ?>
+            <?php echo get_avatar( $oUserContext->getID(), 40, '', esc_attr( $cardName ), [ 'class' => 'rounded-circle', 'style' => 'object-fit: cover;' ] ); ?>
+        <?php endif; ?>
         <div class="min-w-0">
-            <p class="td-label-lg td-text-navy mb-0 text-truncate"><?php echo esc_html( $display_first ); ?></p>
-            <span class="td-badge td-badge-mint" style="padding: 2px 8px; font-size: 11px;"><?php echo esc_html( $role_label ); ?></span>
+            <p class="td-label-lg td-text-navy mb-0 text-truncate"><?php echo esc_html( $cardName ); ?></p>
+            <span class="td-badge td-badge-mint" style="padding: 2px 8px; font-size: 11px;"><?php echo esc_html( $badgeText ); ?></span>
         </div>
     </div>
 
