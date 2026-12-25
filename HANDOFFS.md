@@ -151,7 +151,7 @@
 ## 3. Prochaines étapes (Backlog priorisé)
 1. **[À FAIRE] Configuration production Stripe Connect :** clés pas encore disponibles (Mode Démo actif en attendant). Dès réception, définir `TADAAM_STRIPE_PUBLISHABLE_KEY`, `TADAAM_STRIPE_SECRET_KEY` et `TADAAM_STRIPE_WEBHOOK_SECRET` dans `wp-config.php`, puis enregistrer le webhook `https://<domaine>/wp-json/tadaam/v1/stripe-webhook`.
 2. **[À FAIRE] Pages légales & contact publiques :** rédiger et publier `/mentions-legales/`, `/conditions-generales/` et `/contact/` (alignées avec les liens du footer).
-3. **[À FAIRE — VPS] Droits ACL + sudoers pour `plugins/6tem9Fonction` :** appliquer une seule fois l'ACL `eric:rwx` + la règle `NOPASSWD chown` sur le VPS afin que `prod-deploy tadaam` puisse synchroniser `plugins/6tem9Fonction` sans mot de passe.
+3. **[FAIT] Droits ACL + sudoers pour `plugins/6tem9Fonction` :** ACL `eric:rwx` et règle `NOPASSWD chown` appliquées sur le VPS (`prod-deploy tadaam` synchronise les 3 dossiers sans mot de passe).
 4. **[FAIT] Activation CRON quotidien :** `wp tadaam rappels` configuré et confirmé actif.
 5. **[FAIT] Point 3 — Politique de confidentialité & warning `reseller` :** page `/politique-de-confidentialite/` (ID `3`) publiée, footer harmonisé, rôle orphelin `reseller` purgé en mémoire par `cSetupPlugin::cleanupBrokenResellerRole()` et patch `6tem9Fonction/inc/utilisateur.php` synchronisé sur le VPS.
 
@@ -159,5 +159,5 @@
 
 ## 4. Notes techniques
 - Ne jamais remettre `_ageMin`/`_ageMax` dans la `meta_query` SQL de `WP_Query` : conserver le filtrage PHP dans `cMatchingEngine`.
-- `reseller` est absent de `wp_user_roles` ; le garde-fou `cSetupPlugin::cleanupBrokenResellerRole()` (`init` priorité `20`) purge en mémoire l'entrée incomplète si réinjectée. Le patch `plugins/6tem9Fonction/inc/utilisateur.php` est appliqué localement et synchronisé sur le VPS ; `plugins/6tem9Fonction` est ajouté à `DEPLOY_DIRS` dans `dotfiles/projects/tadaam.zsh` (nécessite ACL `eric:rwx` + règle sudoers `NOPASSWD chown` côté VPS pour un déploiement réel sans mot de passe).
+- `reseller` est absent de `wp_user_roles` ; le garde-fou `cSetupPlugin::cleanupBrokenResellerRole()` (`init` priorité `20`) purge en mémoire l'entrée incomplète si réinjectée. Le patch `plugins/6tem9Fonction/inc/utilisateur.php` est appliqué localement et synchronisé automatiquement sur le VPS par `prod-deploy tadaam` (`DEPLOY_DIRS` inclut `plugins/6tem9Fonction`, ACL + sudoers NOPASSWD en place).
 - Autre plugin présent dans le dépôt non modifié : `plugins/6tem9pcn` (contient encore une ancienne référence `jfa-theme/img/logo-jfa.png` dans `class-facture.php`).
