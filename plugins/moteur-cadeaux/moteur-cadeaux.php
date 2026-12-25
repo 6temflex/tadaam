@@ -28,6 +28,7 @@ require_once $classes_dir . 'setupPlugin.php';
 
 // ACTIONS POTENTIELLES POUR UN MEMBRE
 require_once $classes_dir . 'actions/actionsMembre/cAjaxProcheActions.php';
+require_once $classes_dir . 'actions/actionsMembre/cViewDashboardMembre.php';
 require_once $classes_dir . 'actions/actionsMembre/cViewInscriptionMembre.php';
 require_once $classes_dir . 'actions/actionsMembre/cViewAjoutProche.php';
 require_once $classes_dir . 'actions/actionsMembre/cViewListeProches.php';

@@ -1,61 +1,150 @@
 /**
  * Script front-end principal du thème Tadaam (Vanilla ES6).
- * Gère le comportement sticky de la navbar et la connexion AJAX modale.
+ * Gère :
+ * - L'ombre au scroll du header public
+ * - Le mini-widget interactif "Testez Tadaam en direct" (Desktop & Mobile)
+ * - Les boutons afficher/masquer mot de passe (Connexion & Inscription)
+ * - La connexion AJAX (modale et page dédiée /connexion/)
+ * - Le formulaire rapide de demande partenaire B2B (Landing Vue 2)
  */
 class cTadaamTheme {
     constructor() {
-        this.navbar    = document.getElementById('menuPublic');
-        this.loginForm = document.getElementById('form-tadaam-login');
-        this.loginBtn  = document.getElementById('btn-tadaam-login');
-        this.loginMsg  = document.getElementById('tadaam-login-message');
-        this.config    = window.tadaamConfig || { ajaxUrl: '/wp-admin/admin-ajax.php', loginNonce: '' };
+        this.config = window.tadaamConfig || {
+            ajaxUrl: '/wp-admin/admin-ajax.php',
+            loginNonce: '',
+            partnerLeadNonce: '',
+            isLoggedIn: false,
+            urls: {
+                register: '/inscription-membre/',
+                dashboard: '/espace-personnel-tableau-de-bord/',
+                proches: '/mes-proches/',
+            },
+        };
+
+        this.navbar       = document.getElementById('menuPublic');
+        this.loginForms   = document.querySelectorAll('.js-tadaam-login-form');
+        this.partnerForm  = document.getElementById('form-demande-partenaire');
+        this.tagPills     = document.querySelectorAll('.td-tag-pill[data-widget-tag]');
+        this.widgetCtas   = document.querySelectorAll('.js-widget-tadaam-cta');
+        this.pwdToggles   = document.querySelectorAll('.js-toggle-password');
 
         this.initEvents();
     }
 
     initEvents() {
+        // 1. Scroll header public
         if (this.navbar) {
             window.addEventListener('scroll', () => this.handleScroll(), { passive: true });
         }
 
-        if (this.loginForm) {
-            this.loginForm.addEventListener('submit', (e) => this.handleLoginSubmit(e));
+        // 2. Toggle pills dans le mini-widget "Testez Tadaam"
+        this.tagPills.forEach((btn) => {
+            btn.addEventListener('click', () => this.toggleTagPill(btn));
+        });
+
+        // 3. CTA du mini-widget "Testez Tadaam ! Voir les idées"
+        this.widgetCtas.forEach((btn) => {
+            btn.addEventListener('click', () => this.handleWidgetCta());
+        });
+
+        // 4. Afficher / masquer mot de passe (accessible aria-pressed)
+        this.pwdToggles.forEach((btn) => {
+            btn.addEventListener('click', () => this.togglePasswordVisibility(btn));
+        });
+
+        // 5. Formulaires de connexion AJAX (modale + page dédiée)
+        this.loginForms.forEach((form) => {
+            form.addEventListener('submit', (e) => this.handleLoginSubmit(e, form));
+        });
+
+        // 6. Formulaire rapide demande partenaire B2B
+        if (this.partnerForm) {
+            this.partnerForm.addEventListener('submit', (e) => this.handlePartnerLeadSubmit(e));
         }
     }
 
     handleScroll() {
-        if (window.scrollY > 12) {
-            this.navbar.classList.add('scrolled');
+        if (window.scrollY > 8) {
+            this.navbar.classList.add('is-scrolled');
         } else {
-            this.navbar.classList.remove('scrolled');
+            this.navbar.classList.remove('is-scrolled');
         }
     }
 
-    showLoginMessage(type, text) {
-        if (!this.loginMsg) return;
-        this.loginMsg.className = 'alert py-2 px-3 small alert-' + type;
-        this.loginMsg.textContent = text;
+    toggleTagPill(btn) {
+        const isActive = btn.getAttribute('aria-pressed') === 'true';
+        const nextState = !isActive;
+        btn.setAttribute('aria-pressed', nextState ? 'true' : 'false');
+        btn.classList.toggle('is-active', nextState);
+
+        // Ajoute ou retire l'icône check fidèlement à la maquette Stitch
+        let icon = btn.querySelector('.js-tag-check');
+        if (nextState && !icon) {
+            icon = document.createElement('span');
+            icon.className = 'material-symbols-outlined js-tag-check';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = 'check';
+            btn.insertBefore(icon, btn.firstChild);
+        } else if (!nextState && icon) {
+            icon.remove();
+        }
     }
 
-    async handleLoginSubmit(event) {
+    handleWidgetCta() {
+        // Si connecté : on redirige vers ses proches pour lancer un vrai matching ; sinon inscription gratuite
+        if (this.config.isLoggedIn && this.config.urls && this.config.urls.proches) {
+            window.location.href = this.config.urls.proches;
+        } else if (this.config.urls && this.config.urls.register) {
+            window.location.href = this.config.urls.register;
+        }
+    }
+
+    togglePasswordVisibility(btn) {
+        const targetId = btn.getAttribute('data-target');
+        const input = targetId ? document.getElementById(targetId) : btn.parentElement.querySelector('input');
+        if (!input) return;
+
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+        btn.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (icon) {
+            icon.textContent = show ? 'visibility_off' : 'visibility';
+        }
+    }
+
+    showNotice(el, type, text) {
+        if (!el) return;
+        el.className = 'td-notice is-' + type;
+        el.textContent = text;
+    }
+
+    async handleLoginSubmit(event, form) {
         event.preventDefault();
 
-        const emailInput = document.getElementById('tadaam_login_email');
-        const passInput  = document.getElementById('tadaam_login_password');
-        const remInput   = document.getElementById('tadaam_login_remember');
+        const loginInput = form.querySelector('input[name="login"]');
+        const passInput  = form.querySelector('input[name="password"]');
+        const remInput   = form.querySelector('input[name="remember"]');
+        const submitBtn  = form.querySelector('button[type="submit"]');
+        const msgBox     = form.querySelector('.js-login-message');
 
-        const login = emailInput ? emailInput.value.trim() : '';
+        const login    = loginInput ? loginInput.value.trim() : '';
         const password = passInput ? passInput.value : '';
 
         if (!login || !password) {
-            this.showLoginMessage('warning', 'Veuillez renseigner votre email et votre mot de passe.');
+            this.showNotice(msgBox, 'warning', 'Veuillez renseigner votre email et votre mot de passe.');
             return;
         }
 
-        this.loginBtn.disabled = true;
-        this.loginBtn.textContent = 'Connexion...';
-        if (this.loginMsg) {
-            this.loginMsg.className = 'alert d-none';
+        const originalLabel = submitBtn ? submitBtn.textContent : 'Se connecter';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Connexion...';
+        }
+        if (msgBox) {
+            msgBox.className = 'td-notice';
         }
 
         const formData = new FormData();
@@ -76,20 +165,84 @@ class cTadaamTheme {
             const result = await response.json();
 
             if (result.success) {
-                this.showLoginMessage('success', result.data.message || 'Connexion réussie.');
-                const redirectUrl = (result.data && result.data.redirect) ? result.data.redirect : '/espace-personnel-tableau-de-bord/';
+                this.showNotice(msgBox, 'success', (result.data && result.data.message) ? result.data.message : 'Connexion réussie.');
+                const redirectUrl = (result.data && result.data.redirect)
+                    ? result.data.redirect
+                    : ((this.config.urls && this.config.urls.dashboard) ? this.config.urls.dashboard : '/espace-personnel-tableau-de-bord/');
                 setTimeout(() => {
                     window.location.href = redirectUrl;
                 }, 400);
             } else {
-                this.showLoginMessage('danger', (result.data && result.data.message) ? result.data.message : 'Identifiant ou mot de passe incorrect.');
-                this.loginBtn.disabled = false;
-                this.loginBtn.textContent = 'Se connecter';
+                this.showNotice(msgBox, 'error', (result.data && result.data.message) ? result.data.message : 'Identifiant ou mot de passe incorrect.');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalLabel;
+                }
             }
         } catch (error) {
-            this.showLoginMessage('danger', 'Erreur réseau. Veuillez réessayer.');
-            this.loginBtn.disabled = false;
-            this.loginBtn.textContent = 'Se connecter';
+            this.showNotice(msgBox, 'error', 'Erreur réseau. Veuillez réessayer.');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalLabel;
+            }
+        }
+    }
+
+    async handlePartnerLeadSubmit(event) {
+        event.preventDefault();
+
+        const companyInput = document.getElementById('partner_lead_company');
+        const emailInput   = document.getElementById('partner_lead_email');
+        const urlInput     = document.getElementById('partner_lead_url');
+        const submitBtn    = document.getElementById('btn-partner-lead');
+        const msgBox       = document.getElementById('partner-lead-message');
+
+        const company = companyInput ? companyInput.value.trim() : '';
+        const email   = emailInput ? emailInput.value.trim() : '';
+        const url     = urlInput ? urlInput.value.trim() : '';
+
+        if (!company || !email) {
+            this.showNotice(msgBox, 'warning', 'Veuillez renseigner le nom de votre marque et votre email professionnel.');
+            return;
+        }
+
+        const originalLabel = submitBtn ? submitBtn.textContent : 'Envoyer ma demande partenaire';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Envoi en cours...';
+        }
+        if (msgBox) {
+            msgBox.className = 'td-notice';
+        }
+
+        const formData = new FormData();
+        formData.append('action', 'tadaam_demande_partenaire');
+        formData.append('nonce', this.config.partnerLeadNonce);
+        formData.append('company', company);
+        formData.append('email', email);
+        formData.append('url', url);
+
+        try {
+            const response = await fetch(this.config.ajaxUrl, {
+                method: 'POST',
+                body: formData,
+                credentials: 'same-origin',
+            });
+            const result = await response.json();
+
+            if (result.success) {
+                this.showNotice(msgBox, 'success', result.data.message);
+                this.partnerForm.reset();
+            } else {
+                this.showNotice(msgBox, 'error', (result.data && result.data.message) ? result.data.message : 'Une erreur est survenue.');
+            }
+        } catch (error) {
+            this.showNotice(msgBox, 'error', 'Erreur réseau. Veuillez réessayer.');
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalLabel;
+            }
         }
     }
 }

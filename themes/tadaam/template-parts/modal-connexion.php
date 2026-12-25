@@ -1,6 +1,6 @@
 <?php
 /**
- * Modale de connexion Bootstrap 5 (soumission AJAX gérée par assets/js/tadaam.js).
+ * Modale de connexion Bootstrap 5 alignée sur le Design System Stitch.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -8,47 +8,85 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <div class="modal fade" id="modal-connexion" tabindex="-1" aria-labelledby="modalConnexionLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" style="max-width: 420px;">
-        <div class="modal-content border-0 shadow rounded-4 overflow-hidden">
-            <div class="modal-header tadaam-bg-navy text-white border-0 px-4 py-3">
-                <h5 class="modal-title fw-bold mb-0" id="modalConnexionLabel">Connexion à Tadaam</h5>
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 440px;">
+        <div class="modal-content border-0 shadow overflow-hidden" style="border-radius: var(--td-r-xl);">
+            <div class="modal-header border-0 px-4 py-3 text-white" style="background-color: var(--td-primary);">
+                <div class="d-flex align-items-center gap-2">
+                    <?php echo tadaam_brand_svg( 26 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                    <h5 class="modal-title fw-bold mb-0 text-white" id="modalConnexionLabel">Bon retour sur Tadaam</h5>
+                </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
             </div>
             <div class="modal-body p-4">
-                <div id="tadaam-login-message" class="alert d-none py-2 px-3 small" role="alert"></div>
+                <form class="d-flex flex-column gap-3 js-tadaam-login-form" novalidate>
+                    <div class="td-notice js-login-message mb-0" role="alert" aria-live="polite"></div>
 
-                <form id="form-tadaam-login" novalidate>
-                    <div class="mb-3">
-                        <label for="tadaam_login_email" class="form-label small fw-semibold">Adresse email</label>
-                        <input type="email" class="form-control" id="tadaam_login_email" name="login" placeholder="sophie@exemple.fr" required autocomplete="username">
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="tadaam_login_password" class="form-label small fw-semibold">Mot de passe</label>
-                        <input type="password" class="form-control" id="tadaam_login_password" name="password" placeholder="••••••••" required autocomplete="current-password">
-                    </div>
-
-                    <div class="d-flex justify-content-between align-items-center mb-4 small">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="tadaam_login_remember" name="remember" value="1" checked>
-                            <label class="form-check-label text-muted" for="tadaam_login_remember">Se souvenir de moi</label>
+                    <div class="d-flex flex-column gap-1">
+                        <label for="modal-login-email" class="td-label-md td-text-navy">Adresse email</label>
+                        <div class="td-input-group-icon">
+                            <span class="material-symbols-outlined td-input-icon-left" aria-hidden="true">mail</span>
+                            <input
+                                type="email"
+                                class="td-input has-icon-left"
+                                id="modal-login-email"
+                                name="login"
+                                placeholder="sophie@exemple.fr"
+                                autocomplete="username"
+                                spellcheck="false"
+                                required
+                            >
                         </div>
-                        <a href="<?php echo esc_url( wp_lostpassword_url() ); ?>" class="text-decoration-none tadaam-text-mint fw-medium">
+                    </div>
+
+                    <div class="d-flex flex-column gap-1">
+                        <label for="modal-login-password" class="td-label-md td-text-navy">Mot de passe</label>
+                        <div class="td-input-group-icon">
+                            <span class="material-symbols-outlined td-input-icon-left" aria-hidden="true">lock</span>
+                            <input
+                                type="password"
+                                class="td-input has-icon-left has-icon-right"
+                                id="modal-login-password"
+                                name="password"
+                                placeholder="Votre mot de passe"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="td-password-toggle js-toggle-password"
+                                data-target="modal-login-password"
+                                aria-label="Afficher le mot de passe"
+                                aria-pressed="false"
+                            >
+                                <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center pt-1">
+                        <label class="d-inline-flex align-items-center gap-2 mb-0" style="cursor: pointer;">
+                            <input class="form-check-input mt-0" type="checkbox" name="remember" value="1" checked>
+                            <span class="td-body-sm">Se souvenir de moi</span>
+                        </label>
+                        <a href="<?php echo esc_url( wp_lostpassword_url() ); ?>" class="td-label-sm td-text-secondary text-decoration-none">
                             Mot de passe oublié ?
                         </a>
                     </div>
 
-                    <button type="submit" id="btn-tadaam-login" class="btn tadaam-btn-coral w-100 py-2 fw-bold">
+                    <button type="submit" class="td-btn td-btn-primary td-btn-lg td-btn-block">
                         Se connecter
                     </button>
                 </form>
 
-                <hr class="my-4 opacity-25">
-                <div class="text-center small text-muted">
-                    Pas encore de compte ?
-                    <a href="<?php echo esc_url( home_url( '/inscription-membre/' ) ); ?>" class="tadaam-text-navy fw-semibold text-decoration-none">Inscription Membre</a>
-                    &bull;
-                    <a href="<?php echo esc_url( home_url( '/inscription-partenaire/' ) ); ?>" class="tadaam-text-navy fw-semibold text-decoration-none">Partenaire Pro</a>
+                <div class="border-top mt-4 pt-3 text-center d-flex flex-column gap-1" style="border-color: var(--td-outline-variant) !important;">
+                    <p class="td-body-sm td-text-muted mb-0">
+                        Pas encore de compte ?
+                        <a href="<?php echo esc_url( home_url( '/inscription-membre/' ) ); ?>" class="td-label-sm td-text-navy text-decoration-none">Créer un compte gratuit</a>
+                    </p>
+                    <p class="td-body-sm td-text-muted mb-0">
+                        Vous êtes marchand ?
+                        <a href="<?php echo esc_url( home_url( '/devenir-partenaire/' ) ); ?>" class="td-label-sm td-text-secondary text-decoration-none">Devenir Partenaire Pro</a>
+                    </p>
                 </div>
             </div>
         </div>

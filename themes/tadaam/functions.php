@@ -2,8 +2,9 @@
 /**
  * Fonctions et configuration principale du thème Tadaam.
  *
- * Thème volontairement minimaliste : Bootstrap 5.3.3, Vanilla ES6,
- * zéro MDB et zéro dépendance legacy.
+ * Basé fidèlement sur le Design System Stitch (Tadaam Design System & UI) :
+ * Plus Jakarta Sans, Inter, Spline Sans Mono, Material Symbols Outlined,
+ * Bootstrap 5.3.3 (grille & compatibilité vues existantes), Vanilla ES6.
  */
 
 // Sécurité : empêche l'accès direct au fichier
@@ -61,25 +62,91 @@ function tadaam_setup() : void
 add_action( 'after_setup_theme', 'tadaam_setup' );
 
 // =========================================================================
-// 3. CHARGEMENT DES STYLES & SCRIPTS (Zéro MDB, Zéro jQuery)
+// 3. HELPERS VISUELS & URLs
 // =========================================================================
 /**
- * Enregistre et charge les feuilles de style et scripts du front-end.
+ * Retourne le logo SVG vectoriel exact des maquettes Stitch Tadaam.
+ *
+ * @param int $size Largeur/hauteur en pixels.
+ */
+function tadaam_brand_svg( int $size = 36 ) : string
+{
+    $size = max( 16, $size );
+    return sprintf(
+        '<svg width="%1$d" height="%1$d" viewBox="0 0 40 40" fill="none" aria-hidden="true">'
+        . '<path d="M22 10C14 10 8 16 8 23.5C8 30.5 14 35 22 35C27 35 31 33 33 30" stroke="#FF6B6B" stroke-width="4" stroke-linecap="round"/>'
+        . '<path d="M16 26C18.5 28.5 22.5 28.5 25 26" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round"/>'
+        . '<path d="M22 10C20 6 15 5 14 8C13 10.5 18 11 22 10Z" fill="#4ECDC4"/>'
+        . '<path d="M22 10C25 6 30 5 31 8C32 10.5 26 11 22 10Z" fill="#4ECDC4"/>'
+        . '<circle cx="22" cy="10" r="2.5" fill="#FDC64A"/>'
+        . '</svg>',
+        $size
+    );
+}
+
+/**
+ * Retourne l'URL de l'image par défaut du thème (fallback produits).
+ */
+function tadaam_get_fallback_image() : string
+{
+    return get_template_directory_uri() . '/assets/img/noImage.png';
+}
+
+/**
+ * Retourne les URLs canoniques utilisées par le thème et le JS front.
+ *
+ * @return array<string, string>
+ */
+function tadaam_get_urls() : array
+{
+    return [
+        'home'        => home_url( '/' ),
+        'login'       => home_url( '/connexion/' ),
+        'register'    => home_url( '/inscription-membre/' ),
+        'registerPro' => home_url( '/inscription-partenaire/' ),
+        'partner'     => home_url( '/devenir-partenaire/' ),
+        'dashboard'   => home_url( '/espace-personnel-tableau-de-bord/' ),
+        'proches'     => home_url( '/mes-proches/' ),
+        'addProche'   => home_url( '/ajouter-un-proche/' ),
+        'results'     => home_url( '/tadaam-resultats/' ),
+        'profile'     => home_url( '/mon-profil-membre/' ),
+        'profilePro'  => home_url( '/mon-profil-pro/' ),
+        'catalogue'   => home_url( '/mon-catalogue/' ),
+        'addProduct'  => home_url( '/ajouter-un-produit/' ),
+        'sales'       => home_url( '/mes-ventes/' ),
+        'orders'      => home_url( '/mes-commandes/' ),
+        'moderation'  => home_url( '/moderation/' ),
+    ];
+}
+
+// =========================================================================
+// 4. CHARGEMENT DES STYLES & SCRIPTS
+// =========================================================================
+/**
+ * Enregistre et charge les polices Stitch, Bootstrap 5 et assets du thème.
  */
 function tadaam_enqueue_assets() : void
 {
     $theme_dir = get_template_directory();
     $theme_uri = get_template_directory_uri();
 
-    // Polices Google Fonts : Plus Jakarta Sans (titres) + Inter (UI)
+    // Polices exactes Stitch : Plus Jakarta Sans + Inter + Spline Sans Mono
     wp_enqueue_style(
         'tadaam-fonts',
-        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap',
+        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=Spline+Sans+Mono:wght@500&display=swap',
         [],
         null
     );
 
-    // Bootstrap 5.3.3 CSS (CDN jsDelivr, aucune dépendance jQuery)
+    // Icônes Material Symbols Outlined (identiques aux maquettes Stitch)
+    wp_enqueue_style(
+        'tadaam-material-symbols',
+        'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block',
+        [],
+        null
+    );
+
+    // Bootstrap 5.3.3 CSS (conservé pour la grille et compatibilité des vues plugin)
     wp_enqueue_style(
         'bootstrap-5',
         'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css',
@@ -87,13 +154,13 @@ function tadaam_enqueue_assets() : void
         '5.3.3'
     );
 
-    // Feuille de style principale du thème (cache-busting via filemtime)
+    // Feuille de style principale Tadaam Design System (chargée après Bootstrap)
     $css_path = $theme_dir . '/assets/css/tadaam.css';
-    $css_ver  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : '1.0.0';
+    $css_ver  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : '1.1.0';
     wp_enqueue_style(
         'tadaam-style',
         $theme_uri . '/assets/css/tadaam.css',
-        [ 'bootstrap-5', 'tadaam-fonts' ],
+        [ 'bootstrap-5', 'tadaam-fonts', 'tadaam-material-symbols' ],
         $css_ver
     );
 
@@ -108,7 +175,7 @@ function tadaam_enqueue_assets() : void
 
     // Script JS Vanilla ES6 du thème
     $js_path = $theme_dir . '/assets/js/tadaam.js';
-    $js_ver  = file_exists( $js_path ) ? (string) filemtime( $js_path ) : '1.0.0';
+    $js_ver  = file_exists( $js_path ) ? (string) filemtime( $js_path ) : '1.1.0';
     wp_enqueue_script(
         'tadaam-app',
         $theme_uri . '/assets/js/tadaam.js',
@@ -117,20 +184,23 @@ function tadaam_enqueue_assets() : void
         true
     );
 
-    // Exposition de la configuration AJAX pour la modale de connexion
+    // Configuration exposée au JS front (nonces + URLs canoniques)
     wp_localize_script(
         'tadaam-app',
         'tadaamConfig',
         [
-            'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
-            'loginNonce' => wp_create_nonce( 'tadaam_login_nonce' ),
+            'ajaxUrl'          => admin_url( 'admin-ajax.php' ),
+            'loginNonce'       => wp_create_nonce( 'tadaam_login_nonce' ),
+            'partnerLeadNonce' => wp_create_nonce( 'tadaam_partner_lead_nonce' ),
+            'isLoggedIn'       => is_user_logged_in(),
+            'urls'             => tadaam_get_urls(),
         ]
     );
 }
 add_action( 'wp_enqueue_scripts', 'tadaam_enqueue_assets' );
 
 /**
- * Charge le kit FontAwesome Pro avec l'attribut crossorigin requis.
+ * Charge le kit FontAwesome Pro (utilisé par les vues existantes du plugin).
  */
 function tadaam_add_fontawesome_kit() : void
 {
@@ -139,10 +209,24 @@ function tadaam_add_fontawesome_kit() : void
 add_action( 'wp_head', 'tadaam_add_fontawesome_kit', 5 );
 
 // =========================================================================
-// 4. CONNEXION AJAX NATIVE (Remplace inc/gestionCompte/connexionCompte.php)
+// 5. SHORTCODE CONNEXION DÉDIÉ ([connexion_tadaam])
 // =========================================================================
 /**
- * Traite la connexion utilisateur depuis la modale front-end via admin-ajax.php.
+ * Affiche le formulaire de connexion Stitch via le shortcode [connexion_tadaam].
+ */
+function tadaam_shortcode_connexion() : string
+{
+    ob_start();
+    get_template_part( 'template-parts/auth-connexion' );
+    return (string) ob_get_clean();
+}
+add_shortcode( 'connexion_tadaam', 'tadaam_shortcode_connexion' );
+
+// =========================================================================
+// 6. ENDPOINTS AJAX NATIFS (Connexion & Demande Partenaire B2B)
+// =========================================================================
+/**
+ * Traite la connexion utilisateur (page dédiée /connexion/ et modale).
  */
 function tadaam_handle_ajax_login() : void
 {
@@ -186,8 +270,44 @@ function tadaam_handle_ajax_login() : void
 }
 add_action( 'wp_ajax_nopriv_tadaam_login', 'tadaam_handle_ajax_login' );
 
+/**
+ * Traite le formulaire rapide "Demander l'ouverture de votre espace Partenaire".
+ */
+function tadaam_handle_partner_lead() : void
+{
+    check_ajax_referer( 'tadaam_partner_lead_nonce', 'nonce' );
+
+    $company = isset( $_POST['company'] ) ? sanitize_text_field( wp_unslash( $_POST['company'] ) ) : '';
+    $email   = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+    $url     = isset( $_POST['url'] ) ? esc_url_raw( wp_unslash( $_POST['url'] ) ) : '';
+
+    if ( $company === '' ) {
+        wp_send_json_error( [ 'message' => 'Le nom de votre marque ou atelier est obligatoire.' ] );
+    }
+    if ( $email === '' || ! is_email( $email ) ) {
+        wp_send_json_error( [ 'message' => 'Veuillez saisir une adresse email professionnelle valide.' ] );
+    }
+
+    // Notification email à l'administrateur du site
+    $admin_email = get_option( 'admin_email' );
+    $subject     = '[Tadaam] Nouvelle demande partenaire : ' . $company;
+    $body        = "Une nouvelle demande d'ouverture d'espace Partenaire a été envoyée.\n\n"
+        . 'Marque / Atelier : ' . $company . "\n"
+        . 'Email pro : ' . $email . "\n"
+        . 'Site web : ' . ( $url !== '' ? $url : 'Non renseigné' ) . "\n";
+
+    $headers = [ 'Reply-To: ' . $email ];
+    wp_mail( $admin_email, $subject, $body, $headers );
+
+    wp_send_json_success( [
+        'message' => 'Merci ! Votre demande a bien été transmise. Notre équipe curation vous répond sous 24 h ouvrées.',
+    ] );
+}
+add_action( 'wp_ajax_tadaam_demande_partenaire', 'tadaam_handle_partner_lead' );
+add_action( 'wp_ajax_nopriv_tadaam_demande_partenaire', 'tadaam_handle_partner_lead' );
+
 // =========================================================================
-// 5. HOOKS UTILITAIRES (Déconnexion, Barre admin, Traçabilité, Favicons)
+// 7. HOOKS UTILITAIRES (Déconnexion, Barre admin, Traçabilité, Favicons)
 // =========================================================================
 /**
  * Redirige vers l'accueil (ou redirect_to autorisé) après déconnexion.
@@ -247,11 +367,3 @@ function tadaam_add_favicon_admin() : void
 }
 add_action( 'admin_head', 'tadaam_add_favicon_admin' );
 add_action( 'login_head', 'tadaam_add_favicon_admin' );
-
-/**
- * Retourne l'URL de l'image par défaut du thème (fallback produits).
- */
-function tadaam_get_fallback_image() : string
-{
-    return get_template_directory_uri() . '/assets/img/noImage.png';
-}

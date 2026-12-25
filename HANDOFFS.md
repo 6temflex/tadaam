@@ -2,7 +2,7 @@
 
 **Dernière mise à jour :** 25/12/2026  
 **Branche / Environnement :** Développement (`moteur-cadeaux` + thème `tadaam`)  
-**Statut global :** Phase 0 terminée (socle stabilisé, sécurisé, PHP 8.5, slugs unifiés, thème `tadaam` reconstruit sans MDB ni legacy). En attente de validation des maquettes Stitch pour attaquer la Phase 1.
+**Statut global :** Phase 0 terminée + Phase 1A livrée (site public B2C/B2B fidèle aux maquettes Stitch `627146812868409053`, écrans Connexion & Inscription Membre créés dans Stitch et intégrés, squelette Espace Privé Client + `[dashboard_membre]`). Prêt pour la Phase 1B (refonte Stitch des vues B2C internes 4–9 et B2B 10–14).
 
 ---
 
@@ -32,21 +32,41 @@
 ### Nouveau thème `themes/tadaam/` (remplace `themes/jfa/`)
 - Suppression complète de `themes/jfa/` (MDB v4/v5 dupliqué, anciennes fonts FA4/FA5/Roboto, jQuery 2.2/3.1, FullCalendar, Datepicker, PhotoSwipe, templates legacy Box/PCN/MySecureBox).
 - Reconstruction ultra-légère de `themes/tadaam/` :
-  - **Bootstrap 5.3.3** (CDN jsDelivr), **Google Fonts** (`Plus Jakarta Sans` + `Inter`), **FontAwesome Kit**, **Vanilla ES6**.
-  - Design tokens CSS dans `assets/css/tadaam.css` (palette Tadaam + shims BS4 temporaires `mr-*`, `ml-*`, `float-right`).
-  - Connexion AJAX native `tadaam_login` (`admin-ajax.php`) dans `functions.php` + `assets/js/tadaam.js` (`cTadaamTheme`).
-  - `page-standard-privee.php` avec sidebar sticky desktop + menu offcanvas mobile (`template-parts/sidebar-prive.php` sans variables globales, slugs unifiés, zéro doublon de lien profil).
-  - Assets conservés depuis l'ancien thème dans `themes/tadaam/assets/img/` : `logo.webp`, `favicon.png`, `faviconAdmin.png`, `avatarDefault.png`, `noImage.png`.
+  - **Bootstrap 5.3.3** (CDN jsDelivr), **Google Fonts** (`Plus Jakarta Sans`, `Inter`, `Spline Sans Mono`), **Material Symbols Outlined**, **FontAwesome Kit**, **Vanilla ES6**.
+  - Design tokens CSS dans `assets/css/tadaam.css` (tokens `--td-*` extraits de Stitch `DESIGN.md` / `tailwind.config.js` + shims BS4 temporaires `mr-*`, `ml-*`, `float-right`).
+  - Connexion AJAX native `tadaam_login` (`admin-ajax.php`) et formulaire partenaire `tadaam_demande_partenaire` dans `functions.php` + `assets/js/tadaam.js` (`cTadaamTheme`).
+  - Helper SVG vectoriel `tadaam_brand_svg()` et helpers d'URL `tadaam_get_urls()`.
+  - `page-standard-privee.php` avec `header-prive.php`, sidebar fixe desktop (`260px`), Top App Bar + offcanvas mobile + bottom nav bar (`template-parts/sidebar-prive.php`, `template-parts/menus/menu-{membre,pro,moderateur}.php`, `template-parts/bottom-nav-mobile.php`).
+  - Assets conservés dans `themes/tadaam/assets/img/` (`logo.webp`, `favicon.png`, `faviconAdmin.png`, `avatarDefault.png`, `noImage.png`) + 7 visuels téléchargés depuis Stitch dans `themes/tadaam/assets/img/stitch/` (`gift_wine_box.jpg`, `gift_wireless_speaker.jpg`, `gift_leather_journal.jpg`, `gift_ceramic_mug.jpg`, `gift_botanical_candle.jpg`, `gift_gourmet_tea.jpg`, `atelier_logo.jpg`).
+
+### Phase 1A — Site Public (Vues 1–2), Auth & Squelette Espace Privé Client (Stitch `627146812868409053`)
+- **4 écrans créés dans Stitch** (absents initialement du projet `627146812868409053`) :
+  - `node_16863740920368983554` — `15. Connexion` (`Connexion.html`)
+  - `node_4296826262319314366` — `15b. Connexion Mobile` (`ConnexionMobile.html`)
+  - `node_17649672337841589131` — `16. Inscription Membre` (`InscriptionMembre.html`)
+  - `node_13771504779008418496` — `16b. Inscription Membre Mobile` (`InscriptionMembreMobile.html`)
+- **Templates publics intégrés (desktop + mobile) :**
+  - `front-page.php`, `page-accueil.php` + `template-parts/landing-b2c.php` (Vue 1 Accueil B2C fidèle à `AccueilB2C.html` / `AccueilB2CMobile.html` avec mini-widget interactif de tags).
+  - `page-devenir-partenaire.php` + `template-parts/landing-b2b.php` (Vue 2 Devenir Partenaire B2B fidèle à `DevenirPartenaire.html` + formulaire de demande AJAX).
+  - `page-connexion.php`, `template-parts/auth-connexion.php`, `template-parts/modal-connexion.php` + shortcode `[connexion_tadaam]` (`autocomplete`, `spellcheck="false"`, toggle visibilité mot de passe accessible `aria-pressed`).
+  - `page-inscription-membre.php` + refonte Stitch de `cViewInscriptionMembre.php` (zéro CSS inline, validations client/serveur, AJAX `mc_inscription_membre` conservé).
+  - `header.php`, `template-parts/navbar.php`, `footer.php`, `template-parts/bottom-nav-mobile.php` (modes `public`, `membre`, `pro`).
+- **Squelette Espace Privé Client + Dashboard Membre :**
+  - `header-prive.php` + `page-standard-privee.php` (redirection `/connexion/` si non connecté, routage POO `cModerateur`/`cPartenairePro`/`cMembre`, rendu auto de `[dashboard_membre]` si le contenu de `/espace-personnel-tableau-de-bord/` est vide pour un `membre_b2c`).
+  - Nouveau contrôleur `plugins/moteur-cadeaux/classes/actions/actionsMembre/cViewDashboardMembre.php` (`[dashboard_membre]` + `getUpcomingEvents(cMembre $oMembre, int $windowDays = 0)` avec gestion années bissextiles, proches récents et Boîte à idées).
 
 ---
 
 ## 2. Table canonique des slugs WordPress (à vérifier dans le back-office)
 
-| Page | Slug canonique | Shortcode |
+| Page | Slug canonique | Template / Shortcode |
 |---|---|---|
-| Tableau de bord privé | `/espace-personnel-tableau-de-bord/` | *(futur dashboard)* |
-| Inscription Membre | `/inscription-membre/` | `[inscription_membre]` |
+| Accueil B2C | `/` | `front-page.php` / Template `Page Accueil` |
+| Devenir Partenaire (B2B) | `/devenir-partenaire/` | Template `Devenir Partenaire (Landing B2B)` |
+| Connexion | `/connexion/` | Template `Page Connexion` (ou `[connexion_tadaam]`) |
+| Inscription Membre | `/inscription-membre/` | Template `Page Inscription Membre` (`[inscription_membre]`) |
 | Inscription Partenaire | `/inscription-partenaire/` | `[inscription_partenaire]` |
+| Tableau de bord privé | `/espace-personnel-tableau-de-bord/` | Template `Espace Privé / Page privée standard` (`[dashboard_membre]`, auto-rendu si vide pour `membre_b2c`) |
 | Liste des proches | `/mes-proches/` | `[liste_mes_proches]` |
 | Ajouter un proche | `/ajouter-un-proche/` | `[wizard_ajout_proche]` |
 | Fiche proche | `/fiche-proche/` (`?id=X`) | `[fiche_proche]` |
@@ -56,12 +76,14 @@
 | Mon catalogue | `/mon-catalogue/` | `[mon_catalogue]` |
 | Ajouter un produit | `/ajouter-un-produit/` | `[ajouter_produit]` |
 | Modifier un produit | `/modifier-produit/` (`?id=X`) | `[modifier_produit]` |
+| Mes commandes *(futur)* | `/mes-commandes/` | *(à créer)* |
 | Mes ventes *(futur)* | `/mes-ventes/` | *(à créer)* |
 | Profil pro *(futur)* | `/mon-profil-pro/` | *(à créer)* |
 | Modération *(futur)* | `/moderation/` | *(à créer)* |
 | Paiement direct *(futur)* | `/paiement/` (`?produit_id=X`) | *(à créer)* |
+| Confidentialité *(futur)* | `/confidentialite/` | *(à créer)* |
 
-> **Action post-déploiement :** Dans l'admin WordPress, **activer le thème `Tadaam`** (remplace `JFA`), vérifier la réactivation du plugin `Tadaam — Moteur de Cadeaux (Core)` pour synchroniser les capacités des rôles, et vérifier les slugs ci-dessus.
+> **Action post-déploiement :** Dans l'admin WordPress, vérifier/créer les pages `/devenir-partenaire/`, `/connexion/`, `/inscription-membre/` et `/espace-personnel-tableau-de-bord/` avec les templates ci-dessus (le thème `Tadaam` est déjà actif). Vérifier également la réactivation éventuelle du plugin `Tadaam — Moteur de Cadeaux (Core)` si les capacités des rôles n'ont pas encore été resynchronisées.
 
 ---
 

@@ -14,11 +14,14 @@ $nb_attente   = ( $oUserContext && method_exists( $oUserContext, 'getNombreProdu
     : 0;
 ?>
 
-<li class="nav-item">
-    <a href="<?php echo esc_url( home_url( '/moderation/' ) ); ?>" class="nav-link d-flex justify-content-between align-items-center<?php echo esc_attr( $is_active( '/moderation' ) ); ?>">
-        <span><i class="fa-light fa-shield-check me-2"></i> Modération</span>
+<li>
+    <a href="<?php echo esc_url( home_url( '/moderation/' ) ); ?>" class="td-sidebar-link justify-content-between<?php echo esc_attr( $is_active( '/moderation' ) ); ?>"<?php echo $is_active( '/moderation' ) ? ' aria-current="page"' : ''; ?>>
+        <span class="d-inline-flex align-items-center gap-2">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">verified_user</span>
+            <span>Modération</span>
+        </span>
         <?php if ( $nb_attente > 0 ) : ?>
-            <span class="badge bg-warning text-dark rounded-pill"><?php echo esc_html( $nb_attente ); ?></span>
+            <span class="td-badge td-badge-gold-solid td-tabular"><?php echo esc_html( $nb_attente ); ?></span>
         <?php endif; ?>
     </a>
 </li>
