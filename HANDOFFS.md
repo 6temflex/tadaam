@@ -122,6 +122,7 @@
   - `node_5701486936499073043` — `20b. Contact Mobile` (`screens/20-contact-mobile/ContactMobile.html`, 390×884)
 - **Page `/contact/` (ID `58`) :** template `themes/tadaam/page-contact.php` fidèle aux maquettes (formulaire en premier sur mobile, coordonnées & 3 cartes raccourcis, sélecteur de motif radio à 4 options), validation accessible après interaction (`:user-invalid` + sync `aria-invalid`/`aria-describedby` + région live), honeypot anti-spam, anti-flood par IP (5 envois / 15 min) et endpoint AJAX `tadaam_contact_submit` envoyant vers `tadaam_get_contact_email()` (`dev@6tem9.com` par défaut, surchargeable via `TADAAM_CONTACT_EMAIL`).
 - **Page `/mentions-legales/` (ID `59`) :** publiée avec les mentions obligatoires France 2026 adaptées au modèle hybride **Marketplace B2B2C + Affiliation** (LCEN art. 1-1, SARL 6TEM9, statut plateforme, transparence algorithmique art. L.111-7, DSA, médiation L.616-1 sans RLL) — champs à compléter balisés `[À compléter]`.
+- **Page `/conditions-generales/` (ID `60`) :** publiée avec structure tripartite complète (**CGU**, **CGV Acheteurs B2C** avec L.221-18/L.221-21/L.221-28 et garanties légales, **Conditions Partenaires Pro B2B `#partenaires-pro`** avec commission 15 %, Stripe Connect KYC/DSP2, DAC7 et Règlement P2B). Lien corrigé dans `cViewInscriptionPartenaire.php` vers `/conditions-generales/#partenaires-pro`.
 
 ---
 
@@ -154,14 +155,16 @@
 | Politique de confidentialité | `3` | `/politique-de-confidentialite/` | Publiée — Page de confidentialité WP (`page.php`) |
 | Contact | `58` | `/contact/` | Template `Page Contact` (`page-contact.php`) |
 | Mentions légales | `59` | `/mentions-legales/` | Publiée (`page.php`, champs `[À compléter]`) |
+| Conditions générales (CGU/CGV) | `60` | `/conditions-generales/` | Publiée (`page.php`, ancres `#cgu`, `#cgv-acheteurs`, `#partenaires-pro`) |
 
 ---
 
 ## 3. Prochaines étapes (Backlog priorisé)
 1. **[À FAIRE] Configuration production Stripe Connect :** clés pas encore disponibles (Mode Démo actif en attendant). Dès réception, définir `TADAAM_STRIPE_PUBLISHABLE_KEY`, `TADAAM_STRIPE_SECRET_KEY` et `TADAAM_STRIPE_WEBHOOK_SECRET` dans `wp-config.php`, puis enregistrer le webhook `https://<domaine>/wp-json/tadaam/v1/stripe-webhook`.
-2. **[À FAIRE] Nom de domaine définitif & complétion Mentions légales :** basculer `dev@6tem9.com` vers l'adresse finale (`TADAAM_CONTACT_EMAIL` + `admin_email`) et renseigner les champs `[À compléter]` sur `/mentions-legales/` (SIRET, TVA intracommunautaire, Directeur de publication, téléphone, confirmation hébergeur, médiateur de la consommation).
-3. **[À FAIRE] Rédaction & publication de `/conditions-generales/` (CGU / CGV Marketplace).**
-4. **[FAIT] Pages `/contact/` (ID `58`) & `/mentions-legales/` (ID `59`) :** maquettes Stitch `20/20b` créées, formulaire AJAX accessible en ligne et mentions légales hybrides publiées.
+2. **[À FAIRE] Nom de domaine définitif & complétion Mentions légales / CGV :** basculer `dev@6tem9.com` vers l'adresse finale (`TADAAM_CONTACT_EMAIL` + `admin_email`), renseigner les champs `[À compléter]` sur `/mentions-legales/` et `/conditions-generales/` (SIRET, TVA intracommunautaire, Directeur de publication, téléphone, confirmation hébergeur, médiateur de la consommation) et effectuer une relecture juridique avant ouverture commerciale.
+3. **[À FAIRE — avant ventes directes prod] Bouton/formulaire « Exercer mon droit de rétractation » dans `/mes-commandes/`** (conformité art. L.221-21 C. conso. / directive UE 2023/2673).
+4. **[FAIT] Page `/conditions-generales/` (ID `60`) :** CGU/CGV tripartite Marketplace + Affiliation publiée et lien Partenaires Pro branché.
+5. **[FAIT] Pages `/contact/` (ID `58`) & `/mentions-legales/` (ID `59`) :** maquettes Stitch `20/20b` créées, formulaire AJAX accessible en ligne et mentions légales hybrides publiées.
 5. **[FAIT] Droits ACL + sudoers pour `plugins/6tem9Fonction` :** ACL `eric:rwx` et règle `NOPASSWD chown` appliquées sur le VPS (`prod-deploy tadaam` synchronise les 3 dossiers sans mot de passe).
 6. **[FAIT] Activation CRON quotidien :** `wp tadaam rappels` configuré et confirmé actif.
 7. **[FAIT] Point 3 — Politique de confidentialité & warning `reseller` :** page `/politique-de-confidentialite/` (ID `3`) publiée, footer harmonisé, rôle orphelin `reseller` purgé en mémoire par `cSetupPlugin::cleanupBrokenResellerRole()` et patch `6tem9Fonction/inc/utilisateur.php` synchronisé sur le VPS.

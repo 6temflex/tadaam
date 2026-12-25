@@ -171,7 +171,7 @@ class cViewInscriptionPartenaire
 
                         <label class="d-flex align-items-start gap-2 td-body-sm td-text-muted" style="cursor: pointer;">
                             <input type="checkbox" id="reg_pro_cgu" class="mt-1" required>
-                            <span>J'accepte les <a href="<?php echo esc_url( home_url( '/politique-de-confidentialite/' ) ); ?>" class="td-text-secondary">Conditions Partenaires Tadaam Pro</a> et la politique de confidentialité.</span>
+                            <span>J'accepte les <a href="<?php echo esc_url( home_url( '/conditions-generales/#partenaires-pro' ) ); ?>" class="td-text-secondary">Conditions Partenaires Tadaam Pro</a> et la <a href="<?php echo esc_url( home_url( '/politique-de-confidentialite/' ) ); ?>" class="td-text-secondary">politique de confidentialité</a>.</span>
                         </label>
 
                         <button type="submit" id="btn-register-pro" class="td-btn td-btn-mint td-btn-lg w-100">
