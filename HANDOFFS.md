@@ -124,6 +124,14 @@
 - **Page `/mentions-legales/` (ID `59`) :** publiée avec les mentions obligatoires France 2026 adaptées au modèle hybride **Marketplace B2B2C + Affiliation** (LCEN art. 1-1, SARL 6TEM9, statut plateforme, transparence algorithmique art. L.111-7, DSA, médiation L.616-1 sans RLL) — champs à compléter balisés `[À compléter]`.
 - **Page `/conditions-generales/` (ID `60`) :** publiée avec structure tripartite complète (**CGU**, **CGV Acheteurs B2C** avec L.221-18/L.221-21/L.221-28 et garanties légales, **Conditions Partenaires Pro B2B `#partenaires-pro`** avec commission 15 %, Stripe Connect KYC/DSP2, DAC7 et Règlement P2B). Lien corrigé dans `cViewInscriptionPartenaire.php` vers `/conditions-generales/#partenaires-pro`.
 
+### Finitions UX : Erreur 404 (Stitch `21/21b`) & Mot de passe oublié
+- **2 écrans créés dans Stitch (`627146812868409053`) :**
+  - `node_11118236618880832226` — `21. Erreur 404` (`screens/21-erreur-404/Erreur404.html`, 1280×1024)
+  - `node_3603714657137836446` — `21b. Erreur 404 Mobile` (`screens/21-erreur-404-mobile/Erreur404Mobile.html`, 390×884)
+- **`themes/tadaam/404.php` :** refondu fidèlement aux maquettes Stitch `21/21b` (`4 [cadeau] 4`, actions principales, 3 liens rapides, zéro CSS inline et zéro FontAwesome legacy).
+- **Page `/mot-de-passe-oublie/` (ID `61`) :** `themes/tadaam/page-mot-de-passe-oublie.php` couvrant demande de lien + définition du nouveau mot de passe (`?action=rp&key=...&login=...`), filtres `lostpassword_url` et `retrieve_password_message`, endpoints AJAX `tadaam_lost_password` (anti-flood + anti-énumération) et `tadaam_reset_password`.
+- **Google Drive — Business Plan :** dossier [`Tadaam`](https://drive.google.com/drive/folders/1zTdZahQ4vEEn8mrHHLXJc8wXB-DWsvUd) et Google Doc [`Tadaam — Business Plan & Stratégie`](https://docs.google.com/document/d/1B7MYsZeKK3tn0ERLdNmwcgkbBHrv1lYrDq_IzjLQjxM/edit?usp=drivesdk).
+
 ---
 
 ## 2. Table canonique des slugs WordPress (état réel vérifié via WP-CLI)
@@ -156,18 +164,41 @@
 | Contact | `58` | `/contact/` | Template `Page Contact` (`page-contact.php`) |
 | Mentions légales | `59` | `/mentions-legales/` | Publiée (`page.php`, champs `[À compléter]`) |
 | Conditions générales (CGU/CGV) | `60` | `/conditions-generales/` | Publiée (`page.php`, ancres `#cgu`, `#cgv-acheteurs`, `#partenaires-pro`) |
+| Mot de passe oublié | `61` | `/mot-de-passe-oublie/` | Template `Page Mot de passe oublié` (`page-mot-de-passe-oublie.php`) |
+| Erreur 404 | — | *(route inconnue)* | Template `404.php` (fidèle Stitch `21/21b`) |
 
 ---
 
-## 3. Prochaines étapes (Backlog priorisé)
-1. **[À FAIRE] Configuration production Stripe Connect :** clés pas encore disponibles (Mode Démo actif en attendant). Dès réception, définir `TADAAM_STRIPE_PUBLISHABLE_KEY`, `TADAAM_STRIPE_SECRET_KEY` et `TADAAM_STRIPE_WEBHOOK_SECRET` dans `wp-config.php`, puis enregistrer le webhook `https://<domaine>/wp-json/tadaam/v1/stripe-webhook`.
-2. **[À FAIRE] Nom de domaine définitif & complétion Mentions légales / CGV :** basculer `dev@6tem9.com` vers l'adresse finale (`TADAAM_CONTACT_EMAIL` + `admin_email`), renseigner les champs `[À compléter]` sur `/mentions-legales/` et `/conditions-generales/` (SIRET, TVA intracommunautaire, Directeur de publication, téléphone, confirmation hébergeur, médiateur de la consommation) et effectuer une relecture juridique avant ouverture commerciale.
-3. **[À FAIRE — avant ventes directes prod] Bouton/formulaire « Exercer mon droit de rétractation » dans `/mes-commandes/`** (conformité art. L.221-21 C. conso. / directive UE 2023/2673).
-4. **[FAIT] Page `/conditions-generales/` (ID `60`) :** CGU/CGV tripartite Marketplace + Affiliation publiée et lien Partenaires Pro branché.
-5. **[FAIT] Pages `/contact/` (ID `58`) & `/mentions-legales/` (ID `59`) :** maquettes Stitch `20/20b` créées, formulaire AJAX accessible en ligne et mentions légales hybrides publiées.
-5. **[FAIT] Droits ACL + sudoers pour `plugins/6tem9Fonction` :** ACL `eric:rwx` et règle `NOPASSWD chown` appliquées sur le VPS (`prod-deploy tadaam` synchronise les 3 dossiers sans mot de passe).
-6. **[FAIT] Activation CRON quotidien :** `wp tadaam rappels` configuré et confirmé actif.
-7. **[FAIT] Point 3 — Politique de confidentialité & warning `reseller` :** page `/politique-de-confidentialite/` (ID `3`) publiée, footer harmonisé, rôle orphelin `reseller` purgé en mémoire par `cSetupPlugin::cleanupBrokenResellerRole()` et patch `6tem9Fonction/inc/utilisateur.php` synchronisé sur le VPS.
+## 3. Checklist complète (Bêta, Go-Live & Scale)
+
+### A. Phase Bêta / Test réel (à faire en priorité)
+- [ ] **Passer le site en HTTPS** (Certbot / SSL — indispensable pour Stripe, cookies sécurisés et tests réels).
+- [ ] **Délivrabilité e-mail (SMTP authentifié)** : configurer un relais SMTP propre + SPF/DKIM/DMARC (ex. Brevo/Mailjet) et tester un envoi réel depuis `/contact/`, `/mot-de-passe-oublie/` et `wp tadaam rappels`.
+- [ ] **Peupler un catalogue pilote crédible** : importer **40 à 60 vrais produits** couvrant les 7 univers `interet`, 15 € à 200 €, tous âges, mix affiliation + vente directe *(état actuel : 1 produit publié)*.
+- [ ] **Clés Stripe Connect mode `test`** (`pk_test_` / `sk_test_` + webhook test) pour valider le checkout sans argent réel.
+- [ ] **Recette guidée (2 semaines)** : 10–15 testeurs B2C (3 proches dont 1 anniversaire J-7/J-15) + 3–5 marchands B2B (onboarding boutique + 5 produits en autonomie).
+
+### B. Go-Live / Ouverture commerciale
+- [ ] **Nom de domaine définitif** + bascule `dev@6tem9.com` → adresse finale (`TADAAM_CONTACT_EMAIL` + `admin_email`).
+- [ ] **Clés Stripe Connect mode `live`** (`TADAAM_STRIPE_PUBLISHABLE_KEY`, `TADAAM_STRIPE_SECRET_KEY`, `TADAAM_STRIPE_WEBHOOK_SECRET` dans `wp-config.php`) + webhook `https://<domaine>/wp-json/tadaam/v1/stripe-webhook`.
+- [ ] **Compléter les `[À compléter]`** des Mentions légales & CGV (SIRET, TVA intracommunautaire, Directeur de publication, téléphone, confirmation hébergeur, médiateur de la consommation `L.616-1`) + relecture juridique.
+- [ ] **Stock & livraison simples sur `cProduit`** : ajouter un champ stock (et démarrer en « port inclus » sur les ventes directes).
+- [ ] **Bouton/formulaire « Exercer mon droit de rétractation »** dans `/mes-commandes/` (conformité art. `L.221-21` C. conso. / directive UE 2023/2673).
+
+### C. Évolutions Catalogue & Scale (Post-bêta)
+- [ ] **Palier 1 — Import CSV / Excel guidé** dans l'espace Partenaire (`modele-tadaam.csv`, `_sku_externe` anti-doublon, lots AJAX de 25 lignes, modération groupée).
+- [ ] **Palier 2 — Synchro auto par URL de flux** (Google Shopping XML/CSV, Lengow, Channable, Awin/Effinity) + CRON nocturne `wp tadaam sync-feeds` (prix + rupture de stock).
+- [ ] **Palier 3 — Auto-tagging IA à l'import** (API Gemini en JSON structuré pour proposer 3–5 tags `interet`, tranche d'âge et pertinence cadeau).
+- [ ] *(Long terme)* Connecteurs natifs Shopify / WooCommerce / PrestaShop, abonnement SaaS Pro (19–39 €/mois), sponsoring ciblé transparent (`L.111-7`) et verticale Corporate/CSE.
+
+### D. Terminé et validé
+- [x] **40/40 écrans Stitch initiaux + `21/21b` 404** intégrés (42 écrans au total dans Stitch).
+- [x] **Page `/mot-de-passe-oublie/` (ID `61`) & refonte `404.php`**.
+- [x] **Pages `/contact/` (ID `58`), `/mentions-legales/` (ID `59`), `/conditions-generales/` (ID `60`), `/politique-de-confidentialite/` (ID `3`)**.
+- [x] **Espace B2C, Espace B2B, Modération Front, Affiliation V2, CPT `commande` + Stripe Mode Démo**.
+- [x] **CRON quotidien** (`wp tadaam rappels`) actif + **warning `reseller`** corrigé.
+- [x] **Déploiement automatisé `prod-deploy tadaam`** (`moteur-cadeaux`, `6tem9Fonction`, `themes/tadaam`) sans mot de passe.
+- [x] **Google Drive :** dossier `Tadaam` + Google Doc Business Plan créés (`Tadaam — Business Plan & Stratégie`).
 
 ---
 

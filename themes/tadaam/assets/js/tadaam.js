@@ -25,6 +25,8 @@ class cTadaamTheme {
         this.loginForms   = document.querySelectorAll('.js-tadaam-login-form');
         this.partnerForm  = document.getElementById('form-demande-partenaire');
         this.contactForm  = document.getElementById('form-contact-tadaam');
+        this.lostPwdForm  = document.getElementById('form-lost-password');
+        this.resetPwdForm = document.getElementById('form-reset-password');
         this.tagPills     = document.querySelectorAll('.td-tag-pill[data-widget-tag]');
         this.widgetCtas   = document.querySelectorAll('.js-widget-tadaam-cta');
         this.pwdToggles   = document.querySelectorAll('.js-toggle-password');
@@ -66,6 +68,14 @@ class cTadaamTheme {
         // 7. Formulaire public Contact (/contact/) + validation accessible après interaction
         if (this.contactForm) {
             this.initContactForm();
+        }
+
+        // 8. Mot de passe oublié & réinitialisation (/mot-de-passe-oublie/)
+        if (this.lostPwdForm) {
+            this.lostPwdForm.addEventListener('submit', (e) => this.handleLostPasswordSubmit(e));
+        }
+        if (this.resetPwdForm) {
+            this.resetPwdForm.addEventListener('submit', (e) => this.handleResetPasswordSubmit(e));
         }
     }
 
@@ -432,6 +442,128 @@ class cTadaamTheme {
         } finally {
             if (submitBtn) submitBtn.disabled = false;
             if (submitLabel) submitLabel.textContent = originalLabel;
+        }
+    }
+
+    async handleLostPasswordSubmit(event) {
+        event.preventDefault();
+        const form = this.lostPwdForm;
+        const input = document.getElementById('lost-pwd-login');
+        const msgBox = document.getElementById('lost-pwd-message');
+        const submitBtn = document.getElementById('btn-lost-pwd');
+
+        const login = input ? input.value.trim() : '';
+        if (!login) {
+            this.showNotice(msgBox, 'warning', 'Veuillez saisir votre adresse e-mail ou votre identifiant.');
+            if (input) {
+                input.setAttribute('aria-invalid', 'true');
+                input.focus();
+            }
+            return;
+        }
+        if (input) input.setAttribute('aria-invalid', 'false');
+
+        const originalLabel = submitBtn ? submitBtn.textContent : 'Envoyer le lien de réinitialisation';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Envoi en cours...';
+        }
+        if (msgBox) msgBox.className = 'td-notice';
+
+        const formData = new FormData();
+        formData.append('action', 'tadaam_lost_password');
+        formData.append('nonce', this.config.lostPwdNonce || '');
+        formData.append('user_login', login);
+
+        try {
+            const response = await fetch(this.config.ajaxUrl, {
+                method: 'POST',
+                body: formData,
+                credentials: 'same-origin',
+            });
+            const result = await response.json();
+            if (result.success) {
+                this.showNotice(msgBox, 'success', (result.data && result.data.message) ? result.data.message : 'Un lien a été envoyé si le compte existe.');
+                form.reset();
+            } else {
+                this.showNotice(msgBox, 'error', (result.data && result.data.message) ? result.data.message : 'Une erreur est survenue.');
+            }
+        } catch (error) {
+            this.showNotice(msgBox, 'error', 'Erreur réseau. Veuillez réessayer.');
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalLabel;
+            }
+        }
+    }
+
+    async handleResetPasswordSubmit(event) {
+        event.preventDefault();
+        const form = this.resetPwdForm;
+        const p1 = document.getElementById('reset-password-new');
+        const p2 = document.getElementById('reset-password-confirm');
+        const msgBox = document.getElementById('reset-pwd-message');
+        const submitBtn = document.getElementById('btn-reset-pwd');
+
+        const val1 = p1 ? p1.value : '';
+        const val2 = p2 ? p2.value : '';
+        if (val1.length < 8) {
+            this.showNotice(msgBox, 'warning', 'Le mot de passe doit contenir au moins 8 caractères.');
+            if (p1) {
+                p1.setAttribute('aria-invalid', 'true');
+                p1.focus();
+            }
+            return;
+        }
+        if (val1 !== val2) {
+            this.showNotice(msgBox, 'warning', 'Les deux mots de passe ne correspondent pas.');
+            if (p2) {
+                p2.setAttribute('aria-invalid', 'true');
+                p2.focus();
+            }
+            return;
+        }
+        if (p1) p1.setAttribute('aria-invalid', 'false');
+        if (p2) p2.setAttribute('aria-invalid', 'false');
+
+        const originalLabel = submitBtn ? submitBtn.textContent : 'Enregistrer mon nouveau mot de passe';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Enregistrement...';
+        }
+        if (msgBox) msgBox.className = 'td-notice';
+
+        const formData = new FormData(form);
+        formData.append('action', 'tadaam_reset_password');
+        formData.append('nonce', this.config.resetPwdNonce || '');
+
+        try {
+            const response = await fetch(this.config.ajaxUrl, {
+                method: 'POST',
+                body: formData,
+                credentials: 'same-origin',
+            });
+            const result = await response.json();
+            if (result.success) {
+                this.showNotice(msgBox, 'success', (result.data && result.data.message) ? result.data.message : 'Mot de passe mis à jour !');
+                const redirectUrl = (result.data && result.data.redirect) ? result.data.redirect : '/connexion/';
+                setTimeout(() => {
+                    window.location.href = redirectUrl;
+                }, 1000);
+            } else {
+                this.showNotice(msgBox, 'error', (result.data && result.data.message) ? result.data.message : 'Une erreur est survenue.');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalLabel;
+                }
+            }
+        } catch (error) {
+            this.showNotice(msgBox, 'error', 'Erreur réseau. Veuillez réessayer.');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalLabel;
+            }
         }
     }
 }

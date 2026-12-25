@@ -115,8 +115,9 @@ function tadaam_get_urls() : array
         'addProduct'  => home_url( '/ajouter-un-produit/' ),
         'sales'       => home_url( '/mes-ventes/' ),
         'orders'      => home_url( '/mes-commandes/' ),
-        'moderation'  => home_url( '/moderation/' ),
-        'contact'     => home_url( '/contact/' ),
+        'moderation'   => home_url( '/moderation/' ),
+        'contact'      => home_url( '/contact/' ),
+        'lostPassword' => home_url( '/mot-de-passe-oublie/' ),
     ];
 }
 
@@ -194,6 +195,8 @@ function tadaam_enqueue_assets() : void
             'loginNonce'       => wp_create_nonce( 'tadaam_login_nonce' ),
             'partnerLeadNonce' => wp_create_nonce( 'tadaam_partner_lead_nonce' ),
             'contactNonce'     => wp_create_nonce( 'tadaam_contact_nonce' ),
+            'lostPwdNonce'     => wp_create_nonce( 'tadaam_lost_password_nonce' ),
+            'resetPwdNonce'    => wp_create_nonce( 'tadaam_reset_password_nonce' ),
             'isLoggedIn'       => is_user_logged_in(),
             'urls'             => tadaam_get_urls(),
         ]
@@ -416,6 +419,118 @@ function tadaam_handle_contact_submit() : void
 }
 add_action( 'wp_ajax_tadaam_contact_submit', 'tadaam_handle_contact_submit' );
 add_action( 'wp_ajax_nopriv_tadaam_contact_submit', 'tadaam_handle_contact_submit' );
+
+/**
+ * Redirige tous les liens wp_lostpassword_url() vers la page Tadaam dédiée.
+ */
+function tadaam_custom_lostpassword_url() : string
+{
+    return home_url( '/mot-de-passe-oublie/' );
+}
+add_filter( 'lostpassword_url', 'tadaam_custom_lostpassword_url', 20 );
+
+/**
+ * Réécrit l'URL de réinitialisation dans l'e-mail WordPress vers le gabarit Tadaam.
+ *
+ * @param string  $message    Corps du message par défaut.
+ * @param string  $key        Clé de réinitialisation.
+ * @param string  $user_login Identifiant utilisateur.
+ * @param WP_User $user_data  Objet utilisateur.
+ */
+function tadaam_custom_retrieve_password_message( string $message, string $key, string $user_login, WP_User $user_data ) : string
+{
+    $reset_url = add_query_arg(
+        [
+            'action' => 'rp',
+            'key'    => rawurlencode( $key ),
+            'login'  => rawurlencode( $user_login ),
+        ],
+        home_url( '/mot-de-passe-oublie/' )
+    );
+
+    return "Bonjour,\n\n"
+        . "Vous avez demandé la réinitialisation du mot de passe de votre compte Tadaam (" . $user_data->user_login . ").\n\n"
+        . "Pour définir un nouveau mot de passe, cliquez sur le lien suivant :\n"
+        . $reset_url . "\n\n"
+        . "Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail : votre mot de passe actuel reste inchangé.\n\n"
+        . "L'équipe Tadaam\n";
+}
+add_filter( 'retrieve_password_message', 'tadaam_custom_retrieve_password_message', 10, 4 );
+
+/**
+ * Traite la demande d'envoi d'un lien de réinitialisation (AJAX + anti-énumération).
+ */
+function tadaam_handle_lost_password() : void
+{
+    check_ajax_referer( 'tadaam_lost_password_nonce', 'nonce' );
+
+    $ip_raw   = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) wp_unslash( $_SERVER['REMOTE_ADDR'] ) : 'unknown';
+    $rl_key   = 'tadaam_lp_rl_' . md5( $ip_raw );
+    $attempts = (int) get_transient( $rl_key );
+    if ( $attempts >= 5 ) {
+        wp_send_json_error( [
+            'message' => 'Trop de demandes récentes. Merci de patienter 15 minutes avant de réessayer.',
+        ] );
+    }
+
+    $user_login = isset( $_POST['user_login'] ) ? sanitize_text_field( wp_unslash( $_POST['user_login'] ) ) : '';
+    if ( $user_login === '' ) {
+        wp_send_json_error( [ 'message' => 'Veuillez saisir votre adresse e-mail ou votre identifiant.' ] );
+    }
+
+    set_transient( $rl_key, $attempts + 1, 15 * MINUTE_IN_SECONDS );
+
+    $result = retrieve_password( $user_login );
+    if ( is_wp_error( $result ) && $result->get_error_code() === 'retrieve_password_email_failure' ) {
+        wp_send_json_error( [
+            'message' => 'L\'envoi de l\'e-mail a échoué temporairement. Merci de réessayer plus tard ou de nous contacter.',
+        ] );
+    }
+
+    // Réponse neutre systématique (anti-énumération de comptes)
+    wp_send_json_success( [
+        'message' => 'Si un compte correspond à cet identifiant ou cette adresse e-mail, un lien de réinitialisation vient d\'être envoyé.',
+    ] );
+}
+add_action( 'wp_ajax_nopriv_tadaam_lost_password', 'tadaam_handle_lost_password' );
+add_action( 'wp_ajax_tadaam_lost_password', 'tadaam_handle_lost_password' );
+
+/**
+ * Traite l'enregistrement du nouveau mot de passe (AJAX).
+ */
+function tadaam_handle_reset_password() : void
+{
+    check_ajax_referer( 'tadaam_reset_password_nonce', 'nonce' );
+
+    $key              = isset( $_POST['key'] ) ? sanitize_text_field( wp_unslash( $_POST['key'] ) ) : '';
+    $login            = isset( $_POST['login'] ) ? sanitize_user( wp_unslash( $_POST['login'] ), true ) : '';
+    $password         = isset( $_POST['password'] ) ? (string) wp_unslash( $_POST['password'] ) : '';
+    $password_confirm = isset( $_POST['password_confirm'] ) ? (string) wp_unslash( $_POST['password_confirm'] ) : '';
+
+    if ( $key === '' || $login === '' ) {
+        wp_send_json_error( [ 'message' => 'Lien de réinitialisation incomplet ou invalide.' ] );
+    }
+    if ( strlen( $password ) < 8 ) {
+        wp_send_json_error( [ 'message' => 'Le mot de passe doit contenir au moins 8 caractères.' ] );
+    }
+    if ( $password !== $password_confirm ) {
+        wp_send_json_error( [ 'message' => 'Les deux mots de passe ne correspondent pas.' ] );
+    }
+
+    $user = check_password_reset_key( $key, $login );
+    if ( is_wp_error( $user ) ) {
+        wp_send_json_error( [ 'message' => 'Ce lien de réinitialisation est invalide ou a expiré.' ] );
+    }
+
+    reset_password( $user, $password );
+
+    wp_send_json_success( [
+        'message'  => 'Mot de passe mis à jour ! Redirection vers la connexion...',
+        'redirect' => home_url( '/connexion/' ),
+    ] );
+}
+add_action( 'wp_ajax_nopriv_tadaam_reset_password', 'tadaam_handle_reset_password' );
+add_action( 'wp_ajax_tadaam_reset_password', 'tadaam_handle_reset_password' );
 
 // =========================================================================
 // 7. HOOKS UTILITAIRES (Déconnexion, Barre admin, Traçabilité, Favicons)
