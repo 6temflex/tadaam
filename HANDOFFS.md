@@ -116,6 +116,13 @@
   - Garde-fou défensif ajouté dans `cSetupPlugin::cleanupBrokenResellerRole()` (`init`, priorité `20`) pour purger en mémoire tout rôle `reseller` orphelin dépourvu de clé `capabilities` (actif immédiatement en production).
   - Patch local appliqué dans `plugins/6tem9Fonction/inc/utilisateur.php` (`isset()` sur `editor`/`reseller`/`author` dans `fChangeRolesNames()` et sur `$user->data->user_login` dans `fHideRoleFromUserList()`).
 
+### Page Contact (Stitch `20/20b`) & Mentions légales Marketplace/Affiliation
+- **2 écrans créés dans Stitch (`627146812868409053`) :**
+  - `node_3479578094983383984` — `20. Contact` (`screens/20-contact/Contact.html`, 1280×1024)
+  - `node_5701486936499073043` — `20b. Contact Mobile` (`screens/20-contact-mobile/ContactMobile.html`, 390×884)
+- **Page `/contact/` (ID `58`) :** template `themes/tadaam/page-contact.php` fidèle aux maquettes (formulaire en premier sur mobile, coordonnées & 3 cartes raccourcis, sélecteur de motif radio à 4 options), validation accessible après interaction (`:user-invalid` + sync `aria-invalid`/`aria-describedby` + région live), honeypot anti-spam, anti-flood par IP (5 envois / 15 min) et endpoint AJAX `tadaam_contact_submit` envoyant vers `tadaam_get_contact_email()` (`dev@6tem9.com` par défaut, surchargeable via `TADAAM_CONTACT_EMAIL`).
+- **Page `/mentions-legales/` (ID `59`) :** publiée avec les mentions obligatoires France 2026 adaptées au modèle hybride **Marketplace B2B2C + Affiliation** (LCEN art. 1-1, SARL 6TEM9, statut plateforme, transparence algorithmique art. L.111-7, DSA, médiation L.616-1 sans RLL) — champs à compléter balisés `[À compléter]`.
+
 ---
 
 ## 2. Table canonique des slugs WordPress (état réel vérifié via WP-CLI)
@@ -145,15 +152,19 @@
 | Paiement direct | `55` | `/paiement/` (`?produit_id=X`) | Template `Espace Privé / Page privée standard` (`[paiement_tadaam]`) |
 | Modération Front | `54` | `/moderation/` | Template `Espace Privé / Page privée standard` (`[moderation_tadaam]`) |
 | Politique de confidentialité | `3` | `/politique-de-confidentialite/` | Publiée — Page de confidentialité WP (`page.php`) |
+| Contact | `58` | `/contact/` | Template `Page Contact` (`page-contact.php`) |
+| Mentions légales | `59` | `/mentions-legales/` | Publiée (`page.php`, champs `[À compléter]`) |
 
 ---
 
 ## 3. Prochaines étapes (Backlog priorisé)
 1. **[À FAIRE] Configuration production Stripe Connect :** clés pas encore disponibles (Mode Démo actif en attendant). Dès réception, définir `TADAAM_STRIPE_PUBLISHABLE_KEY`, `TADAAM_STRIPE_SECRET_KEY` et `TADAAM_STRIPE_WEBHOOK_SECRET` dans `wp-config.php`, puis enregistrer le webhook `https://<domaine>/wp-json/tadaam/v1/stripe-webhook`.
-2. **[À FAIRE] Pages légales & contact publiques :** rédiger et publier `/mentions-legales/`, `/conditions-generales/` et `/contact/` (alignées avec les liens du footer).
-3. **[FAIT] Droits ACL + sudoers pour `plugins/6tem9Fonction` :** ACL `eric:rwx` et règle `NOPASSWD chown` appliquées sur le VPS (`prod-deploy tadaam` synchronise les 3 dossiers sans mot de passe).
-4. **[FAIT] Activation CRON quotidien :** `wp tadaam rappels` configuré et confirmé actif.
-5. **[FAIT] Point 3 — Politique de confidentialité & warning `reseller` :** page `/politique-de-confidentialite/` (ID `3`) publiée, footer harmonisé, rôle orphelin `reseller` purgé en mémoire par `cSetupPlugin::cleanupBrokenResellerRole()` et patch `6tem9Fonction/inc/utilisateur.php` synchronisé sur le VPS.
+2. **[À FAIRE] Nom de domaine définitif & complétion Mentions légales :** basculer `dev@6tem9.com` vers l'adresse finale (`TADAAM_CONTACT_EMAIL` + `admin_email`) et renseigner les champs `[À compléter]` sur `/mentions-legales/` (SIRET, TVA intracommunautaire, Directeur de publication, téléphone, confirmation hébergeur, médiateur de la consommation).
+3. **[À FAIRE] Rédaction & publication de `/conditions-generales/` (CGU / CGV Marketplace).**
+4. **[FAIT] Pages `/contact/` (ID `58`) & `/mentions-legales/` (ID `59`) :** maquettes Stitch `20/20b` créées, formulaire AJAX accessible en ligne et mentions légales hybrides publiées.
+5. **[FAIT] Droits ACL + sudoers pour `plugins/6tem9Fonction` :** ACL `eric:rwx` et règle `NOPASSWD chown` appliquées sur le VPS (`prod-deploy tadaam` synchronise les 3 dossiers sans mot de passe).
+6. **[FAIT] Activation CRON quotidien :** `wp tadaam rappels` configuré et confirmé actif.
+7. **[FAIT] Point 3 — Politique de confidentialité & warning `reseller` :** page `/politique-de-confidentialite/` (ID `3`) publiée, footer harmonisé, rôle orphelin `reseller` purgé en mémoire par `cSetupPlugin::cleanupBrokenResellerRole()` et patch `6tem9Fonction/inc/utilisateur.php` synchronisé sur le VPS.
 
 ---
 

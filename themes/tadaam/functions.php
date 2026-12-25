@@ -116,6 +116,7 @@ function tadaam_get_urls() : array
         'sales'       => home_url( '/mes-ventes/' ),
         'orders'      => home_url( '/mes-commandes/' ),
         'moderation'  => home_url( '/moderation/' ),
+        'contact'     => home_url( '/contact/' ),
     ];
 }
 
@@ -192,6 +193,7 @@ function tadaam_enqueue_assets() : void
             'ajaxUrl'          => admin_url( 'admin-ajax.php' ),
             'loginNonce'       => wp_create_nonce( 'tadaam_login_nonce' ),
             'partnerLeadNonce' => wp_create_nonce( 'tadaam_partner_lead_nonce' ),
+            'contactNonce'     => wp_create_nonce( 'tadaam_contact_nonce' ),
             'isLoggedIn'       => is_user_logged_in(),
             'urls'             => tadaam_get_urls(),
         ]
@@ -305,6 +307,115 @@ function tadaam_handle_partner_lead() : void
 }
 add_action( 'wp_ajax_tadaam_demande_partenaire', 'tadaam_handle_partner_lead' );
 add_action( 'wp_ajax_nopriv_tadaam_demande_partenaire', 'tadaam_handle_partner_lead' );
+
+/**
+ * Retourne l'adresse e-mail de réception du formulaire de contact.
+ * Surchargeable via la constante TADAAM_CONTACT_EMAIL dans wp-config.php.
+ */
+function tadaam_get_contact_email() : string
+{
+    if ( defined( 'TADAAM_CONTACT_EMAIL' ) && is_email( (string) TADAAM_CONTACT_EMAIL ) ) {
+        return (string) TADAAM_CONTACT_EMAIL;
+    }
+
+    return 'dev@6tem9.com';
+}
+
+/**
+ * Traite le formulaire public /contact/ (AJAX, honeypot anti-spam, anti-flood).
+ */
+function tadaam_handle_contact_submit() : void
+{
+    check_ajax_referer( 'tadaam_contact_nonce', 'nonce' );
+
+    // Honeypot anti-spam : si rempli par un bot, on simule un succès silencieux
+    $honeypot = isset( $_POST['website'] ) ? trim( (string) wp_unslash( $_POST['website'] ) ) : '';
+    if ( $honeypot !== '' ) {
+        wp_send_json_success( [
+            'message' => 'Merci ! Votre message a bien été envoyé. Notre équipe vous répondra sous 24 h ouvrées.',
+        ] );
+    }
+
+    // Limitation de débit légère par IP (5 envois / 15 minutes)
+    $ip_raw   = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) wp_unslash( $_SERVER['REMOTE_ADDR'] ) : 'unknown';
+    $rl_key   = 'tadaam_contact_rl_' . md5( $ip_raw );
+    $attempts = (int) get_transient( $rl_key );
+    if ( $attempts >= 5 ) {
+        wp_send_json_error( [
+            'message' => 'Vous avez envoyé plusieurs messages récemment. Merci de patienter 15 minutes avant de réessayer.',
+        ] );
+    }
+
+    $motifs = [
+        'membre'     => 'Membre / Question',
+        'partenaire' => 'Partenaire / Créateur',
+        'presse'     => 'Presse & Partenariat',
+        'rgpd'       => 'Données personnelles (RGPD)',
+    ];
+
+    $motif   = isset( $_POST['motif'] ) ? sanitize_key( wp_unslash( $_POST['motif'] ) ) : '';
+    $nom     = isset( $_POST['nom'] ) ? sanitize_text_field( wp_unslash( $_POST['nom'] ) ) : '';
+    $email   = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+    $sujet   = isset( $_POST['sujet'] ) ? sanitize_text_field( wp_unslash( $_POST['sujet'] ) ) : '';
+    $message = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
+    $rgpd    = isset( $_POST['rgpd'] ) ? (string) wp_unslash( $_POST['rgpd'] ) : '';
+
+    if ( ! array_key_exists( $motif, $motifs ) ) {
+        wp_send_json_error( [ 'message' => 'Veuillez sélectionner un motif valide.' ] );
+    }
+    if ( mb_strlen( $nom, 'UTF-8' ) < 2 ) {
+        wp_send_json_error( [ 'message' => 'Veuillez indiquer votre nom complet (2 caractères minimum).' ] );
+    }
+    if ( $email === '' || ! is_email( $email ) ) {
+        wp_send_json_error( [ 'message' => 'Veuillez saisir une adresse e-mail valide.' ] );
+    }
+    if ( mb_strlen( $sujet, 'UTF-8' ) < 3 ) {
+        wp_send_json_error( [ 'message' => 'Veuillez préciser le sujet de votre message (3 caractères minimum).' ] );
+    }
+    $msg_len = mb_strlen( $message, 'UTF-8' );
+    if ( $msg_len < 10 || $msg_len > 5000 ) {
+        wp_send_json_error( [ 'message' => 'Votre message doit contenir entre 10 et 5 000 caractères.' ] );
+    }
+    if ( $rgpd !== '1' ) {
+        wp_send_json_error( [ 'message' => 'Veuillez accepter la politique de confidentialité pour envoyer votre demande.' ] );
+    }
+
+    // Nettoyage anti-injection d'en-têtes SMTP
+    $safe_nom   = trim( str_replace( [ "\r", "\n", '<', '>' ], '', $nom ) );
+    $safe_email = trim( str_replace( [ "\r", "\n" ], '', $email ) );
+    $safe_sujet = trim( str_replace( [ "\r", "\n" ], '', $sujet ) );
+
+    $dest        = tadaam_get_contact_email();
+    $motif_label = $motifs[ $motif ];
+    $mail_subj   = '[Tadaam Contact — ' . $motif_label . '] ' . $safe_sujet;
+    $mail_body   = "Nouveau message reçu depuis le formulaire /contact/ de Tadaam.\n\n"
+        . 'Motif : ' . $motif_label . "\n"
+        . 'Nom : ' . $safe_nom . "\n"
+        . 'E-mail : ' . $safe_email . "\n"
+        . 'Sujet : ' . $safe_sujet . "\n"
+        . "Date : " . wp_date( 'd/m/Y H:i' ) . "\n\n"
+        . "Message :\n" . $message . "\n";
+
+    $headers = [
+        'Content-Type: text/plain; charset=UTF-8',
+        'Reply-To: ' . $safe_nom . ' <' . $safe_email . '>',
+    ];
+
+    $sent = wp_mail( $dest, $mail_subj, $mail_body, $headers );
+    if ( ! $sent ) {
+        wp_send_json_error( [
+            'message' => 'L\'envoi automatique a échoué temporairement. Vous pouvez nous écrire directement à ' . $dest . '.',
+        ] );
+    }
+
+    set_transient( $rl_key, $attempts + 1, 15 * MINUTE_IN_SECONDS );
+
+    wp_send_json_success( [
+        'message' => 'Merci ' . $safe_nom . ' ! Votre message a bien été transmis. Notre équipe vous répond sous 24 h ouvrées.',
+    ] );
+}
+add_action( 'wp_ajax_tadaam_contact_submit', 'tadaam_handle_contact_submit' );
+add_action( 'wp_ajax_nopriv_tadaam_contact_submit', 'tadaam_handle_contact_submit' );
 
 // =========================================================================
 // 7. HOOKS UTILITAIRES (Déconnexion, Barre admin, Traçabilité, Favicons)

@@ -24,6 +24,7 @@ class cTadaamTheme {
         this.navbar       = document.getElementById('menuPublic');
         this.loginForms   = document.querySelectorAll('.js-tadaam-login-form');
         this.partnerForm  = document.getElementById('form-demande-partenaire');
+        this.contactForm  = document.getElementById('form-contact-tadaam');
         this.tagPills     = document.querySelectorAll('.td-tag-pill[data-widget-tag]');
         this.widgetCtas   = document.querySelectorAll('.js-widget-tadaam-cta');
         this.pwdToggles   = document.querySelectorAll('.js-toggle-password');
@@ -60,6 +61,11 @@ class cTadaamTheme {
         // 6. Formulaire rapide demande partenaire B2B
         if (this.partnerForm) {
             this.partnerForm.addEventListener('submit', (e) => this.handlePartnerLeadSubmit(e));
+        }
+
+        // 7. Formulaire public Contact (/contact/) + validation accessible après interaction
+        if (this.contactForm) {
+            this.initContactForm();
         }
     }
 
@@ -243,6 +249,189 @@ class cTadaamTheme {
                 submitBtn.disabled = false;
                 submitBtn.textContent = originalLabel;
             }
+        }
+    }
+
+    initContactForm() {
+        const form = this.contactForm;
+        const fields = form.querySelectorAll('input:not([type="hidden"]):not([name="website"]), textarea, select');
+        const flagged = new WeakSet();
+        const announced = new WeakSet();
+        let announceTimer = null;
+        let announcedField = null;
+
+        // Région live polie unique pour annoncer les erreurs au blur/change
+        const announcer = document.createElement('div');
+        announcer.setAttribute('aria-live', 'polite');
+        announcer.className = 'visually-hidden';
+        document.body.appendChild(announcer);
+
+        const linkError = (el, shown) => {
+            const errorId = el.dataset.error;
+            if (!errorId) return;
+            const errorEl = document.getElementById(errorId);
+            if (errorEl) {
+                errorEl.classList.toggle('is-visible', shown);
+            }
+            const ids = (el.getAttribute('aria-describedby') || '')
+                .split(/\s+/)
+                .filter((id) => id && id !== errorId);
+            if (shown) ids.push(errorId);
+            if (ids.length) {
+                el.setAttribute('aria-describedby', ids.join(' '));
+            } else {
+                el.removeAttribute('aria-describedby');
+            }
+        };
+
+        const announceError = (el) => {
+            const errorId = el.dataset.error;
+            if (!errorId) return;
+            const errorEl = document.getElementById(errorId);
+            if (!errorEl) return;
+            const labelText = el.labels && el.labels[0]
+                ? el.labels[0].textContent.replace('*', '').trim() + ' : '
+                : '';
+            clearTimeout(announceTimer);
+            announcer.textContent = '';
+            announcedField = el;
+            announceTimer = setTimeout(() => {
+                announcer.textContent = labelText + errorEl.textContent.trim();
+            }, 400);
+        };
+
+        const supportsUserInvalid = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(:user-invalid)');
+
+        const syncAria = (el, announce = false, forceCheck = false) => {
+            if (!el || !el.matches || !el.matches('input, select, textarea') || el.name === 'website' || el.type === 'radio') return;
+
+            let invalid = false;
+            if (forceCheck) {
+                invalid = !el.validity.valid;
+                el.classList.toggle('user-invalid-fallback', invalid);
+            } else if (supportsUserInvalid) {
+                invalid = el.matches(':user-invalid');
+            } else {
+                invalid = el.classList.contains('user-invalid-fallback');
+            }
+
+            if (invalid) {
+                if (announce && !announced.has(el)) {
+                    announceError(el);
+                    announced.add(el);
+                }
+                el.setAttribute('aria-invalid', 'true');
+                linkError(el, true);
+                flagged.add(el);
+            } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+                el.setAttribute('aria-invalid', 'false');
+                linkError(el, false);
+                flagged.delete(el);
+                announced.delete(el);
+                if (announcedField === el) {
+                    clearTimeout(announceTimer);
+                    announcer.textContent = '';
+                }
+            }
+        };
+
+        fields.forEach((el) => {
+            if (el.type !== 'radio') {
+                el.setAttribute('aria-invalid', 'false');
+            }
+        });
+
+        form.addEventListener('blur', (e) => {
+            if (supportsUserInvalid) {
+                syncAria(e.target, true);
+            } else if (e.target.value !== '' || e.target.type === 'checkbox') {
+                syncAria(e.target, true, true);
+            }
+        }, true);
+
+        form.addEventListener('input', (e) => {
+            if (e.target.hasAttribute('aria-invalid')) {
+                syncAria(e.target, false, !supportsUserInvalid && flagged.has(e.target));
+            }
+        });
+
+        form.addEventListener('change', (e) => {
+            if (e.target.type === 'checkbox') {
+                syncAria(e.target, true, !supportsUserInvalid);
+            }
+        }, true);
+
+        form.addEventListener('reset', () => {
+            setTimeout(() => {
+                fields.forEach((el) => {
+                    el.classList.remove('user-invalid-fallback');
+                    flagged.delete(el);
+                    announced.delete(el);
+                    if (el.type !== 'radio') {
+                        el.setAttribute('aria-invalid', 'false');
+                        linkError(el, false);
+                    }
+                });
+            });
+        });
+
+        form.addEventListener('submit', (e) => this.handleContactSubmit(e, syncAria));
+    }
+
+    async handleContactSubmit(event, syncAria) {
+        event.preventDefault();
+        const form = this.contactForm;
+        const msgBox = document.getElementById('contact-form-message');
+        const submitBtn = document.getElementById('btn-contact-submit');
+        const submitLabel = document.getElementById('btn-contact-submit-label');
+
+        // Validation côté client avec focus sur le premier champ invalide
+        const controls = Array.from(form.querySelectorAll('input:not([type="hidden"]):not([type="radio"]):not([name="website"]), textarea'));
+        let firstInvalid = null;
+        controls.forEach((ctrl) => {
+            ctrl.classList.toggle('user-invalid-fallback', !ctrl.validity.valid);
+            if (!ctrl.validity.valid && !firstInvalid) {
+                firstInvalid = ctrl;
+            }
+            if (syncAria) {
+                syncAria(ctrl, false, true);
+            }
+        });
+
+        if (firstInvalid) {
+            this.showNotice(msgBox, 'warning', 'Merci de vérifier les champs signalés en rouge avant d\'envoyer votre message.');
+            firstInvalid.focus();
+            return;
+        }
+
+        const originalLabel = submitLabel ? submitLabel.textContent : 'Envoyer mon message';
+        if (submitBtn) submitBtn.disabled = true;
+        if (submitLabel) submitLabel.textContent = 'Envoi en cours...';
+        if (msgBox) msgBox.className = 'td-notice';
+
+        const formData = new FormData(form);
+        formData.append('action', 'tadaam_contact_submit');
+        formData.append('nonce', this.config.contactNonce || '');
+
+        try {
+            const response = await fetch(this.config.ajaxUrl, {
+                method: 'POST',
+                body: formData,
+                credentials: 'same-origin',
+            });
+            const result = await response.json();
+
+            if (result.success) {
+                this.showNotice(msgBox, 'success', (result.data && result.data.message) ? result.data.message : 'Votre message a bien été envoyé.');
+                form.reset();
+            } else {
+                this.showNotice(msgBox, 'error', (result.data && result.data.message) ? result.data.message : 'Une erreur est survenue lors de l\'envoi.');
+            }
+        } catch (error) {
+            this.showNotice(msgBox, 'error', 'Erreur réseau. Vous pouvez nous écrire directement à dev@6tem9.com.');
+        } finally {
+            if (submitBtn) submitBtn.disabled = false;
+            if (submitLabel) submitLabel.textContent = originalLabel;
         }
     }
 }
