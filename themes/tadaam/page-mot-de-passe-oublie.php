@@ -128,7 +128,7 @@ get_header();
 
             <?php if ( is_user_logged_in() ) : ?>
                 <div class="td-notice is-success mb-0 text-center">
-                    Vous êtes déjà connecté à votre compte Tadaam.
+                    Vous êtes déjà connecté à votre compte Giftoom.
                 </div>
                 <a href="<?php echo esc_url( home_url( '/espace-personnel-tableau-de-bord/' ) ); ?>" class="td-btn td-btn-primary td-btn-lg td-btn-block">
                     Accéder à mon espace

@@ -1,8 +1,8 @@
 /**
- * Script front-end principal du thème Tadaam (Vanilla ES6).
+ * Script front-end principal du thème Giftoom (Vanilla ES6).
  * Gère :
  * - L'ombre au scroll du header public
- * - Le mini-widget interactif "Testez Tadaam en direct" (Desktop & Mobile)
+ * - Le mini-widget interactif "Testez Giftoom en direct" (Desktop & Mobile)
  * - Les boutons afficher/masquer mot de passe (Connexion & Inscription)
  * - La connexion AJAX (modale et page dédiée /connexion/)
  * - Le formulaire rapide de demande partenaire B2B (Landing Vue 2)
@@ -40,12 +40,12 @@ class cTadaamTheme {
             window.addEventListener('scroll', () => this.handleScroll(), { passive: true });
         }
 
-        // 2. Toggle pills dans le mini-widget "Testez Tadaam"
+        // 2. Toggle pills dans le mini-widget "Testez Giftoom"
         this.tagPills.forEach((btn) => {
             btn.addEventListener('click', () => this.toggleTagPill(btn));
         });
 
-        // 3. CTA du mini-widget "Testez Tadaam ! Voir les idées"
+        // 3. CTA du mini-widget "Testez Giftoom ! Voir les idées"
         this.widgetCtas.forEach((btn) => {
             btn.addEventListener('click', () => this.handleWidgetCta());
         });

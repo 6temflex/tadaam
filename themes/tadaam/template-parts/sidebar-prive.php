@@ -30,10 +30,10 @@ $menu_args = [
 ?>
 
 <div class="d-flex flex-column gap-4">
-    <!-- Logo Tadaam / Tadaam Pro -->
-    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="td-brand px-1" aria-label="<?php echo $is_pro ? 'Tadaam Pro Accueil' : 'Tadaam Accueil'; ?>">
+    <!-- Logo Giftoom / Giftoom Pro -->
+    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="td-brand px-1" aria-label="<?php echo $is_pro ? 'Giftoom Pro Accueil' : 'Giftoom Accueil'; ?>">
         <?php echo tadaam_brand_svg( 32 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-        <span class="td-brand-name"><?php echo $is_pro ? 'Tadaam Pro' : 'Tadaam'; ?></span>
+        <span class="td-brand-name"><?php echo $is_pro ? 'Giftoom Pro' : 'Giftoom'; ?></span>
     </a>
 
     <!-- Mini carte profil -->

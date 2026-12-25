@@ -1743,7 +1743,7 @@ a {
     color: var(--td-on-secondary);
 }
 
-/* Résultats Tadaam */
+/* Résultats Giftoom */
 .td-criteria-bar {
     background-color: var(--td-surface-card);
     border: 1px solid var(--td-outline-variant);
@@ -2030,7 +2030,7 @@ a {
     box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.45);
 }
 
-/* Modale Tadaam (Ajout événement) */
+/* Modale Giftoom (Ajout événement) */
 .td-modal-overlay {
     display: none;
     position: fixed;

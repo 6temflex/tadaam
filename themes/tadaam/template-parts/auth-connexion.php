@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 <span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">lock_open</span>
                 <span>Espace Membre &amp; Partenaire</span>
             </div>
-            <h1 class="td-headline-lg mb-0 td-text-balance">Bon retour sur Tadaam</h1>
+            <h1 class="td-headline-lg mb-0 td-text-balance">Bon retour sur Giftoom</h1>
             <p class="td-body-md td-text-muted mb-0 td-text-pretty">
                 Retrouvez vos proches, vos rappels et vos idées cadeaux.
             </p>
@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
         <?php if ( is_user_logged_in() ) : ?>
             <div class="td-notice is-success mb-0 text-center">
-                Vous êtes déjà connecté à votre compte Tadaam.
+                Vous êtes déjà connecté à votre compte Giftoom.
             </div>
             <a href="<?php echo esc_url( home_url( '/espace-personnel-tableau-de-bord/' ) ); ?>" class="td-btn td-btn-primary td-btn-lg td-btn-block">
                 Accéder à mon espace

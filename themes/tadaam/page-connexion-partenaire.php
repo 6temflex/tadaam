@@ -81,7 +81,7 @@ get_header();
                         <span>Accès Espace Partenaire</span>
                     </span>
                     <h2 class="td-headline-md mb-1">Connexion à votre boutique</h2>
-                    <p class="td-body-md td-text-muted mb-0">Accédez à votre tableau de bord marchand Tadaam Pro.</p>
+                    <p class="td-body-md td-text-muted mb-0">Accédez à votre tableau de bord marchand Giftoom Pro.</p>
                 </div>
 
                 <form class="js-tadaam-login-form d-flex flex-column gap-3" novalidate>

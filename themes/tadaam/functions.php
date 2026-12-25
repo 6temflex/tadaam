@@ -1,8 +1,8 @@
 <?php
 /**
- * Fonctions et configuration principale du thème Tadaam.
+ * Fonctions et configuration principale du thème Giftoom.
  *
- * Basé fidèlement sur le Design System Stitch (Tadaam Design System & UI) :
+ * Basé fidèlement sur le Design System Stitch (Giftoom Design System & UI) :
  * Plus Jakarta Sans, Inter, Spline Sans Mono, Material Symbols Outlined,
  * Bootstrap 5.3.3 (grille & compatibilité vues existantes), Vanilla ES6.
  */
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // 1. CONSTANTES DU THÈME
 // =========================================================================
 if ( ! defined( '_SITENAME_' ) ) {
-    define( '_SITENAME_', 'Tadaam' );
+    define( '_SITENAME_', 'Giftoom' );
 }
 if ( ! defined( '_URL_HP_' ) ) {
     define( '_URL_HP_', home_url( '/' ) );
@@ -26,7 +26,7 @@ if ( ! defined( '_URL_HP_' ) ) {
 // 2. INITIALISATION & SUPPORTS WORDPRESS
 // =========================================================================
 /**
- * Configure les fonctionnalités supportées par le thème Tadaam.
+ * Configure les fonctionnalités supportées par le thème Giftoom.
  */
 function tadaam_setup() : void
 {
@@ -65,7 +65,7 @@ add_action( 'after_setup_theme', 'tadaam_setup' );
 // 3. HELPERS VISUELS & URLs
 // =========================================================================
 /**
- * Retourne le logo SVG vectoriel exact des maquettes Stitch Tadaam.
+ * Retourne le logo SVG vectoriel exact des maquettes Stitch Giftoom.
  *
  * @param int $size Largeur/hauteur en pixels.
  */
@@ -156,7 +156,7 @@ function tadaam_enqueue_assets() : void
         '5.3.3'
     );
 
-    // Feuille de style principale Tadaam Design System (chargée après Bootstrap)
+    // Feuille de style principale Giftoom Design System (chargée après Bootstrap)
     $css_path = $theme_dir . '/assets/css/tadaam.css';
     $css_ver  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : '1.1.0';
     wp_enqueue_style(
@@ -295,7 +295,7 @@ function tadaam_handle_partner_lead() : void
 
     // Notification email à l'administrateur du site
     $admin_email = get_option( 'admin_email' );
-    $subject     = '[Tadaam] Nouvelle demande partenaire : ' . $company;
+    $subject     = '[Giftoom] Nouvelle demande partenaire : ' . $company;
     $body        = "Une nouvelle demande d'ouverture d'espace Partenaire a été envoyée.\n\n"
         . 'Marque / Atelier : ' . $company . "\n"
         . 'Email pro : ' . $email . "\n"
@@ -390,8 +390,8 @@ function tadaam_handle_contact_submit() : void
 
     $dest        = tadaam_get_contact_email();
     $motif_label = $motifs[ $motif ];
-    $mail_subj   = '[Tadaam Contact — ' . $motif_label . '] ' . $safe_sujet;
-    $mail_body   = "Nouveau message reçu depuis le formulaire /contact/ de Tadaam.\n\n"
+    $mail_subj   = '[Giftoom Contact — ' . $motif_label . '] ' . $safe_sujet;
+    $mail_body   = "Nouveau message reçu depuis le formulaire /contact/ de Giftoom.\n\n"
         . 'Motif : ' . $motif_label . "\n"
         . 'Nom : ' . $safe_nom . "\n"
         . 'E-mail : ' . $safe_email . "\n"
@@ -421,7 +421,7 @@ add_action( 'wp_ajax_tadaam_contact_submit', 'tadaam_handle_contact_submit' );
 add_action( 'wp_ajax_nopriv_tadaam_contact_submit', 'tadaam_handle_contact_submit' );
 
 /**
- * Redirige tous les liens wp_lostpassword_url() vers la page Tadaam dédiée.
+ * Redirige tous les liens wp_lostpassword_url() vers la page Giftoom dédiée.
  */
 function tadaam_custom_lostpassword_url() : string
 {
@@ -430,7 +430,7 @@ function tadaam_custom_lostpassword_url() : string
 add_filter( 'lostpassword_url', 'tadaam_custom_lostpassword_url', 20 );
 
 /**
- * Réécrit l'URL de réinitialisation dans l'e-mail WordPress vers le gabarit Tadaam.
+ * Réécrit l'URL de réinitialisation dans l'e-mail WordPress vers le gabarit Giftoom.
  *
  * @param string  $message    Corps du message par défaut.
  * @param string  $key        Clé de réinitialisation.
@@ -449,11 +449,11 @@ function tadaam_custom_retrieve_password_message( string $message, string $key, 
     );
 
     return "Bonjour,\n\n"
-        . "Vous avez demandé la réinitialisation du mot de passe de votre compte Tadaam (" . $user_data->user_login . ").\n\n"
+        . "Vous avez demandé la réinitialisation du mot de passe de votre compte Giftoom (" . $user_data->user_login . ").\n\n"
         . "Pour définir un nouveau mot de passe, cliquez sur le lien suivant :\n"
         . $reset_url . "\n\n"
         . "Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail : votre mot de passe actuel reste inchangé.\n\n"
-        . "L'équipe Tadaam\n";
+        . "L'équipe Giftoom\n";
 }
 add_filter( 'retrieve_password_message', 'tadaam_custom_retrieve_password_message', 10, 4 );
 

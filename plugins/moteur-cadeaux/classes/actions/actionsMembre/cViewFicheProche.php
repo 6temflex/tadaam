@@ -98,7 +98,7 @@ class cViewFicheProche
 
                 <a href="<?php echo esc_url( home_url( '/tadaam-resultats/?proche_id=' . $proche_id ) ); ?>" class="td-btn td-btn-tadaam td-btn-lg flex-shrink-0">
                     <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">redeem</span>
-                    <span>Lancer Tadaam !</span>
+                    <span>Lancer Giftoom !</span>
                 </a>
             </header>
 
@@ -310,7 +310,7 @@ class cViewFicheProche
                         <p class="td-body-md td-text-muted mb-1">Aucune idée cadeau sauvegardée pour le moment.</p>
                         <a href="<?php echo esc_url( home_url( '/tadaam-resultats/?proche_id=' . $proche_id ) ); ?>" class="td-btn td-btn-mint td-btn-sm">
                             <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">auto_awesome</span>
-                            <span>Lancer l'algorithme Tadaam</span>
+                            <span>Lancer l'algorithme Giftoom</span>
                         </a>
                     </div>
                 <?php else : ?>

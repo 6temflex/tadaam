@@ -83,7 +83,7 @@ class cViewDashboardPartenaire
                 <div class="col-12 col-sm-6 col-xl-3">
                     <article class="td-kpi-card td-kpi-card-mint h-100">
                         <div class="d-flex align-items-center justify-content-between">
-                            <span class="td-label-md td-text-muted">Vues ciblées Tadaam</span>
+                            <span class="td-label-md td-text-muted">Vues ciblées Giftoom</span>
                             <span class="td-badge td-badge-white td-tabular" style="font-size: 11px; padding: 2px 8px;">Live</span>
                         </div>
                         <p class="td-headline-lg td-tabular mb-0"><?php echo esc_html( number_format( (int) $stats['total_vues'], 0, ',', ' ' ) ); ?></p>

@@ -34,7 +34,7 @@ class cViewCommandesMembre
             <header class="td-page-banner td-page-banner-mint">
                 <div>
                     <h1 class="td-headline-lg mb-1">Mes Commandes</h1>
-                    <p class="td-body-md td-text-muted mb-0">Suivez vos achats directs effectués sur Tadaam et leurs numéros de suivi.</p>
+                    <p class="td-body-md td-text-muted mb-0">Suivez vos achats directs effectués sur Giftoom et leurs numéros de suivi.</p>
                 </div>
                 <a href="<?php echo esc_url( home_url( '/mes-proches/' ) ); ?>" class="td-btn td-btn-tadaam flex-shrink-0">
                     <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">redeem</span>
@@ -52,7 +52,7 @@ class cViewCommandesMembre
                 <div class="td-empty-card">
                     <span class="material-symbols-outlined td-text-muted" style="font-size: 44px;" aria-hidden="true">shopping_bag</span>
                     <h2 class="td-title-lg mb-0">Aucune commande pour le moment</h2>
-                    <p class="td-body-md td-text-muted mb-2">Lorsque vous achetez un cadeau en vente directe sur Tadaam, vous pourrez suivre son expédition ici.</p>
+                    <p class="td-body-md td-text-muted mb-2">Lorsque vous achetez un cadeau en vente directe sur Giftoom, vous pourrez suivre son expédition ici.</p>
                     <a href="<?php echo esc_url( home_url( '/mes-proches/' ) ); ?>" class="td-btn td-btn-mint">Découvrir mes recommandations</a>
                 </div>
             <?php else : ?>
@@ -88,7 +88,7 @@ class cViewCommandesMembre
                                                 <span class="td-badge td-badge-neutral" style="font-size: 10px; padding: 2px 6px;">Démo</span>
                                             <?php endif; ?>
                                         </div>
-                                        <h2 class="td-title-md mb-0 text-truncate"><?php echo esc_html( $oProd->getTitre() ?: 'Cadeau Tadaam' ); ?></h2>
+                                        <h2 class="td-title-md mb-0 text-truncate"><?php echo esc_html( $oProd->getTitre() ?: 'Cadeau Giftoom' ); ?></h2>
                                         <p class="td-body-sm td-text-muted mb-0"><?php echo esc_html( $shop ); ?></p>
                                     </div>
                                 </div>

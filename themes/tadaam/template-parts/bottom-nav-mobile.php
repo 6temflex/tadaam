@@ -3,8 +3,8 @@
  * Barre de navigation basse native App pour mobile.
  *
  * Modes supportés :
- * - 'public' : Accueil / Idées / Tadaam / Proches / Compte (AccueilB2CMobile / ConnexionMobile)
- * - 'membre' : Accueil / Proches / Tadaam / Idées / Profil (TableauDeBordMembreMobile)
+ * - 'public' : Accueil / Idées / Giftoom / Proches / Compte (AccueilB2CMobile / ConnexionMobile)
+ * - 'membre' : Accueil / Proches / Giftoom / Idées / Profil (TableauDeBordMembreMobile)
  * - 'pro'    : Tableau de bord / Catalogue / + Produit / Ventes / Boutique
  */
 
@@ -26,7 +26,7 @@ if ( $mode === 'membre' ) :
     $items = [
         [ 'href' => home_url( '/espace-personnel-tableau-de-bord/' ), 'icon' => 'dashboard', 'label' => 'Accueil', 'active' => $is_current( '/espace-personnel-tableau-de-bord' ) ],
         [ 'href' => home_url( '/mes-proches/' ), 'icon' => 'group', 'label' => 'Proches', 'active' => $is_current( '/mes-proches' ) || $is_current( '/fiche-proche' ) ],
-        'center' => [ 'href' => home_url( '/mes-proches/' ), 'icon' => 'redeem', 'label' => 'Tadaam' ],
+        'center' => [ 'href' => home_url( '/mes-proches/' ), 'icon' => 'redeem', 'label' => 'Giftoom' ],
         [ 'href' => home_url( '/tadaam-resultats/' ), 'icon' => 'favorite', 'label' => 'Idées', 'active' => $is_current( '/tadaam-resultats' ) || $is_current( '/fiche-cadeau' ) ],
         [ 'href' => home_url( '/mon-profil-membre/' ), 'icon' => 'person', 'label' => 'Profil', 'active' => $is_current( '/mon-profil-membre' ) ],
     ];
@@ -48,7 +48,7 @@ else :
     $items = [
         [ 'href' => home_url( '/' ), 'icon' => 'home', 'label' => 'Accueil', 'active' => $is_home ],
         [ 'href' => home_url( '/#selection-createurs' ), 'icon' => 'explore', 'label' => 'Idées', 'active' => false ],
-        'center' => [ 'href' => is_user_logged_in() ? home_url( '/mes-proches/' ) : home_url( '/inscription-membre/' ), 'icon' => 'redeem', 'label' => 'Tadaam' ],
+        'center' => [ 'href' => is_user_logged_in() ? home_url( '/mes-proches/' ) : home_url( '/inscription-membre/' ), 'icon' => 'redeem', 'label' => 'Giftoom' ],
         [ 'href' => home_url( '/mes-proches/' ), 'icon' => 'group', 'label' => 'Proches', 'active' => $is_current( '/mes-proches' ) ],
         [ 'href' => is_user_logged_in() ? home_url( '/espace-personnel-tableau-de-bord/' ) : home_url( '/connexion/' ), 'icon' => 'person', 'label' => 'Compte', 'active' => $is_account ],
     ];

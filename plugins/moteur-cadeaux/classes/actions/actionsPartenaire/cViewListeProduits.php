@@ -54,7 +54,7 @@ class cViewListeProduits
             <header class="td-page-banner td-page-banner-mint">
                 <div>
                     <h1 class="td-headline-lg mb-1">Mon Catalogue</h1>
-                    <p class="td-body-md td-text-muted mb-0">Gérez vos créations, leur mode de vente et leur ciblage Tadaam.</p>
+                    <p class="td-body-md td-text-muted mb-0">Gérez vos créations, leur mode de vente et leur ciblage Giftoom.</p>
                 </div>
                 <a href="<?php echo esc_url( home_url( '/ajouter-un-produit/' ) ); ?>" class="td-btn td-btn-mint flex-shrink-0">
                     <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">add</span>
@@ -83,7 +83,7 @@ class cViewListeProduits
                 <div class="td-empty-card">
                     <span class="material-symbols-outlined td-text-muted" style="font-size: 44px;" aria-hidden="true">inventory_2</span>
                     <h2 class="td-title-lg mb-0">Vous n'avez pas encore proposé de produit</h2>
-                    <p class="td-body-md td-text-muted mb-2">Ajoutez votre première idée cadeau pour commencer à être recommandé par Tadaam.</p>
+                    <p class="td-body-md td-text-muted mb-2">Ajoutez votre première idée cadeau pour commencer à être recommandé par Giftoom.</p>
                     <a href="<?php echo esc_url( home_url( '/ajouter-un-produit/' ) ); ?>" class="td-btn td-btn-mint">
                         <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">add</span>
                         <span>Proposer un produit</span>

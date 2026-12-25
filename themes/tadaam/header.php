@@ -1,6 +1,6 @@
 <?php
 /**
- * En-tête global des pages publiques du thème Tadaam.
+ * En-tête global des pages publiques du thème Giftoom.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

@@ -73,7 +73,7 @@ class cViewAjoutProduit
                         <span>Retour au catalogue</span>
                     </a>
                     <h1 class="td-headline-lg mb-0"><?php echo $isEdit ? 'Modifier le produit' : 'Proposer un produit'; ?></h1>
-                    <p class="td-body-md td-text-muted mb-0">Configurez votre fiche et son ciblage pour maximiser les matchs Tadaam.</p>
+                    <p class="td-body-md td-text-muted mb-0">Configurez votre fiche et son ciblage pour maximiser les matchs Giftoom.</p>
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-2 flex-shrink-0">
                     <button type="button" class="td-btn td-btn-outline js-submit-prod" data-status="draft">Brouillon</button>
@@ -148,7 +148,7 @@ class cViewAjoutProduit
 
                         <!-- Carte 2 : Ciblage Algorithme -->
                         <section class="td-card td-card-top-coral p-4 d-flex flex-column gap-3">
-                            <h2 class="td-title-lg mb-0">2. Ciblage Algorithme Tadaam</h2>
+                            <h2 class="td-title-lg mb-0">2. Ciblage Algorithme Giftoom</h2>
 
                             <div class="row g-3">
                                 <div class="col-6">
@@ -225,7 +225,7 @@ class cViewAjoutProduit
                     <aside class="col-12 col-lg-5" style="position: sticky; top: 24px;">
                         <div class="d-flex flex-column gap-3">
                             <div class="d-flex align-items-center justify-content-between">
-                                <h2 class="td-title-md mb-0">Aperçu en direct dans Tadaam</h2>
+                                <h2 class="td-title-md mb-0">Aperçu en direct dans Giftoom</h2>
                                 <span class="td-label-sm td-text-secondary">Temps réel</span>
                             </div>
 

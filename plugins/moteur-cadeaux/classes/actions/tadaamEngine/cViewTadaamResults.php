@@ -93,7 +93,7 @@ class cViewTadaamResults
                         <span class="td-step-icon td-step-icon-coral" style="width: 44px; height: 44px;">
                             <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">redeem</span>
                         </span>
-                        <h1 class="td-headline-lg mb-0">Tadaam ! Nos meilleures idées pour <?php echo esc_html( $prenom ); ?></h1>
+                        <h1 class="td-headline-lg mb-0">Giftoom ! Nos meilleures idées pour <?php echo esc_html( $prenom ); ?></h1>
                     </div>
                     <a href="<?php echo esc_url( home_url( '/mes-proches/' ) ); ?>" class="td-label-md td-text-muted text-decoration-none d-inline-flex align-items-center gap-1">
                         <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">arrow_back</span>

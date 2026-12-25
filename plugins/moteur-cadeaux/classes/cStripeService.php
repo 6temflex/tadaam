@@ -65,7 +65,7 @@ class cStripeService
             'amount'                    => (int) $split['total_client'],
             'currency'                  => 'eur',
             'automatic_payment_methods' => [ 'enabled' => 'true' ],
-            'description'               => 'Tadaam — ' . $oProduit->getTitre(),
+            'description'               => 'Giftoom — ' . $oProduit->getTitre(),
             'metadata'                  => [
                 'commande_id' => (string) $commandeId,
                 'produit_id'  => (string) $oProduit->getID(),

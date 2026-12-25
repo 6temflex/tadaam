@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // ==========================================================
 // =
 // =    CLASSE MOTEUR DE MATCHING (cMatchingEngine)
-// =    "Le cerveau de l'application Tadaam"
+// =    "Le cerveau de l'application Giftoom"
 // =
 // =
 // = La classe cMatchingEngine est un Service ou un Manager. Elle ne contiendra que des méthodes statiques (des outils) pour croiser les données.

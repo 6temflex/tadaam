@@ -148,7 +148,7 @@ class cViewFicheCadeau
 
                             <div class="d-flex flex-wrap align-items-baseline gap-3">
                                 <span class="td-headline-md td-text-secondary td-tabular"><?php echo esc_html( number_format( $oProduit->getPrix(), 2, ',', ' ' ) ); ?> €</span>
-                                <span class="td-body-sm td-text-muted">TTC &middot; <?php echo $type_vente === 'direct' ? 'Vente directe sur Tadaam' : 'Vendu chez notre partenaire'; ?></span>
+                                <span class="td-body-sm td-text-muted">TTC &middot; <?php echo $type_vente === 'direct' ? 'Vente directe sur Giftoom' : 'Vendu chez notre partenaire'; ?></span>
                             </div>
                         </div>
 

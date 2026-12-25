@@ -1,6 +1,6 @@
 <?php
 /**
- * Template par défaut (fallback) du thème Tadaam.
+ * Template par défaut (fallback) du thème Giftoom.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

@@ -93,7 +93,7 @@ class cViewVentesPartenaire
                 </div>
                 <div class="col-12 col-sm-6 col-xl-3">
                     <article class="td-kpi-card td-kpi-card-coral h-100">
-                        <span class="td-label-md td-text-muted">Commissions Tadaam (15 %)</span>
+                        <span class="td-label-md td-text-muted">Commissions Giftoom (15 %)</span>
                         <p class="td-headline-lg td-tabular mb-0"><?php echo esc_html( number_format( $commissions, 2, ',', ' ' ) ); ?> €</p>
                         <span class="td-body-sm td-text-muted">Ce mois-ci</span>
                     </article>
@@ -157,7 +157,7 @@ class cViewVentesPartenaire
                                                 <span class="d-block td-body-sm td-text-muted"><?php echo esc_html( $cmd->getDateCreated() ); ?></span>
                                             </td>
                                             <td>
-                                                <p class="td-title-md mb-0"><?php echo esc_html( $oProd->getTitre() ?: 'Cadeau Tadaam' ); ?></p>
+                                                <p class="td-title-md mb-0"><?php echo esc_html( $oProd->getTitre() ?: 'Cadeau Giftoom' ); ?></p>
                                                 <p class="td-body-sm td-text-muted mb-0"><?php echo esc_html( $dest ); ?></p>
                                             </td>
                                             <td>
@@ -383,7 +383,7 @@ class cViewVentesPartenaire
         if ( $buyer && is_email( $buyer->user_email ) ) {
             wp_mail(
                 $buyer->user_email,
-                'Votre commande Tadaam #' . $cmd->getReference() . ' est expédiée !',
+                'Votre commande Giftoom #' . $cmd->getReference() . ' est expédiée !',
                 "Bonjour,\n\nVotre commande #" . $cmd->getReference() . " a été expédiée.\nNuméro de suivi : " . $tracking . "\n\nSuivre mes commandes : " . home_url( '/mes-commandes/' )
             );
         }

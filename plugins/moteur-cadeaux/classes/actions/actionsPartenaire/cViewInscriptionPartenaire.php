@@ -44,7 +44,7 @@ class cViewInscriptionPartenaire
                     </div>
 
                     <h1 class="td-display-sm text-white td-text-balance mb-0">
-                        Rejoignez 320+ créateurs et artisans sur Tadaam.
+                        Rejoignez 320+ créateurs et artisans sur Giftoom.
                     </h1>
 
                     <p class="td-body-lg mb-0" style="color: var(--td-primary-container);">
@@ -81,7 +81,7 @@ class cViewInscriptionPartenaire
                 <div class="td-relative-z td-pro-kpi-glass flex-row align-items-center gap-3 mt-4" style="max-width: 440px;">
                     <img src="<?php echo esc_url( $atelierLogo ); ?>" alt="Atelier L'Écume" class="rounded-3 flex-shrink-0" style="width: 44px; height: 44px; object-fit: cover; border: 1px solid rgba(78,205,196,0.4);">
                     <div>
-                        <p class="td-label-lg text-white mb-0">Vérifié par l'équipe Tadaam</p>
+                        <p class="td-label-lg text-white mb-0">Vérifié par l'équipe Giftoom</p>
                         <p class="td-body-sm mb-0" style="color: var(--td-primary-container);">Validation de votre boutique sous 24h ouvrées.</p>
                     </div>
                 </div>
@@ -95,7 +95,7 @@ class cViewInscriptionPartenaire
                             <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">add_business</span>
                             <span>Créer un compte Partenaire Pro</span>
                         </span>
-                        <h2 class="td-headline-md mb-1">Ouvrir ma boutique Tadaam</h2>
+                        <h2 class="td-headline-md mb-1">Ouvrir ma boutique Giftoom</h2>
                         <p class="td-body-md td-text-muted mb-0">Renseignez les informations de votre marque pour démarrer.</p>
                     </div>
 
@@ -142,7 +142,7 @@ class cViewInscriptionPartenaire
                                         <input type="radio" name="sell_mode" value="direct" checked class="js-pro-sell-radio">
                                         <span>
                                             <span class="td-label-md td-text-primary d-block">Vente directe (Stripe)</span>
-                                            <span class="td-body-sm td-text-muted d-block">Achat en 1 clic sur Tadaam</span>
+                                            <span class="td-body-sm td-text-muted d-block">Achat en 1 clic sur Giftoom</span>
                                         </span>
                                     </label>
                                 </div>
@@ -171,7 +171,7 @@ class cViewInscriptionPartenaire
 
                         <label class="d-flex align-items-start gap-2 td-body-sm td-text-muted" style="cursor: pointer;">
                             <input type="checkbox" id="reg_pro_cgu" class="mt-1" required>
-                            <span>J'accepte les <a href="<?php echo esc_url( home_url( '/conditions-generales/#partenaires-pro' ) ); ?>" class="td-text-secondary">Conditions Partenaires Tadaam Pro</a> et la <a href="<?php echo esc_url( home_url( '/politique-de-confidentialite/' ) ); ?>" class="td-text-secondary">politique de confidentialité</a>.</span>
+                            <span>J'accepte les <a href="<?php echo esc_url( home_url( '/conditions-generales/#partenaires-pro' ) ); ?>" class="td-text-secondary">Conditions Partenaires Giftoom Pro</a> et la <a href="<?php echo esc_url( home_url( '/politique-de-confidentialite/' ) ); ?>" class="td-text-secondary">politique de confidentialité</a>.</span>
                         </label>
 
                         <button type="submit" id="btn-register-pro" class="td-btn td-btn-mint td-btn-lg w-100">
@@ -182,7 +182,7 @@ class cViewInscriptionPartenaire
 
                     <div class="border-top pt-3 mt-4 text-center d-flex flex-column gap-2" style="border-color: var(--td-outline-variant) !important;">
                         <p class="td-body-sm td-text-muted mb-0">
-                            Déjà inscrit sur Tadaam Pro ?
+                            Déjà inscrit sur Giftoom Pro ?
                             <a href="<?php echo esc_url( home_url( '/connexion-partenaire/' ) ); ?>" class="td-label-md td-text-secondary text-decoration-none">Se connecter à ma boutique</a>
                         </p>
                         <a href="<?php echo esc_url( home_url( '/inscription-membre/' ) ); ?>" class="td-label-sm td-text-muted text-decoration-none d-inline-flex align-items-center justify-content-center gap-1">

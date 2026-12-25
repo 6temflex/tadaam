@@ -120,7 +120,7 @@ class cViewProfilMembre
                     <label class="td-toggle-row">
                         <div>
                             <p class="td-label-lg td-text-primary mb-0">Rappel anticipé à J-15</p>
-                            <p class="td-body-sm td-text-muted mb-0">Recevez une première sélection Tadaam deux semaines avant l'événement.</p>
+                            <p class="td-body-sm td-text-muted mb-0">Recevez une première sélection Giftoom deux semaines avant l'événement.</p>
                         </div>
                         <span class="td-switch">
                             <input type="checkbox" id="prof_rappel_j15" <?php checked( $rappels['j15'], true ); ?>>

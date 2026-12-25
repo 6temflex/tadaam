@@ -89,7 +89,7 @@ class cViewBoutiquePartenaire
                         <div class="col-12 col-sm-6">
                             <label for="pro_sell_mode" class="td-label-md d-block mb-1">Mode de vente préféré</label>
                             <select id="pro_sell_mode" class="td-select">
-                                <option value="direct" <?php selected( $sellMode, 'direct' ); ?>>Vente directe sur Tadaam (Stripe)</option>
+                                <option value="direct" <?php selected( $sellMode, 'direct' ); ?>>Vente directe sur Giftoom (Stripe)</option>
                                 <option value="affiliation" <?php selected( $sellMode, 'affiliation' ); ?>>Redirection affiliée vers mon site</option>
                             </select>
                         </div>

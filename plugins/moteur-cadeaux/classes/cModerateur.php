@@ -95,8 +95,8 @@ class cModerateur extends cUser
             if ($author && is_email($author->user_email)) {
                 wp_mail(
                     $author->user_email,
-                    'Votre produit Tadaam est en ligne !',
-                    "Bonjour,\n\nVotre produit « " . $post_cible->post_title . " » a été validé par notre équipe et est désormais visible dans les recommandations Tadaam.\n\nCatalogue : " . home_url('/mon-catalogue/')
+                    'Votre produit Giftoom est en ligne !',
+                    "Bonjour,\n\nVotre produit « " . $post_cible->post_title . " » a été validé par notre équipe et est désormais visible dans les recommandations Giftoom.\n\nCatalogue : " . home_url('/mon-catalogue/')
                 );
             }
             return true;
@@ -130,7 +130,7 @@ class cModerateur extends cUser
                     $body .= "\n\nMotif : " . $cleanMotif;
                 }
                 $body .= "\n\nModifier : " . home_url('/modifier-produit/?id=' . $produitID);
-                wp_mail($author->user_email, 'Ajustements requis sur votre produit Tadaam', $body);
+                wp_mail($author->user_email, 'Ajustements requis sur votre produit Giftoom', $body);
             }
             return true;
         }
@@ -177,7 +177,7 @@ class cModerateur extends cUser
             $shop = $oPro->getCompanyName() !== '' ? $oPro->getCompanyName() : $u->display_name;
             wp_mail(
                 $u->user_email,
-                'Votre boutique Tadaam Pro est activée !',
+                'Votre boutique Giftoom Pro est activée !',
                 "Bonjour,\n\nBonne nouvelle ! Votre boutique « " . $shop . " » a été validée par notre équipe.\n\nAccéder à votre tableau de bord : " . home_url('/espace-personnel-tableau-de-bord/')
             );
         }

@@ -197,7 +197,7 @@ class cViewListeProches
                                 <footer class="td-proche-card-footer">
                                     <a href="<?php echo esc_url( home_url( '/tadaam-resultats/?proche_id=' . $pid ) ); ?>" class="td-btn td-btn-tadaam td-btn-sm">
                                         <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">redeem</span>
-                                        <span>Tadaam !</span>
+                                        <span>Giftoom !</span>
                                     </a>
                                     <div class="d-flex align-items-center gap-1">
                                         <a href="<?php echo esc_url( home_url( '/fiche-proche/?id=' . $pid ) ); ?>" class="td-icon-btn" title="Voir / Modifier la fiche" aria-label="Éditer <?php echo esc_attr( $fullName ); ?>">

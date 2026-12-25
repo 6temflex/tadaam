@@ -56,7 +56,7 @@ get_header();
             </div>
 
             <h1 class="td-display-lg td-text-balance mb-0" style="max-width: 720px;">
-                Contactez l'équipe Tadaam
+                Contactez l'équipe Giftoom
             </h1>
 
             <p class="td-body-lg td-text-muted td-text-pretty mb-0" style="max-width: 640px;">
@@ -131,7 +131,7 @@ get_header();
                             </span>
                             <div class="d-flex flex-column">
                                 <span class="td-title-sm td-text-navy">Vous êtes créateur ou marchand ?</span>
-                                <span class="td-body-sm td-text-muted">Découvrez l'espace Tadaam Pro</span>
+                                <span class="td-body-sm td-text-muted">Découvrez l'espace Giftoom Pro</span>
                             </div>
                         </div>
                         <span class="material-symbols-outlined td-contact-shortcut-arrow" aria-hidden="true">arrow_forward</span>
@@ -156,7 +156,7 @@ get_header();
                                 <span class="material-symbols-outlined" style="font-size: 20px;">login</span>
                             </span>
                             <div class="d-flex flex-column">
-                                <span class="td-title-sm td-text-navy">Déjà membre Tadaam ?</span>
+                                <span class="td-title-sm td-text-navy">Déjà membre Giftoom ?</span>
                                 <span class="td-body-sm td-text-muted">Accédez à vos proches et boîtes à idées</span>
                             </div>
                         </div>

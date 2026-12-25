@@ -14,9 +14,9 @@ $home_url = home_url( '/' );
     <div class="td-container d-none d-md-block" style="padding-top: 48px; padding-bottom: 32px;">
         <div class="row g-4 align-items-start">
             <div class="col-md-5 d-flex flex-column gap-3">
-                <a href="<?php echo esc_url( $home_url ); ?>" class="d-inline-flex align-items-center gap-2 text-decoration-none" style="width: fit-content;" aria-label="Tadaam Accueil">
+                <a href="<?php echo esc_url( $home_url ); ?>" class="d-inline-flex align-items-center gap-2 text-decoration-none" style="width: fit-content;" aria-label="Giftoom Accueil">
                     <?php echo tadaam_brand_svg( 32 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-                    <span class="td-headline-sm text-white">Tadaam</span>
+                    <span class="td-headline-sm text-white">Giftoom</span>
                 </a>
                 <p class="td-body-md td-text-pretty mb-0" style="color: var(--td-primary-container); max-width: 340px;">
                     Ne soyez plus jamais à court d'idées cadeaux pour vos proches.
@@ -49,7 +49,7 @@ $home_url = home_url( '/' );
         </div>
 
         <div class="td-footer-divider mt-5 pt-4 d-flex flex-row align-items-center justify-content-between td-body-sm" style="color: var(--td-primary-container);">
-            <span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> Tadaam — Tous droits réservés.</span>
+            <span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> Giftoom — Tous droits réservés.</span>
             <span>Propulsé par <a href="https://www.6tem9.com" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; text-decoration-color: rgba(78, 205, 196, 0.7);">6tem9</a></span>
         </div>
     </div>
@@ -57,7 +57,7 @@ $home_url = home_url( '/' );
     <!-- Version Mobile compacte (AccueilB2CMobile.html) -->
     <div class="d-md-none px-3 py-4 d-flex flex-column gap-3">
         <div class="d-flex align-items-center justify-content-between">
-            <span class="td-title-lg text-white">Tadaam</span>
+            <span class="td-title-lg text-white">Giftoom</span>
             <span class="td-body-sm" style="color: var(--td-primary-container);">Propulsé par <a href="https://www.6tem9.com" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; text-decoration-color: rgba(78, 205, 196, 0.7);">6tem9</a></span>
         </div>
         <div class="d-flex flex-wrap gap-3 td-body-sm">
@@ -66,7 +66,7 @@ $home_url = home_url( '/' );
             <a href="<?php echo esc_url( home_url( '/politique-de-confidentialite/' ) ); ?>">Confidentialité</a>
             <a href="<?php echo esc_url( home_url( '/mentions-legales/' ) ); ?>">Mentions légales</a>
         </div>
-        <span class="td-body-sm" style="color: rgba(237, 240, 255, 0.8);">&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> Tadaam — Tous droits réservés.</span>
+        <span class="td-body-sm" style="color: rgba(237, 240, 255, 0.8);">&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> Giftoom — Tous droits réservés.</span>
     </div>
 </footer>
 

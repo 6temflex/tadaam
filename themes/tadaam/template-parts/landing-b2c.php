@@ -36,16 +36,16 @@ $img_dir = get_template_directory_uri() . '/assets/img/stitch/';
                     </h1>
 
                     <p class="td-body-lg td-text-muted td-text-pretty mb-0 d-none d-md-block" style="max-width: 60ch;">
-                        Enregistrez les goûts de vos proches, recevez un rappel avant chaque date clé et trouvez le cadeau parfait en un clic grâce à la magie Tadaam.
+                        Enregistrez les goûts de vos proches, recevez un rappel avant chaque date clé et trouvez le cadeau parfait en un clic grâce à la magie Giftoom.
                     </p>
                     <p class="td-body-md td-text-muted td-text-pretty mb-0 d-md-none">
                         Enregistrez vos proches, recevez un rappel avant chaque fête et trouvez le cadeau parfait en un tap.
                     </p>
 
-                    <!-- Mini-widget interactif "Testez Tadaam en direct" -->
+                    <!-- Mini-widget interactif "Testez Giftoom en direct" -->
                     <div class="td-widget-card d-flex flex-column gap-3">
                         <div class="d-flex align-items-center justify-content-between gap-2">
-                            <h2 class="td-title-lg mb-0">Testez Tadaam en direct</h2>
+                            <h2 class="td-title-lg mb-0">Testez Giftoom en direct</h2>
                             <span class="td-label-md td-text-secondary d-none d-md-inline">Sans inscription</span>
                             <span class="td-badge td-badge-mint d-md-none">Gratuit</span>
                         </div>
@@ -100,7 +100,7 @@ $img_dir = get_template_directory_uri() . '/assets/img/stitch/';
 
                         <button id="widget-cta" type="button" class="td-btn td-btn-tadaam td-btn-block js-widget-tadaam-cta">
                             <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">redeem</span>
-                            <span>Tadaam ! Voir les idées</span>
+                            <span>Giftoom ! Voir les idées</span>
                         </button>
                     </div>
                 </div>
@@ -266,7 +266,7 @@ $img_dir = get_template_directory_uri() . '/assets/img/stitch/';
                     <span class="d-md-none">Comment ça marche</span>
                 </h2>
                 <p class="td-body-lg td-text-muted mb-0 d-none d-md-block">
-                    Fini les achats de dernière minute : Tadaam transforme chaque attention en un souvenir mémorable.
+                    Fini les achats de dernière minute : Giftoom transforme chaque attention en un souvenir mémorable.
                 </p>
             </div>
 
@@ -291,7 +291,7 @@ $img_dir = get_template_directory_uri() . '/assets/img/stitch/';
                         </div>
                         <h3 class="td-headline-sm mb-0">2. Recevez un rappel avant la date</h3>
                         <p class="td-body-md td-text-muted mb-0">
-                            Anniversaires, Noël ou fête des mères : Tadaam vous prévient à J-15 et J-7 avec des idées déjà prêtes.
+                            Anniversaires, Noël ou fête des mères : Giftoom vous prévient à J-15 et J-7 avec des idées déjà prêtes.
                         </p>
                     </article>
                 </div>
@@ -301,7 +301,7 @@ $img_dir = get_template_directory_uri() . '/assets/img/stitch/';
                         <div class="td-step-icon td-step-icon-coral">
                             <span class="material-symbols-outlined" style="font-size: 24px;" aria-hidden="true">redeem</span>
                         </div>
-                        <h3 class="td-headline-sm mb-0">3. Cliquez sur Tadaam &amp; offrez</h3>
+                        <h3 class="td-headline-sm mb-0">3. Cliquez sur Giftoom &amp; offrez</h3>
                         <p class="td-body-md td-text-muted mb-0">
                             Achetez en direct auprès d'artisans vérifiés ou gardez vos coups de cœur dans votre Boîte à idées.
                         </p>
@@ -336,7 +336,7 @@ $img_dir = get_template_directory_uri() . '/assets/img/stitch/';
                         <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">redeem</span>
                     </div>
                     <div>
-                        <h3 class="td-title-md mb-0">3. Cliquez sur Tadaam</h3>
+                        <h3 class="td-title-md mb-0">3. Cliquez sur Giftoom</h3>
                         <p class="td-body-sm td-text-muted mb-0">Achetez en direct ou gardez en favori.</p>
                     </div>
                 </div>

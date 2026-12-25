@@ -119,7 +119,7 @@ class cRappelsService
                             $html .= '</ul>';
                         }
 
-                        $html .= '<p style="margin-top:20px;"><a href="' . esc_url( $resultUrl ) . '" style="background:#FF6B6B;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:bold;">Découvrir les idées Tadaam !</a></p>';
+                        $html .= '<p style="margin-top:20px;"><a href="' . esc_url( $resultUrl ) . '" style="background:#FF6B6B;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:bold;">Découvrir les idées Giftoom !</a></p>';
                         $html .= '</div>';
 
                         $sent = wp_mail(

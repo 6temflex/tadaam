@@ -1,6 +1,6 @@
 <?php
 /*
-Plugin Name: Tadaam — Moteur de Cadeaux (Core)
+Plugin Name: Giftoom — Moteur de Cadeaux (Core)
 Description: Plateforme de recommandation de cadeaux B2C / B2B. Gère les entités (Proches, Produits) et le moteur de matching.
 Version: 1.0
 Author: 6tem9

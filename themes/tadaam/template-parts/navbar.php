@@ -22,9 +22,9 @@ $home_url           = home_url( '/' );
 <?php if ( $is_pro_header ) : ?>
 <header id="menuPublic" class="td-public-header td-public-header-pro">
     <div class="td-container td-header-inner">
-        <a href="<?php echo esc_url( home_url( '/devenir-partenaire/' ) ); ?>" class="td-brand" aria-label="Accueil Tadaam Pro">
+        <a href="<?php echo esc_url( home_url( '/devenir-partenaire/' ) ); ?>" class="td-brand" aria-label="Accueil Giftoom Pro">
             <?php echo tadaam_brand_svg( 34 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-            <span class="td-brand-name text-white">Tadaam</span>
+            <span class="td-brand-name text-white">Giftoom</span>
             <span class="td-badge" style="background: var(--td-turquoise); color: var(--td-primary); font-size: 11px; padding: 2px 8px; text-transform: uppercase; letter-spacing: 0.04em;">Pro</span>
         </a>
 
@@ -69,9 +69,9 @@ $home_url           = home_url( '/' );
 <?php else : ?>
 <header id="menuPublic" class="td-public-header">
     <div class="td-container td-header-inner">
-        <a href="<?php echo esc_url( $home_url ); ?>" class="td-brand" aria-label="Accueil Tadaam">
+        <a href="<?php echo esc_url( $home_url ); ?>" class="td-brand" aria-label="Accueil Giftoom">
             <?php echo tadaam_brand_svg( 34 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-            <span class="td-brand-name">Tadaam</span>
+            <span class="td-brand-name">Giftoom</span>
         </a>
 
         <nav class="td-public-nav" aria-label="Navigation principale">

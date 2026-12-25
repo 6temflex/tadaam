@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             <div class="modal-header border-0 px-4 py-3 text-white" style="background-color: var(--td-primary);">
                 <div class="d-flex align-items-center gap-2">
                     <?php echo tadaam_brand_svg( 26 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-                    <h5 class="modal-title fw-bold mb-0 text-white" id="modalConnexionLabel">Bon retour sur Tadaam</h5>
+                    <h5 class="modal-title fw-bold mb-0 text-white" id="modalConnexionLabel">Bon retour sur Giftoom</h5>
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
             </div>

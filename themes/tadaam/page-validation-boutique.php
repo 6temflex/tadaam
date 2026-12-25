@@ -35,7 +35,7 @@ get_header();
             </span>
             <h1 class="td-headline-md text-white mb-0"><?php echo $isValid ? 'Boutique validée !' : 'Boutique en attente'; ?></h1>
             <p class="td-body-sm mb-0" style="color: var(--td-primary-container);">
-                <?php echo $isValid ? 'Votre espace Tadaam Pro est actif et prêt à recevoir vos créations.' : 'Votre dossier est entre de bonnes mains. Notification par email dès validation.'; ?>
+                <?php echo $isValid ? 'Votre espace Giftoom Pro est actif et prêt à recevoir vos créations.' : 'Votre dossier est entre de bonnes mains. Notification par email dès validation.'; ?>
             </p>
         </div>
     </div>
@@ -56,7 +56,7 @@ get_header();
 
                 <div style="max-width: 500px;">
                     <h1 class="td-headline-lg mb-2">
-                        <?php echo $isValid ? 'Votre boutique Tadaam Pro est activée !' : 'Votre demande de boutique est bien enregistrée !'; ?>
+                        <?php echo $isValid ? 'Votre boutique Giftoom Pro est activée !' : 'Votre demande de boutique est bien enregistrée !'; ?>
                     </h1>
                     <p class="td-body-md td-text-muted mb-0">
                         <?php echo $isValid
@@ -110,7 +110,7 @@ get_header();
                             <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true"><?php echo $isValid ? 'check' : 'verified_user'; ?></span>
                         </span>
                         <div>
-                            <p class="td-label-lg td-text-primary mb-0">2. Contrôle qualité par l'équipe Tadaam <?php echo $isValid ? '(validé)' : '(en cours)'; ?></p>
+                            <p class="td-label-lg td-text-primary mb-0">2. Contrôle qualité par l'équipe Giftoom <?php echo $isValid ? '(validé)' : '(en cours)'; ?></p>
                             <p class="td-body-sm td-text-muted mb-0">Validation de votre SIRET et de votre univers créatif sous 24h ouvrées.</p>
                         </div>
                     </li>
@@ -120,7 +120,7 @@ get_header();
                         </span>
                         <div>
                             <p class="td-label-lg <?php echo $isValid ? 'td-text-primary' : 'td-text-muted'; ?> mb-0">3. Activation du catalogue &amp; Stripe Connect</p>
-                            <p class="td-body-sm td-text-muted mb-0">Vos produits deviennent visibles dans les recommandations &laquo; Tadaam ! &raquo;.</p>
+                            <p class="td-body-sm td-text-muted mb-0">Vos produits deviennent visibles dans les recommandations &laquo; Giftoom ! &raquo;.</p>
                         </div>
                     </li>
                 </ol>

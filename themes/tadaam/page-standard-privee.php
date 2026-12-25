@@ -201,7 +201,7 @@ get_header( 'prive' );
     <div class="offcanvas-header border-bottom" style="border-color: var(--td-outline-variant) !important;">
         <div class="d-flex align-items-center gap-2" id="tadaamMobileSidebarLabel">
             <?php echo tadaam_brand_svg( 28 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-            <span class="td-headline-sm">Tadaam</span>
+            <span class="td-headline-sm">Giftoom</span>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fermer"></button>
     </div>

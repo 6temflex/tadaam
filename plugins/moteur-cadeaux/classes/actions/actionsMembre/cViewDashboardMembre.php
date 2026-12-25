@@ -203,7 +203,7 @@ class cViewDashboardMembre
                             </div>
                         </div>
                         <a href="<?php echo esc_url( home_url( '/tadaam-resultats/?proche_id=' . $firstEvt['proche_id'] ) ); ?>" class="td-btn td-btn-tadaam td-btn-sm flex-shrink-0">
-                            Tadaam !
+                            Giftoom !
                         </a>
                     </div>
                 </section>
@@ -250,7 +250,7 @@ class cViewDashboardMembre
                                     </div>
                                     <a href="<?php echo esc_url( home_url( '/tadaam-resultats/?proche_id=' . $evt['proche_id'] ) ); ?>" class="td-btn td-btn-tadaam flex-shrink-0">
                                         <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">redeem</span>
-                                        <span>Tadaam !</span>
+                                        <span>Giftoom !</span>
                                     </a>
                                 </article>
                             </div>
@@ -315,7 +315,7 @@ class cViewDashboardMembre
                     <?php if ( empty( $savedIdeas ) ) : ?>
                         <div class="td-card p-4 text-center d-flex flex-column align-items-center gap-2">
                             <span class="material-symbols-outlined td-text-muted" style="font-size: 36px;" aria-hidden="true">favorite</span>
-                            <p class="td-body-md td-text-muted mb-0">Votre Boîte à idées est encore vide. Cliquez sur &laquo; Tadaam ! &raquo; sur la fiche d'un proche pour sauvegarder vos coups de cœur.</p>
+                            <p class="td-body-md td-text-muted mb-0">Votre Boîte à idées est encore vide. Cliquez sur &laquo; Giftoom ! &raquo; sur la fiche d'un proche pour sauvegarder vos coups de cœur.</p>
                         </div>
                     <?php else : ?>
                         <div class="row g-3">
