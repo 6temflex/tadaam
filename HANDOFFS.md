@@ -172,14 +172,13 @@
 ## 3. Checklist complète (Bêta, Go-Live & Scale)
 
 ### A. Phase Bêta / Test réel (à faire en priorité)
-- [ ] **Passer le site en HTTPS** (Certbot / SSL — indispensable pour Stripe, cookies sécurisés et tests réels).
-- [ ] **Délivrabilité e-mail (SMTP authentifié)** : configurer un relais SMTP propre + SPF/DKIM/DMARC (ex. Brevo/Mailjet) et tester un envoi réel depuis `/contact/`, `/mot-de-passe-oublie/` et `wp tadaam rappels`.
+- [ ] **Pointer les DNS (`giftoom.fr` & `giftoom.com`) vers `51.210.6.37`**, configurer le vhost Apache + **HTTPS (Certbot / SSL)** et basculer WordPress (`anniversaires.6tem9-dev.com` → domaine canonique choisi + redirection 301 de l'autre).
+- [ ] **Délivrabilité e-mail (SMTP authentifié)** : créer l'adresse finale `@giftoom.fr` / `@giftoom.com` (bascule de `dev@6tem9.com` via `TADAAM_CONTACT_EMAIL` + `admin_email`), configurer un relais SMTP propre + SPF/DKIM/DMARC (ex. Brevo/Mailjet) et tester `/contact/`, `/mot-de-passe-oublie/` et `wp tadaam rappels`.
 - [ ] **Peupler un catalogue pilote crédible** : importer **40 à 60 vrais produits** couvrant les 7 univers `interet`, 15 € à 200 €, tous âges, mix affiliation + vente directe *(état actuel : 1 produit publié)*.
 - [ ] **Clés Stripe Connect mode `test`** (`pk_test_` / `sk_test_` + webhook test) pour valider le checkout sans argent réel.
 - [ ] **Recette guidée (2 semaines)** : 10–15 testeurs B2C (3 proches dont 1 anniversaire J-7/J-15) + 3–5 marchands B2B (onboarding boutique + 5 produits en autonomie).
 
 ### B. Go-Live / Ouverture commerciale
-- [ ] **Nom de domaine définitif** + bascule `dev@6tem9.com` → adresse finale (`TADAAM_CONTACT_EMAIL` + `admin_email`).
 - [ ] **Clés Stripe Connect mode `live`** (`TADAAM_STRIPE_PUBLISHABLE_KEY`, `TADAAM_STRIPE_SECRET_KEY`, `TADAAM_STRIPE_WEBHOOK_SECRET` dans `wp-config.php`) + webhook `https://<domaine>/wp-json/tadaam/v1/stripe-webhook`.
 - [ ] **Compléter les `[À compléter]`** des Mentions légales & CGV (SIRET, TVA intracommunautaire, Directeur de publication, téléphone, confirmation hébergeur, médiateur de la consommation `L.616-1`) + relecture juridique.
 - [ ] **Stock & livraison simples sur `cProduit`** : ajouter un champ stock (et démarrer en « port inclus » sur les ventes directes).
@@ -199,6 +198,7 @@
 - [x] **CRON quotidien** (`wp tadaam rappels`) actif + **warning `reseller`** corrigé.
 - [x] **Déploiement automatisé `prod-deploy tadaam`** (`moteur-cadeaux`, `6tem9Fonction`, `themes/tadaam`) sans mot de passe.
 - [x] **Google Drive :** dossier `Tadaam` + Google Doc Business Plan créés (`Tadaam — Business Plan & Stratégie`).
+- [x] **Marque & Domaines :** interface rebrandée en **Giftoom** et domaines **`giftoom.fr` + `giftoom.com` réservés**.
 
 ---
 
